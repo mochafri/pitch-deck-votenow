@@ -1,0 +1,6 @@
+{
+  "name": "PT Bentang Inspira Teknologi — Pilkades Digital Pitch",
+  "description": "Website presentasi interaktif infrastruktur Pilkades Digital oleh PT Bentang Inspira Teknologi: pengadaan perangkat terintegrasi, proses implementasi, dukungan teknis, dan opsi kerja sama.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,889 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PT Bentang Inspira Teknologi — Scrollable Pitch Website (Pilkades Digital)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="328e17691e4a0e1d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-amber': '#F59E0B',
+        'accent-amber-soft': '#FFEEDE',
+        'accent-cobalt': '#2454FF',
+        'accent-cobalt-soft': '#DDE1FF',
+        'accent-navy': '#111B4D',
+        'light-primary': '#111B4D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#232C5E',
+        'light-on-primary-container': '#DEE0FF',
+        'light-secondary': '#003BD6',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#2354FF',
+        'light-on-secondary-container': '#FFFFFF',
+        'light-tertiary': '#855300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDDB8',
+        'light-on-tertiary-container': '#2A1700',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF9F3',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#FDF9F3',
+        'light-surface-dim': '#EBE8E2',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3ED',
+        'light-surface-container': '#F1EDE7',
+        'light-surface-container-high': '#EBE8E2',
+        'light-surface-container-highest': '#E6E2DC',
+        'light-on-surface': '#1C1C18',
+        'light-surface-variant': '#E3E1ED',
+        'light-on-surface-variant': '#46464F',
+        'light-outline': '#767680',
+        'light-outline-variant': '#C6C5D0',
+        'light-inverse-surface': '#111B4D',
+        'light-inverse-on-surface': '#FDF9F3',
+        'light-inverse-primary': '#BAC3FF',
+        'light-shadow': '#111B4D',
+        'light-scrim': '#000000',
+        'dark-primary': '#BAC3FF',
+        'dark-on-primary': '#111B4D',
+        'dark-primary-container': '#232C5E',
+        'dark-on-primary-container': '#DEE0FF',
+        'dark-secondary': '#B9C3FF',
+        'dark-on-secondary': '#002389',
+        'dark-secondary-container': '#0345F3',
+        'dark-on-secondary-container': '#FFFFFF',
+        'dark-tertiary': '#FFB95F',
+        'dark-on-tertiary': '#472A00',
+        'dark-tertiary-container': '#653E00',
+        'dark-on-tertiary-container': '#FFDDB8',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141310',
+        'dark-on-background': '#E6E2DC',
+        'dark-surface': '#141310',
+        'dark-surface-dim': '#0F0E0B',
+        'dark-surface-bright': '#2B2A26',
+        'dark-surface-container-lowest': '#0F0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2B2A26',
+        'dark-surface-container-highest': '#363531',
+        'dark-on-surface': '#E6E2DC',
+        'dark-surface-variant': '#46464F',
+        'dark-on-surface-variant': '#C6C5D0',
+        'dark-outline': '#90909A',
+        'dark-outline-variant': '#46464F',
+        'dark-inverse-surface': '#E6E2DC',
+        'dark-inverse-on-surface': '#1C1C18',
+        'dark-inverse-primary': '#111B4D',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .slide-grid-bg {
+      background-color: #FDF9F3;
+      background-image:
+        linear-gradient(to right, rgba(17, 27, 77, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 27, 77, 0.045) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .card-offset {
+      box-shadow: 4px 4px 0px #111B4D;
+    }
+
+    .card-offset-sm {
+      box-shadow: 2.5px 2.5px 0px #111B4D;
+    }
+  </style>
+</head>
+<body class="min-h-screen slide-grid-bg text-light-on-surface font-body">
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-40 bg-light-surface border-b-2 border-light-primary px-gutter-lg py-gutter-sm">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+      <a href="#cover" class="flex items-center gap-gutter-sm">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 2L28 9V23L16 30L4 23V9L16 2Z" stroke="#2454FF" stroke-width="2.5" fill="#DDE1FF"></path>
+          <path d="M16 8L22 11.5V18.5L16 22L10 18.5V11.5L16 8Z" fill="#111B4D"></path>
+        </svg>
+        <div>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary block leading-none">PT Bentang Inspira Teknologi</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Pilkades Digital Solutions</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-gutter-md">
+        <a href="#overview" class="font-label text-label-md text-light-primary hover:text-light-secondary transition-colors duration-state-change">Tentang</a>
+        <a href="#solusi" class="font-label text-label-md text-light-primary hover:text-light-secondary transition-colors duration-state-change">Solusi</a>
+        <a href="#perangkat" class="font-label text-label-md text-light-primary hover:text-light-secondary transition-colors duration-state-change">Perangkat</a>
+        <a href="#proses" class="font-label text-label-md text-light-primary hover:text-light-secondary transition-colors duration-state-change">Proses</a>
+        <a href="#pengalaman" class="font-label text-label-md text-light-primary hover:text-light-secondary transition-colors duration-state-change">Pengalaman</a>
+        <a href="#penawaran" class="font-label text-label-md text-light-primary hover:text-light-secondary transition-colors duration-state-change">Penawaran</a>
+        <a href="#lampiran" class="font-label text-label-md text-light-primary hover:text-light-secondary transition-colors duration-state-change">Lampiran</a>
+      </nav>
+
+      <a href="#kontak" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary border-2 border-light-primary font-label hover:bg-light-primary transition-colors duration-state-change">
+        <span data-design-text-token="label-md" class="text-label-md">Hubungi Kami</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-section">
+
+    <!-- ==================== 1. COVER / HERO ==================== -->
+    <section id="cover" class="bg-light-surface-container-lowest border-2 border-light-primary rounded-xl card-offset overflow-hidden">
+      <div class="p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded-full bg-accent-amber-soft border border-light-primary">
+            <span class="w-2.5 h-2.5 rounded-full bg-accent-amber border border-light-primary"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">PT BENTANG INSPIRA TEKNOLOGI</span>
+          </div>
+
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-primary text-balance">
+            DIGITAL VILLAGE ELECTION INFRASTRUCTURE SOLUTIONS
+          </h1>
+
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-secondary">
+            Integrated Device Procurement &amp; Technical Support for Digital Village Elections
+          </p>
+
+          <p data-design-text-token="body-lg" class="text-body-lg text-light-on-surface text-pretty">
+            Mendukung penyelenggaraan Pilkades Digital melalui penyediaan perangkat teknologi yang andal, terintegrasi, dan didukung layanan teknis profesional.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+            <a href="#solusi" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-secondary text-light-on-secondary border-2 border-light-primary font-label hover:bg-light-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="text-label-lg">Lihat Solusi Kami</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="#penawaran" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface text-light-primary border-2 border-light-primary font-label hover:bg-accent-amber-soft transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="text-label-lg">Opsi Kerja Sama</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 relative">
+          <svg class="hidden md:block absolute -top-4 -right-4 w-14 h-14 text-accent-amber z-20" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+            <path d="M50 0L56 32L85 15L66 42L100 50L66 58L85 85L56 68L50 100L44 68L15 85L34 58L0 50L34 42L15 15L44 32Z"></path>
+          </svg>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDIVZodPg_MuHC_au3DixP8HOtbVkIcsgbGYpvJs31fiLvW25344OiceNC_zQ0aucD6bquh8IIj52KxKytcMGxwmrV-C6T4KrnBo_F7f_ZeC6thdLoErZTcqbSoQOykZCJqynRvo7aReEgt_muIhqaSNfZJbML9-XzhWj_-c7QuH7HkE9pLNsIIgzUr95XpA2iKL5hsV_2BDBYXCEXA97zEAmUwEDXLHVyQLkFWP1kaWWma1giNbqfzYfr-yW7r" alt="Suasana TPS Pilkades Digital modern dengan perangkat pemungutan suara layar sentuh" class="w-full h-[320px] object-cover rounded-lg border-2 border-light-primary card-offset-sm" data-stitch-original-src="eb34a13c47a03bb9===../../images/scroll_hero_election.jpg">
+        </div>
+      </div>
+
+      <div class="bg-light-secondary text-light-on-secondary px-gutter-xl py-gutter-md border-t-2 border-light-primary flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex flex-wrap items-center gap-gutter-xl">
+          <div>
+            <span class="text-label-sm opacity-80 block">Identitas</span>
+            <span class="font-label text-label-lg">[Logo Perusahaan]</span>
+          </div>
+          <div>
+            <span class="text-label-sm opacity-80 block">Website</span>
+            <span class="font-label text-label-lg">[Website Perusahaan]</span>
+          </div>
+          <div>
+            <span class="text-label-sm opacity-80 block">Tahun Presentasi</span>
+            <span class="font-label text-label-lg">[Tahun Presentasi]</span>
+          </div>
+        </div>
+        <span class="font-label text-label-sm px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary">14 BAGIAN LENGKAP</span>
+      </div>
+    </section>
+
+    <!-- ==================== 2. COMPANY OVERVIEW ==================== -->
+    <section id="overview" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <div class="lg:col-span-5 relative">
+        <div class="absolute -left-2 -bottom-2 w-full h-full rounded-xl bg-accent-amber border-2 border-light-primary"></div>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrC8afzqVIThTz3LimhoZ_bWsqMflmCoqASX17cOCkdEAx8fyBBs4AQKbTuDqDuABfIh4MLPZ757zvnkyk4JyZtzZqO8JrOPs563yjsVk1OCMRrF_4hcbAw4n7qFEYmpm3ojAK8ojrmBxyyEYuaKZZ0ChUAUhm7GLd4DmXBhyT-7yxXOR655FlATBCuU81OoEIYIPRt8f3RC8XrcYg0LN7FROvdic70NJobkbrQd5xq8Ll1oBNQvHrnbmyTjHOQ" alt="Tim PT Bentang Inspira Teknologi berkolaborasi dalam proyek infrastruktur TI" class="relative z-10 w-full h-[400px] object-cover rounded-xl border-2 border-light-primary card-offset" data-stitch-original-src="c9ac5f7fabf6f9b3===../../images/slide_overview_team.jpg">
+      </div>
+
+      <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+        <span data-design-text-token="label-sm" class="self-start px-gutter-md py-gutter-xs rounded-full bg-accent-cobalt-soft text-light-primary border border-light-primary font-label text-label-sm">02 — COMPANY OVERVIEW</span>
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">
+          Tentang PT Bentang Inspira Teknologi
+        </h2>
+        <p data-design-text-token="body-lg" class="text-body-lg text-light-on-surface text-pretty">
+          PT Bentang Inspira Teknologi (PT BIT) merupakan perusahaan yang bergerak di bidang teknologi informasi dan solusi digital. Dengan kompetensi di bidang pengembangan perangkat lunak, integrasi sistem, infrastruktur teknologi, dan konsultasi TI, PT BIT berkomitmen menghadirkan solusi teknologi yang menjawab kebutuhan organisasi dan layanan publik.
+        </p>
+        <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant text-pretty">
+          Melalui kapabilitas tersebut, PT BIT mendukung pemanfaatan teknologi dalam proses pemerintahan dan pelayanan masyarakat, termasuk kebutuhan infrastruktur untuk penyelenggaraan Pemilihan Kepala Desa secara digital.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md pt-gutter-xs">
+          <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-md card-offset-sm">
+            <h3 class="font-headline text-headline-sm text-light-secondary mb-gutter-sm">Fokus Kami</h3>
+            <ul class="flex flex-col gap-gutter-xs text-body-sm text-light-on-surface">
+              <li>• Solusi teknologi informasi dan transformasi digital.</li>
+              <li>• Integrasi sistem dan infrastruktur TI.</li>
+              <li>• Penyediaan perangkat teknologi sesuai kebutuhan proyek.</li>
+              <li>• Dukungan implementasi dan operasional teknologi.</li>
+            </ul>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-md card-offset-sm">
+            <h3 class="font-headline text-headline-sm text-light-primary mb-gutter-sm">Data Perusahaan</h3>
+            <dl class="grid grid-cols-2 gap-x-gutter-sm gap-y-gutter-xs text-body-sm">
+              <dt class="text-light-on-surface-variant">Nama legal:</dt><dd class="font-label text-light-primary">[Nama sesuai akta]</dd>
+              <dt class="text-light-on-surface-variant">Tahun berdiri:</dt><dd class="font-label text-light-primary">[Tahun]</dd>
+              <dt class="text-light-on-surface-variant">Alamat kantor:</dt><dd class="font-label text-light-primary">[Alamat]</dd>
+              <dt class="text-light-on-surface-variant">Website:</dt><dd class="font-label text-light-primary">[Website]</dd>
+              <dt class="text-light-on-surface-variant">Email:</dt><dd class="font-label text-light-primary">[Email]</dd>
+              <dt class="text-light-on-surface-variant">Telepon:</dt><dd class="font-label text-light-primary">[Nomor telepon]</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. OUR EXPERTISE & CAPABILITIES ==================== -->
+    <section id="kapabilitas" class="flex flex-col gap-gutter-lg">
+      <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+        <div>
+          <span data-design-text-token="label-sm" class="px-gutter-md py-gutter-xs rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-label-sm">03 — OUR EXPERTISE &amp; CAPABILITIES</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary mt-gutter-xs">
+            Kapabilitas Teknologi yang Terintegrasi
+          </h2>
+        </div>
+        <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant max-w-md">
+          PT BIT menggabungkan kompetensi teknologi dan kemampuan implementasi untuk mendukung kebutuhan proyek digital secara menyeluruh.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+        <article class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-lg card-offset-sm flex flex-col gap-gutter-xs">
+          <span class="w-8 h-8 rounded-full bg-accent-amber text-light-primary border border-light-primary flex items-center justify-center font-label text-label-md">1</span>
+          <h3 class="font-title text-title-md text-light-primary mt-gutter-xs">Digital Engineering &amp; Software Innovation</h3>
+          <p class="text-body-sm text-light-on-surface-variant">Pengembangan dan penyesuaian solusi perangkat lunak sesuai kebutuhan proses bisnis.</p>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-lg card-offset-sm flex flex-col gap-gutter-xs">
+          <span class="w-8 h-8 rounded-full bg-light-secondary text-light-on-secondary border border-light-primary flex items-center justify-center font-label text-label-md">2</span>
+          <h3 class="font-title text-title-md text-light-primary mt-gutter-xs">System Integration &amp; IT Infrastructure</h3>
+          <p class="text-body-sm text-light-on-surface-variant">Integrasi sistem, perangkat, jaringan, dan infrastruktur teknologi.</p>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-lg card-offset-sm flex flex-col gap-gutter-xs">
+          <span class="w-8 h-8 rounded-full bg-accent-amber text-light-primary border border-light-primary flex items-center justify-center font-label text-label-md">3</span>
+          <h3 class="font-title text-title-md text-light-primary mt-gutter-xs">Hardware Procurement</h3>
+          <p class="text-body-sm text-light-on-surface-variant">Pengadaan perangkat teknologi berdasarkan spesifikasi dan kebutuhan operasional proyek.</p>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-lg card-offset-sm flex flex-col gap-gutter-xs">
+          <span class="w-8 h-8 rounded-full bg-light-secondary text-light-on-secondary border border-light-primary flex items-center justify-center font-label text-label-md">4</span>
+          <h3 class="font-title text-title-md text-light-primary mt-gutter-xs">Deployment &amp; Technical Support</h3>
+          <p class="text-body-sm text-light-on-surface-variant">Persiapan, konfigurasi, pengujian, instalasi, dan dukungan teknis di lapangan.</p>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-lg card-offset-sm flex flex-col gap-gutter-xs">
+          <span class="w-8 h-8 rounded-full bg-accent-amber text-light-primary border border-light-primary flex items-center justify-center font-label text-label-md">5</span>
+          <h3 class="font-title text-title-md text-light-primary mt-gutter-xs">IT Consulting &amp; Strategic Advisory</h3>
+          <p class="text-body-sm text-light-on-surface-variant">Pendampingan dalam mengidentifikasi kebutuhan serta merencanakan implementasi teknologi.</p>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-lg card-offset-sm flex flex-col gap-gutter-xs">
+          <span class="w-8 h-8 rounded-full bg-light-secondary text-light-on-secondary border border-light-primary flex items-center justify-center font-label text-label-md">6</span>
+          <h3 class="font-title text-title-md text-light-primary mt-gutter-xs">Data Management &amp; Analytics</h3>
+          <p class="text-body-sm text-light-on-surface-variant">Dukungan pengelolaan dan pemanfaatan data untuk proses digital yang lebih terstruktur.</p>
+        </article>
+      </div>
+
+      <div class="bg-light-secondary text-light-on-secondary border-2 border-light-primary rounded-lg px-gutter-lg py-gutter-md flex items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-headline-md text-accent-amber shrink-0" aria-hidden="true">verified</span>
+        <p data-design-text-token="title-md" class="font-title text-title-md">
+          <strong>PESAN UTAMA:</strong> PT BIT tidak hanya berfokus pada penyediaan perangkat, tetapi juga memahami kebutuhan integrasi dan kesiapan operasional teknologi.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 4. BACKGROUND & CHALLENGES ==================== -->
+    <section id="tantangan" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+        <span data-design-text-token="label-sm" class="self-start px-gutter-md py-gutter-xs rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-label-sm">04 — BACKGROUND &amp; CHALLENGES</span>
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">
+          Tantangan Penyelenggaraan Pilkades
+        </h2>
+        <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">
+          Penyelenggaraan Pemilihan Kepala Desa melibatkan banyak tahapan, pemilih, petugas, lokasi pemungutan suara, serta kebutuhan logistik dan koordinasi. Ketika proses pemilihan mulai memanfaatkan teknologi digital, kesiapan perangkat dan dukungan teknis menjadi faktor penting.
+        </p>
+
+        <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-lg p-gutter-lg card-offset-sm flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-headline-sm text-light-secondary">Tantangan yang Perlu Diantisipasi</h3>
+          <ol class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm text-body-sm text-light-on-surface">
+            <li>1. Ketersediaan perangkat yang sesuai dengan kebutuhan setiap TPS.</li>
+            <li>2. Konsistensi spesifikasi dan kesiapan perangkat sebelum hari pemilihan.</li>
+            <li>3. Distribusi perangkat ke berbagai lokasi dalam waktu yang terencana.</li>
+            <li>4. Ketersediaan sumber daya listrik dan konektivitas sesuai kebutuhan sistem.</li>
+            <li>5. Kesiapan operator dan petugas dalam menggunakan perangkat.</li>
+            <li>6. Penanganan kendala teknis selama persiapan dan pelaksanaan.</li>
+            <li class="md:col-span-2">7. Kebutuhan perangkat cadangan dan prosedur pemulihan operasional.</li>
+          </ol>
+        </div>
+
+        <div class="bg-light-primary text-light-on-primary border-2 border-light-primary rounded-md px-gutter-lg py-gutter-md">
+          <p class="text-body-md">
+            <strong class="text-accent-amber">KEBUTUHAN UTAMA:</strong> Penyelenggara membutuhkan mitra yang mampu membantu memastikan perangkat tersedia, telah diuji, terdistribusi, dan siap digunakan sesuai rencana pelaksanaan.
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1oCLj2r28T1mSblvnWh9tA0t4X5XisOMBr8H7B8b6wIesHxfyMLwucO1aSVP9K6Uoy6zS7zcL4yOP1vL-Qw2PPp8mZ4bGG8o9724Uunwk_TPX5zwef5eA2_MhmfGDhW26sSrHAoCiIJeLlZLnpqaDelsLAfLLMM-FvZUsE1S5HoYevXCCUvkvQRL7-YhkNlrodZgRuP04J8ox0rRWyl90P3FMVUZ2C5UTrzm4gsLsAjXn9M0gMAbHECs_FeHwji4b_HZ7" alt="Distribusi logistik perangkat teknologi ke balai desa untuk persiapan Pilkades Digital" class="w-full h-[420px] object-cover rounded-xl border-2 border-light-primary card-offset" data-stitch-original-src="7052bd9bd267e040===../../images/scroll_challenges_logistics.jpg">
+      </div>
+    </section>
+
+    <!-- ==================== 5. OUR SOLUTION: DIGITAL PILKADES ==================== -->
+    <section id="solusi" class="bg-light-surface-container-lowest border-2 border-light-primary rounded-xl p-gutter-xl card-offset flex flex-col gap-gutter-lg">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-5">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvE-CJ2h0gEnC3s0_SQydqJr0Q9-4VVUy1jeFDLZV8nEvXgBYJXhGljRjtAkfUDhaIJE_XLF5cgXdK7K4uLHGnutXTaxY7JigWkUjJ6qvP9NcBJ_FdZPeMfomyxm7m3aPeReu1FzTQw63dG3As8VSulimVYBCMsuj7vUaKXjBK30WsBpwG9JLIlhrNGon7YdQKw1Kt719AR7UBwPACWbixEUgpIuJ8CdoejWQ_JZY8YMFeng87JzmnZznjuN4" alt="Terminal pemungutan suara layar sentuh, printer termal, dan pemindai QR" class="w-full h-[300px] object-cover rounded-lg border-2 border-light-primary card-offset-sm" data-stitch-original-src="0a01ff5dc121290a===../../images/slide_digital_kiosk.jpg">
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <span data-design-text-token="label-sm" class="self-start px-gutter-md py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">05 — OUR SOLUTION: DIGITAL PILKADES</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">
+            Dukungan Infrastruktur untuk Pilkades Digital
+          </h2>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">
+            PT BIT menawarkan dukungan pengadaan dan kesiapan infrastruktur perangkat untuk membantu pelaksanaan Pilkades Digital.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm text-body-sm text-light-on-surface">
+            <div class="flex items-start gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-light-secondary shrink-0" aria-hidden="true">check_circle</span><span>Pengadaan perangkat sesuai spesifikasi dan jumlah kebutuhan.</span></div>
+            <div class="flex items-start gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-light-secondary shrink-0" aria-hidden="true">check_circle</span><span>Persiapan serta konfigurasi perangkat sebelum digunakan.</span></div>
+            <div class="flex items-start gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-light-secondary shrink-0" aria-hidden="true">check_circle</span><span>Pengujian fungsi dan pemeriksaan kualitas perangkat.</span></div>
+            <div class="flex items-start gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-light-secondary shrink-0" aria-hidden="true">check_circle</span><span>Pengemasan dan distribusi ke lokasi yang ditentukan.</span></div>
+            <div class="flex items-start gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-light-secondary shrink-0" aria-hidden="true">check_circle</span><span>Dukungan instalasi dan persiapan operasional.</span></div>
+            <div class="flex items-start gap-gutter-xs"><span class="material-symbols-outlined text-title-md text-light-secondary shrink-0" aria-hidden="true">check_circle</span><span>Pendampingan teknis sesuai ruang lingkup kerja sama.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 6-Step Flow -->
+      <div class="border-t-2 border-light-primary pt-gutter-lg">
+        <h3 class="font-headline text-headline-sm text-light-primary mb-gutter-md">Alur Umum Penggunaan (Klik langkah untuk menyorot)</h3>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-gutter-sm">
+          <button type="button" class="flow-step text-left p-gutter-md rounded-md border-2 border-light-primary bg-accent-amber-soft transition-colors duration-state-change">
+            <span class="font-label text-label-sm text-light-secondary block">01</span>
+            <span class="text-body-sm text-light-primary font-semibold">Pemilih datang ke TPS &amp; menjalani verifikasi petugas.</span>
+          </button>
+          <button type="button" class="flow-step text-left p-gutter-md rounded-md border-2 border-light-outline-variant bg-light-surface hover:border-light-primary transition-colors duration-state-change">
+            <span class="font-label text-label-sm text-light-secondary block">02</span>
+            <span class="text-body-sm text-light-primary">Petugas mengarahkan pemilih menggunakan perangkat.</span>
+          </button>
+          <button type="button" class="flow-step text-left p-gutter-md rounded-md border-2 border-light-outline-variant bg-light-surface hover:border-light-primary transition-colors duration-state-change">
+            <span class="font-label text-label-sm text-light-secondary block">03</span>
+            <span class="text-body-sm text-light-primary">Pemilih memberikan suara melalui antarmuka digital.</span>
+          </button>
+          <button type="button" class="flow-step text-left p-gutter-md rounded-md border-2 border-light-outline-variant bg-light-surface hover:border-light-primary transition-colors duration-state-change">
+            <span class="font-label text-label-sm text-light-secondary block">04</span>
+            <span class="text-body-sm text-light-primary">Sistem memproses pilihan sesuai mekanisme aplikasi.</span>
+          </button>
+          <button type="button" class="flow-step text-left p-gutter-md rounded-md border-2 border-light-outline-variant bg-light-surface hover:border-light-primary transition-colors duration-state-change">
+            <span class="font-label text-label-sm text-light-secondary block">05</span>
+            <span class="text-body-sm text-light-primary">Bukti/resi pemilihan dapat dicetak bila tersedia.</span>
+          </button>
+          <button type="button" class="flow-step text-left p-gutter-md rounded-md border-2 border-light-outline-variant bg-light-surface hover:border-light-primary transition-colors duration-state-change">
+            <span class="font-label text-label-sm text-light-secondary block">06</span>
+            <span class="text-body-sm text-light-primary">Hasil pemilihan dikelola melalui rekapitulasi sistem.</span>
+          </button>
+        </div>
+        <p class="text-body-sm text-light-on-surface-variant mt-gutter-sm">
+          <strong>Catatan:</strong> Sesuaikan alur di atas dengan prosedur operasional dan fitur resmi aplikasi yang digunakan. Jangan menyatakan PT BIT sebagai pemilik atau pengembang aplikasi jika bukan demikian.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 6. HARDWARE PROCUREMENT SOLUTIONS ==================== -->
+    <section id="perangkat" class="flex flex-col gap-gutter-lg">
+      <div>
+        <span data-design-text-token="label-sm" class="px-gutter-md py-gutter-xs rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-label-sm">06 — HARDWARE PROCUREMENT SOLUTIONS</span>
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary mt-gutter-xs">
+          Pengadaan Perangkat Pilkades Digital
+        </h2>
+        <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">
+          PT BIT mendukung kebutuhan perangkat untuk pelaksanaan Pilkades Digital melalui pengadaan berdasarkan spesifikasi teknis, jumlah kebutuhan, dan kondisi lokasi pelaksanaan. (Cantumkan hanya perangkat yang masuk paket pengadaan aktual).
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-gutter-md">
+          <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-md card-offset-sm">
+            <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">touch_app</span>
+            <h3 class="font-title text-title-md text-light-primary mt-gutter-xs">1. Perangkat Pemungutan Suara</h3>
+            <p class="text-body-sm text-light-on-surface-variant mt-1">Contoh: komputer layar sentuh atau terminal pemungutan suara. Fungsi: antarmuka pemilih memberi suara digital.</p>
+          </div>
+          <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-md card-offset-sm">
+            <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">print</span>
+            <h3 class="font-title text-title-md text-light-primary mt-gutter-xs">2. Perangkat Pencetak</h3>
+            <p class="text-body-sm text-light-on-surface-variant mt-1">Contoh: printer termal. Fungsi: mencetak resi atau bukti pemilihan apabila dibutuhkan sistem.</p>
+          </div>
+          <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-md card-offset-sm">
+            <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">qr_code_scanner</span>
+            <h3 class="font-title text-title-md text-light-primary mt-gutter-xs">3. Perangkat Verifikasi</h3>
+            <p class="text-body-sm text-light-on-surface-variant mt-1">Contoh: pemindai QR Code atau barcode. Fungsi: membantu verifikasi identitas atau data pemilih.</p>
+          </div>
+          <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-md card-offset-sm">
+            <span class="material-symbols-outlined text-headline-md text-accent-amber" aria-hidden="true">battery_charging_full</span>
+            <h3 class="font-title text-title-md text-light-primary mt-gutter-xs">4. Perangkat Pendukung Daya</h3>
+            <p class="text-body-sm text-light-on-surface-variant mt-1">Contoh: UPS atau cadangan daya. Fungsi: menjaga kontinuitas operasional saat gangguan listrik.</p>
+          </div>
+          <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-md card-offset-sm">
+            <span class="material-symbols-outlined text-headline-md text-accent-amber" aria-hidden="true">router</span>
+            <h3 class="font-title text-title-md text-light-primary mt-gutter-xs">5. Pendukung Operasional</h3>
+            <p class="text-body-sm text-light-on-surface-variant mt-1">Contoh: kabel, adaptor, router, pelindung perangkat, perlengkapan instalasi.</p>
+          </div>
+          <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-md card-offset-sm">
+            <span class="material-symbols-outlined text-headline-md text-accent-amber" aria-hidden="true">inventory_2</span>
+            <h3 class="font-title text-title-md text-light-primary mt-gutter-xs">6. Perangkat Cadangan</h3>
+            <p class="text-body-sm text-light-on-surface-variant mt-1">Fungsi: mendukung penggantian perangkat apabila ditemukan kendala atau kerusakan.</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-light-primary text-light-on-primary border-2 border-light-primary rounded-md p-gutter-lg">
+          <h3 class="font-headline text-headline-sm text-accent-amber mb-gutter-md">Informasi Teknis Perangkat</h3>
+          <dl class="flex flex-col gap-gutter-xs text-body-sm">
+            <div class="flex justify-between border-b border-light-primary-container pb-1"><dt class="opacity-80">Nama &amp; merek:</dt><dd class="font-label">[Isi]</dd></div>
+            <div class="flex justify-between border-b border-light-primary-container pb-1"><dt class="opacity-80">Model/tipe:</dt><dd class="font-label">[Isi]</dd></div>
+            <div class="flex justify-between border-b border-light-primary-container pb-1"><dt class="opacity-80">Prosesor:</dt><dd class="font-label">[Isi]</dd></div>
+            <div class="flex justify-between border-b border-light-primary-container pb-1"><dt class="opacity-80">RAM &amp; penyimpanan:</dt><dd class="font-label">[Isi]</dd></div>
+            <div class="flex justify-between border-b border-light-primary-container pb-1"><dt class="opacity-80">Ukuran layar:</dt><dd class="font-label">[Isi]</dd></div>
+            <div class="flex justify-between border-b border-light-primary-container pb-1"><dt class="opacity-80">Sistem operasi:</dt><dd class="font-label">[Isi]</dd></div>
+            <div class="flex justify-between border-b border-light-primary-container pb-1"><dt class="opacity-80">Konektivitas:</dt><dd class="font-label">[Isi]</dd></div>
+            <div class="flex justify-between border-b border-light-primary-container pb-1"><dt class="opacity-80">Garansi:</dt><dd class="font-label">[Isi]</dd></div>
+            <div class="flex justify-between"><dt class="opacity-80">Jumlah per TPS:</dt><dd class="font-label">[Isi konfigurasi]</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. PROCUREMENT & DEPLOYMENT PROCESS ==================== -->
+    <section id="proses" class="flex flex-col gap-gutter-lg">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-7">
+          <span data-design-text-token="label-sm" class="px-gutter-md py-gutter-xs rounded-full bg-accent-cobalt-soft text-light-primary border border-light-primary font-label text-label-sm">07 — PROCUREMENT &amp; DEPLOYMENT PROCESS</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary mt-gutter-xs">
+            Proses Pengadaan Hingga Distribusi
+          </h2>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant mt-gutter-xs">
+            PT BIT menerapkan 7 tahapan kerja terstruktur untuk membantu memastikan perangkat tersedia dan siap digunakan sesuai jadwal proyek.
+          </p>
+        </div>
+        <div class="lg:col-span-5">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCX30vSNWHzTfe86ohk4D6aIXOHNqBH7ht3xBC3iWY2_TbO6sNAtqrqA3WROKiUTHe29K_FNV1HbnPXm5K3Dm3TmYzeeYsjjY4aYyLZRJpMH9wHdpw4OW1J2QIGuCm1W0Ps5FBUOrQB4FOHMKNA3x6yUbnnpDIRqY9BN1TNQ5iQbMXdTKUWJ-fimTW-xFkVbink2fYwmGD493xKRqBE59WDE9QAtsyxrDFhA-rWd-FPFSpKMR0ss934Gum8uDrzwA" alt="Tim teknisi memeriksa dan mengemas perangkat di ruang staging sebelum pengiriman" class="w-full h-[200px] object-cover rounded-lg border-2 border-light-primary card-offset-sm" data-stitch-original-src="533d2ac55bbf5d19===../../images/slide_field_deployment.jpg">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-md card-offset-sm">
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-accent-amber text-light-primary font-label text-label-sm">TAHAP 1</span>
+          <h3 class="font-title text-title-md text-light-primary mt-gutter-sm">Needs Assessment</h3>
+          <p class="text-body-sm text-light-on-surface-variant mt-1">Mengidentifikasi jumlah TPS, kebutuhan perangkat, spesifikasi teknis, kondisi lokasi, dan jadwal.</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-md card-offset-sm">
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-accent-amber text-light-primary font-label text-label-sm">TAHAP 2</span>
+          <h3 class="font-title text-title-md text-light-primary mt-gutter-sm">Procurement Planning</h3>
+          <p class="text-body-sm text-light-on-surface-variant mt-1">Menyusun rencana pengadaan, jadwal pemenuhan, kebutuhan logistik, serta daftar perangkat.</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-md card-offset-sm">
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-accent-amber text-light-primary font-label text-label-sm">TAHAP 3</span>
+          <h3 class="font-title text-title-md text-light-primary mt-gutter-sm">Procurement &amp; Inventory</h3>
+          <p class="text-body-sm text-light-on-surface-variant mt-1">Melakukan pengadaan perangkat dan pencatatan inventaris berdasarkan jenis, jumlah, dan identitas.</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-md card-offset-sm">
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">TAHAP 4</span>
+          <h3 class="font-title text-title-md text-light-primary mt-gutter-sm">Quality Control</h3>
+          <p class="text-body-sm text-light-on-surface-variant mt-1">Memeriksa kondisi fisik, kelengkapan, spesifikasi, dan fungsi perangkat sebelum dikirim.</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-md card-offset-sm">
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">TAHAP 5</span>
+          <h3 class="font-title text-title-md text-light-primary mt-gutter-sm">Configuration &amp; Testing</h3>
+          <p class="text-body-sm text-light-on-surface-variant mt-1">Melakukan konfigurasi dan pengujian kompatibilitas sesuai kebutuhan sistem dan prosedur teknis.</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-md card-offset-sm">
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">TAHAP 6</span>
+          <h3 class="font-title text-title-md text-light-primary mt-gutter-sm">Packing &amp; Distribution</h3>
+          <p class="text-body-sm text-light-on-surface-variant mt-1">Mengemas perangkat dengan aman dan mendistribusikannya ke lokasi tujuan berdasarkan jadwal.</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-md card-offset-sm sm:col-span-2">
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">TAHAP 7</span>
+          <h3 class="font-title text-title-md text-light-primary mt-gutter-sm">Handover &amp; Documentation</h3>
+          <p class="text-body-sm text-light-on-surface-variant mt-1">Melakukan serah terima, pencatatan jumlah perangkat, dan dokumentasi kondisi perangkat. <strong>OUTPUT:</strong> Perangkat yang telah diperiksa, terdokumentasi, dan didistribusikan sesuai ruang lingkup serta jadwal yang disepakati.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. TECHNICAL SUPPORT & OPERATIONAL READINESS ==================== -->
+    <section id="dukungan" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <div class="lg:col-span-5">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDhGOzKPo-RBDxrOqfIxgYraxTC8rI3CW4OWYRkBIWl-Ifo5mxtSdHjS5aVWy2Ts0t0uDDoeaCK-LJ91Oz2RP1pmIgdoASc2CTA9fI-KTLeGMNE9SVOtfOMzL7Ku7UMK9mD2yHLDYU6zhneoNme_yE7jxRZAvsOyqH5BEkOAbKIPDEkQkjhz-5jbiX895EDYnE1rJ3C87gLylYFOK4BuTp9pDLXT_sISRPdmMKmyXVp4Pq7gFPb8Undcn7pWZRJfyE" alt="Tim helpdesk dan dukungan teknis PT BIT memantau kesiapan sistem" class="w-full h-[380px] object-cover rounded-xl border-2 border-light-primary card-offset" data-stitch-original-src="3153eee24c86bbbb===../../images/scroll_support_helpdesk.jpg">
+      </div>
+
+      <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+        <span data-design-text-token="label-sm" class="self-start px-gutter-md py-gutter-xs rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-label-sm">08 — TECHNICAL SUPPORT &amp; OPERATIONAL READINESS</span>
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">
+          Dukungan Teknis dan Kesiapan Operasional
+        </h2>
+        <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">
+          Keberhasilan implementasi teknologi tidak hanya ditentukan oleh ketersediaan perangkat, tetapi juga oleh kesiapan pengguna dan dukungan ketika terjadi kendala.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-md card-offset-sm">
+            <h3 class="font-headline text-headline-sm text-light-secondary mb-gutter-xs">Dukungan yang Disediakan</h3>
+            <ul class="text-body-sm text-light-on-surface flex flex-col gap-1">
+              <li>• Instalasi dan konfigurasi perangkat.</li>
+              <li>• Pemeriksaan kesiapan sebelum operasional.</li>
+              <li>• Pelatihan/pengarahan bagi operator.</li>
+              <li>• Pendampingan teknis di lokasi (sesuai kontrak).</li>
+              <li>• Helpdesk laporan kendala &amp; troubleshooting.</li>
+              <li>• Penggantian unit cadangan sesuai ketentuan.</li>
+            </ul>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-md card-offset-sm">
+            <h3 class="font-headline text-headline-sm text-light-primary mb-gutter-xs">Penanganan Kendala &amp; SLA</h3>
+            <p class="text-body-sm text-light-on-surface mb-gutter-xs">
+              1. Laporan operator → 2. Identifikasi awal → 3. Panduan/perbaikan → 4. Eskalasi/penggantian → 5. Dokumentasi.
+            </p>
+            <p class="text-body-sm text-light-on-surface-variant">
+              <strong>SLA:</strong> Respons [Isi SLA] • Jam [Isi] • Kanal [Telepon/WA/Email/Helpdesk] • Wilayah [Isi] • Teknisi [Isi].
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9 & 10. EXPERIENCE & CAPACITY ==================== -->
+    <section id="pengalaman" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+      <div class="lg:col-span-6 bg-light-surface-container-lowest border-2 border-light-primary rounded-lg p-gutter-lg card-offset-sm flex flex-col justify-between gap-gutter-md">
+        <div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-accent-cobalt-soft text-light-primary border border-light-primary font-label text-label-sm">09 — PROJECT EXPERIENCE &amp; TRACK RECORD</span>
+          <h2 class="font-headline text-headline-md text-light-primary mt-gutter-sm">Pengalaman Implementasi Pilkades Digital</h2>
+          <p class="text-body-sm text-light-on-surface-variant mt-1">
+            Berdasarkan informasi publik Pemprov Jawa Barat, pelaksanaan Pilkades Digital tahun 2025 mencakup <strong>139 desa</strong> di Kabupaten Indramayu dan <strong>9 desa</strong> di Kabupaten Karawang (total <strong>148 desa</strong>).
+          </p>
+
+          <div class="mt-gutter-md flex flex-col gap-gutter-sm">
+            <div>
+              <div class="flex justify-between text-label-md font-label text-light-primary mb-1">
+                <span>Kabupaten Indramayu (2025)</span>
+                <span class="tabular-nums">139 Desa</span>
+              </div>
+              <div class="w-full h-5 rounded-full bg-light-surface-container border border-light-primary overflow-hidden">
+                <div class="h-full bg-light-secondary" style="width: 93.9%;"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-label-md font-label text-light-primary mb-1">
+                <span>Kabupaten Karawang (2025)</span>
+                <span class="tabular-nums">9 Desa</span>
+              </div>
+              <div class="w-full h-5 rounded-full bg-light-surface-container border border-light-primary overflow-hidden">
+                <div class="h-full bg-accent-amber" style="width: 12%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-accent-amber-soft border border-light-primary rounded-md p-gutter-sm text-body-sm text-light-primary">
+          <strong>PENTING:</strong> Angka tersebut adalah cakupan program pemda. Jelaskan secara spesifik peran PT BIT berdasarkan kontrak/berita acara. Format Portofolio: Nama proyek, Klien, Lokasi, Periode, Cakupan pekerjaan, Jumlah desa/TPS/perangkat, Dokumentasi.
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 bg-light-surface-container-lowest border-2 border-light-primary rounded-lg p-gutter-lg card-offset-sm flex flex-col justify-between gap-gutter-md">
+        <div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-label-sm">10 — PROJECT CAPACITY &amp; SCALABILITY</span>
+          <h2 class="font-headline text-headline-md text-light-primary mt-gutter-sm">Kapasitas Pengadaan dan Distribusi</h2>
+          <p class="text-body-sm text-light-on-surface-variant mt-1">
+            Perencanaan kebutuhan berdasarkan jumlah TPS, pengelolaan inventaris, koordinasi pemasok, QC sebelum distribusi, pengemasan, serah terima, dan perangkat cadangan.
+          </p>
+
+          <div class="grid grid-cols-2 gap-gutter-sm mt-gutter-md text-body-sm">
+            <div class="p-gutter-sm rounded-sm bg-light-surface border border-light-outline-variant"><span class="text-light-on-surface-variant block">Pengadaan/bulan</span><strong class="font-label text-light-primary">[Angka]</strong></div>
+            <div class="p-gutter-sm rounded-sm bg-light-surface border border-light-outline-variant"><span class="text-light-on-surface-variant block">Distribusi/hari-minggu</span><strong class="font-label text-light-primary">[Angka]</strong></div>
+            <div class="p-gutter-sm rounded-sm bg-light-surface border border-light-outline-variant"><span class="text-light-on-surface-variant block">Personel teknis</span><strong class="font-label text-light-primary">[Angka]</strong></div>
+            <div class="p-gutter-sm rounded-sm bg-light-surface border border-light-outline-variant"><span class="text-light-on-surface-variant block">Wilayah layanan</span><strong class="font-label text-light-primary">[Wilayah]</strong></div>
+          </div>
+        </div>
+
+        <div class="bg-light-secondary text-light-on-secondary rounded-md p-gutter-sm text-body-sm">
+          <strong>PESAN UTAMA:</strong> Proses pengadaan dapat disesuaikan dari beberapa TPS hingga banyak lokasi secara bersamaan sesuai kapasitas terverifikasi.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 11. QA, SECURITY & RISK MANAGEMENT ==================== -->
+    <section id="kualitas" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+        <span data-design-text-token="label-sm" class="self-start px-gutter-md py-gutter-xs rounded-full bg-accent-cobalt-soft text-light-primary border border-light-primary font-label text-label-sm">11 — QA, SECURITY &amp; RISK MANAGEMENT</span>
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">
+          Kualitas, Keamanan, dan Mitigasi Risiko
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-sm">
+          <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-md">
+            <h3 class="font-title text-title-md text-light-secondary mb-1">Quality Assurance</h3>
+            <p class="text-body-sm text-light-on-surface-variant">Pemeriksaan fisik &amp; kelengkapan, verifikasi spesifikasi, uji fungsi, pencatatan nomor seri, dokumentasi, dan pemeriksaan ulang saat serah terima.</p>
+          </div>
+          <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-md">
+            <h3 class="font-title text-title-md text-light-primary mb-1">Risk Management</h3>
+            <p class="text-body-sm text-light-on-surface-variant">Mitigasi gangguan listrik (UPS), kerusakan perangkat (unit pengganti), keterlambatan logistik, kendala penggunaan (pelatihan), dan konektivitas.</p>
+          </div>
+          <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-md">
+            <h3 class="font-title text-title-md text-light-secondary mb-1">Keamanan &amp; Tata Kelola</h3>
+            <p class="text-body-sm text-light-on-surface-variant">Hak akses sesuai peran, kepatuhan prosedur penyelenggara, dokumentasi insiden, dan koordinasi penyedia aplikasi.</p>
+          </div>
+        </div>
+        <p class="text-body-sm text-light-on-surface-variant">
+          <strong>Catatan:</strong> Hindari klaim “100% aman” atau jaminan hasil pemilihan; jelaskan kontrol yang diterapkan dan batas tanggung jawab PT BIT.
+        </p>
+      </div>
+
+      <div class="lg:col-span-5">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbFrvn67EOt_-IFw2AtzrYdalrFHDcSwUiAQdMUZM_vmiQrK9hheIfszij6iw9kDrKhnij28sEYB76EcjLw3nAUcCVgHI-gggWRlVPBIgXSfD_U6aR__SnsJUWpAs-9uBzgb4We7RzbPVQ-Rc09oj1Qq1yd5K9Cix96W-I7hSeuiUFboBC9uL_kn29slIHnknD3zukzVognMFChYUwX-lqBRR6lHKzj5XtjyIMU5lQx_hoj8zIQkzWci5F" alt="Pemeriksaan nomor seri dan pengujian kualitas perangkat sebelum serah terima" class="w-full h-[340px] object-cover rounded-xl border-2 border-light-primary card-offset" data-stitch-original-src="59ce9cedb0b1eecb===../../images/scroll_qa_testing.jpg">
+      </div>
+    </section>
+
+    <!-- ==================== 12. WHY CHOOSE PT BIT? ==================== -->
+    <section id="keunggulan" class="flex flex-col gap-gutter-md">
+      <div>
+        <span data-design-text-token="label-sm" class="px-gutter-md py-gutter-xs rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-label-sm">12 — WHY CHOOSE PT BIT?</span>
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary mt-gutter-xs">
+          Mengapa Memilih PT Bentang Inspira Teknologi?
+        </h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-md card-offset-sm">
+          <h3 class="font-title text-title-md text-light-primary">1. Technology Understanding</h3>
+          <p class="text-body-sm text-light-on-surface-variant mt-1">Kompetensi di bidang TI, integrasi sistem, dan infrastruktur digital.</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-md card-offset-sm">
+          <h3 class="font-title text-title-md text-light-primary">2. Integrated Procurement Approach</h3>
+          <p class="text-body-sm text-light-on-surface-variant mt-1">Memperhatikan spesifikasi, kompatibilitas, dan kebutuhan operasional.</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-md card-offset-sm">
+          <h3 class="font-title text-title-md text-light-primary">3. End-to-End Project Support</h3>
+          <p class="text-body-sm text-light-on-surface-variant mt-1">Mendukung persiapan, pengujian, distribusi, instalasi, dan dukungan teknis.</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-md card-offset-sm">
+          <h3 class="font-title text-title-md text-light-primary">4. Operational Readiness</h3>
+          <p class="text-body-sm text-light-on-surface-variant mt-1">Mengutamakan pemeriksaan, dokumentasi, dan kesiapan perangkat sebelum digunakan.</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-md card-offset-sm">
+          <h3 class="font-title text-title-md text-light-primary">5. Scalable Project Planning</h3>
+          <p class="text-body-sm text-light-on-surface-variant mt-1">Perencanaan pengadaan dan distribusi menyesuaikan skala dan cakupan proyek.</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-md card-offset-sm">
+          <h3 class="font-title text-title-md text-light-primary">6. Collaborative Partnership</h3>
+          <p class="text-body-sm text-light-on-surface-variant mt-1">Berkoordinasi dengan pemda, penyelenggara, penyedia aplikasi, dan mitra terkait.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 13. COMMERCIAL OFFERING & PARTNERSHIP ==================== -->
+    <section id="penawaran" class="flex flex-col gap-gutter-lg">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-5">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCiX6yr6MEVqam9GulVKsdbBQzaCGD-q7psb70TdUfN5B-a1L0D_Jm8ZM6i7KGGKAHvUCtP69lv5MX9oNSCHvr2tO5eeHvi-qARWD95pqCO4zfWE7Mk02a54mCRqZi7lthuVH2l2gBYuYJnGXgTJ8d3cF9kHvrhaM-QHru4SpiTWYHYSuU0sd7lF-eXV12z81_G8n7MC66WL7GCEoXRq66b9DYeGwK0cUF6-yt3laL9tsIUItJpyxqoWKhjXD4KF8AqajoE" alt="Pertemuan kemitraan antara pemerintah daerah dan tim infrastruktur teknologi" class="w-full h-[240px] object-cover rounded-lg border-2 border-light-primary card-offset-sm" data-stitch-original-src="624c861f6bde1b01===../../images/scroll_partnership_meeting.jpg">
+        </div>
+        <div class="lg:col-span-7">
+          <span data-design-text-token="label-sm" class="px-gutter-md py-gutter-xs rounded-full bg-accent-cobalt-soft text-light-primary border border-light-primary font-label text-label-sm">13 — COMMERCIAL OFFERING &amp; PARTNERSHIP</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary mt-gutter-xs">
+            Penawaran Kerja Sama
+          </h2>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant mt-gutter-xs">
+            PT BIT membuka peluang kerja sama untuk mendukung kebutuhan infrastruktur Pilkades Digital melalui 3 opsi lingkup kerja sama yang disesuaikan dengan kebutuhan dan regulasi penyelenggara.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+        <article class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-lg card-offset-sm">
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-accent-amber-soft border border-light-primary font-label text-label-sm text-light-primary">PAKET 1</span>
+          <h3 class="font-title text-title-md text-light-primary mt-gutter-sm">Device Procurement</h3>
+          <ul class="text-body-sm text-light-on-surface mt-gutter-xs flex flex-col gap-1">
+            <li>• Pengadaan perangkat sesuai spesifikasi.</li>
+            <li>• Pemeriksaan dan pengujian perangkat.</li>
+            <li>• Pengemasan dan distribusi.</li>
+            <li>• Dokumentasi serta serah terima.</li>
+          </ul>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-lg card-offset-sm">
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">PAKET 2</span>
+          <h3 class="font-title text-title-md text-light-primary mt-gutter-sm">Procurement &amp; Deployment</h3>
+          <ul class="text-body-sm text-light-on-surface mt-gutter-xs flex flex-col gap-1">
+            <li>• Seluruh layanan Paket 1, ditambah:</li>
+            <li>• Konfigurasi, instalasi &amp; persiapan di lokasi.</li>
+            <li>• Pengujian kesiapan operasional.</li>
+            <li>• Pendampingan serah terima.</li>
+          </ul>
+        </article>
+
+        <article class="bg-light-primary text-light-on-primary border-2 border-light-primary rounded-md p-gutter-lg card-offset-sm">
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-accent-amber text-light-primary font-label text-label-sm">PAKET 3</span>
+          <h3 class="font-title text-title-md text-light-on-primary mt-gutter-sm">Integrated Technical Support</h3>
+          <ul class="text-body-sm opacity-90 mt-gutter-xs flex flex-col gap-1">
+            <li>• Pengadaan perangkat &amp; Deployment.</li>
+            <li>• Pelatihan operator.</li>
+            <li>• Dukungan teknis selama pelaksanaan.</li>
+            <li>• Penanganan kendala &amp; penggantian unit.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 14. CLOSING & CONTACT ==================== -->
+    <section id="kontak" class="bg-light-surface-container-lowest border-2 border-light-primary rounded-xl card-offset overflow-hidden">
+      <div class="p-gutter-xl text-center max-w-3xl mx-auto flex flex-col items-center gap-gutter-md">
+        <span data-design-text-token="label-sm" class="px-gutter-md py-gutter-xs rounded-full bg-accent-amber-soft border border-light-primary font-label text-label-sm text-light-primary">14 — CLOSING &amp; CONTACT</span>
+        <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-primary text-balance">
+          LET’S BUILD A MORE PREPARED DIGITAL VILLAGE ELECTION
+        </h2>
+        <p data-design-text-token="body-lg" class="text-body-lg text-light-on-surface text-pretty">
+          PT Bentang Inspira Teknologi berkomitmen mendukung penyelenggaraan Pilkades Digital melalui pengadaan perangkat yang terencana, proses implementasi yang terstruktur, serta dukungan teknis sesuai kebutuhan proyek.
+        </p>
+      </div>
+
+      <div class="bg-light-secondary text-light-on-secondary px-gutter-xl py-gutter-md border-t-2 border-light-primary grid grid-cols-2 md:grid-cols-5 gap-gutter-md">
+        <div><span class="text-label-sm opacity-80 block">Perusahaan</span><strong class="font-label text-label-md">PT BENTANG INSPIRA TEKNOLOGI</strong></div>
+        <div><span class="text-label-sm opacity-80 block">Website</span><strong class="font-label text-label-md">[Website]</strong></div>
+        <div><span class="text-label-sm opacity-80 block">Email</span><strong class="font-label text-label-md">[Email]</strong></div>
+        <div><span class="text-label-sm opacity-80 block">Telepon/WA</span><strong class="font-label text-label-md">[Nomor]</strong></div>
+        <div><span class="text-label-sm opacity-80 block">Alamat &amp; Logo</span><strong class="font-label text-label-md">[Alamat] • [Logo]</strong></div>
+      </div>
+    </section>
+
+    <!-- ==================== LAMPIRAN & CATATAN EDITORIAL ==================== -->
+    <section id="lampiran" class="bg-light-surface-container-low border-2 border-light-primary rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <span class="font-label text-label-sm text-light-secondary">LAMPIRAN &amp; CATATAN EDITORIAL</span>
+          <h2 class="font-headline text-headline-md text-light-primary">Data dan Dokumen yang Perlu Disiapkan</h2>
+        </div>
+        <a href="#cover" class="font-label text-label-md text-light-secondary hover:underline">Kembali ke Atas ↑</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md text-body-sm">
+        <div class="bg-light-surface-container-lowest border border-light-primary rounded-md p-gutter-md">
+          <h3 class="font-title text-title-md text-light-primary mb-1">1. Profil &amp; Legalitas + 2. Pengalaman</h3>
+          <p class="text-light-on-surface-variant">Akta, NIB, tahun berdiri, kontak resmi, visi/misi, kontrak proyek, berita acara serah terima, foto kegiatan, dan referensi resmi.</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-primary rounded-md p-gutter-md">
+          <h3 class="font-title text-title-md text-light-primary mb-1">3. Data Perangkat + 4. Operasional</h3>
+          <p class="text-light-on-surface-variant">Foto asli perangkat, merek/model/spek, garansi, unit cadangan, SOP pengadaan/QC/distribusi/instalasi/kendala, dan SLA.</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-primary rounded-md p-gutter-md">
+          <h3 class="font-title text-title-md text-light-primary mb-1">5. Data Komersial &amp; Editorial</h3>
+          <p class="text-light-on-surface-variant">Daftar harga, biaya logistik/instalasi/pelatihan, skema bayar, konsistensi nama legal, serta keakuratan peran &amp; relasi aplikasi (VoteNow/lainnya).</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.flow-step').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.flow-step').forEach(function (other) {
+            other.classList.remove('bg-accent-amber-soft', 'border-light-primary');
+            other.classList.add('bg-light-surface', 'border-light-outline-variant');
+          });
+          btn.classList.remove('bg-light-surface', 'border-light-outline-variant');
+          btn.classList.add('bg-accent-amber-soft', 'border-light-primary');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
