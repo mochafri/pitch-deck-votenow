@@ -43,7 +43,7 @@ export function VoteNowSlide() {
               className="hidden sm:block absolute -left-2 -bottom-2 w-full h-full rounded-[22px] bg-light-secondary border-2 border-light-primary"
             />
             <PitchImage
-              src={PITCH_IMAGES.votenowBooth}
+              src="/src/assets/images/4.jpeg"
               alt="Stasiun pemungutan suara digital VoteNow di TPS dengan tablet layar sentuh, printer termal resi, dan pemindai QR Code"
               fallbackLabel="Bilik Suara Digital VoteNow"
               className="relative z-10 w-full h-[250px] sm:h-[300px] lg:h-[320px] object-cover rounded-[22px] border-2 border-light-primary card-offset-sm"

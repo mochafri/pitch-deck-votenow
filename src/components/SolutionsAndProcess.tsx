@@ -52,7 +52,7 @@ export function SolutionSlide() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         <div className="lg:col-span-5">
           <PitchImage
-            src={PITCH_IMAGES.digitalKiosk}
+            src="/src/assets/images/3.png"
             alt="Terminal pemungutan suara layar sentuh, printer termal, dan pemindai QR"
             fallbackLabel="Perangkat Terminal TPS"
             className="w-full h-[220px] sm:h-[260px] object-cover rounded-[20px] border-2 border-light-primary card-offset-sm"

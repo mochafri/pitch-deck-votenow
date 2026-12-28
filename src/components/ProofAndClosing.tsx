@@ -597,23 +597,23 @@ export function ClosingSlide({
         <div>
           <span className="text-xs opacity-80 block font-medium">Website</span>
           <strong className="font-label text-xs sm:text-sm font-bold break-words">
-            {profile.website}
+            www.bit.co.id
           </strong>
         </div>
         <div>
           <span className="text-xs opacity-80 block font-medium">Email</span>
           <strong className="font-label text-xs sm:text-sm font-bold break-all">
-            {profile.email}
+            info@bit.co.id
           </strong>
         </div>
         <div>
           <span className="text-xs opacity-80 block font-medium">Telepon/WA</span>
           <strong className="font-label text-xs sm:text-sm font-bold tabular-nums break-words">
-            {profile.phone}
+            (022) 2500 579
           </strong>
         </div>
         <div className="col-span-2 md:col-span-1">
-          <span className="text-xs opacity-80 block font-medium">Alamat &amp; Logo</span>
+          <span className="text-xs opacity-80 block font-medium">Alamat</span>
           {profile.logoDataUrl ? (
             <div className="mt-1 flex flex-wrap items-center gap-2">
               <div className="inline-flex items-center bg-white/95 rounded-[6px] px-2 py-0.5">
@@ -629,7 +629,7 @@ export function ClosingSlide({
             </div>
           ) : (
             <strong className="font-label text-xs sm:text-sm font-bold break-words">
-              {profile.address} • {profile.logoText}
+              Sukaluyu, Bandung, Jawa Barat
             </strong>
           )}
         </div>

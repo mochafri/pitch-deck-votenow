@@ -89,7 +89,7 @@ export function CoverSlide({ profile, onNavigateSection, onOpenPresenter }: Cove
             <path d="M50 0L56 32L85 15L66 42L100 50L66 58L85 85L56 68L50 100L44 68L15 85L34 58L0 50L34 42L15 15L44 32Z" />
           </svg>
           <PitchImage
-            src={PITCH_IMAGES.hero}
+            src="/src/assets/images/1.png"
             alt="Suasana TPS Pilkades Digital modern dengan perangkat pemungutan suara layar sentuh"
             fallbackLabel="TPS Pilkades Digital"
             className="w-full h-[250px] sm:h-[310px] object-cover rounded-[20px] border-2 border-light-primary card-offset-sm"
@@ -299,7 +299,7 @@ export function ChallengesSlide() {
 
       <div className="lg:col-span-5">
         <PitchImage
-          src={PITCH_IMAGES.challengesLogistics}
+          src="/src/assets/images/2.png"
           alt="Distribusi logistik perangkat teknologi ke balai desa untuk persiapan Pilkades Digital"
           fallbackLabel="Distribusi Logistik TPS"
           className="w-full h-[300px] lg:h-[420px] object-cover rounded-[28px] border-2 border-light-primary card-offset"
