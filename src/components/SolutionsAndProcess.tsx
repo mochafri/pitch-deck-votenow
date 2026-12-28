@@ -61,7 +61,7 @@ export function SolutionSlide() {
 
         <div className="lg:col-span-7 flex flex-col gap-3">
           <span className="self-start px-4 py-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-xs font-semibold">
-            05 — SOLUSI KAMI: PILKADES DIGITAL
+            04 — SOLUSI KAMI: PILKADES DIGITAL
           </span>
           <h2 className="font-headline text-2xl sm:text-[32px] sm:leading-[38px] font-extrabold tracking-[-0.02em] text-light-primary text-balance">
             Dukungan Infrastruktur untuk Pilkades Digital
@@ -160,26 +160,11 @@ export function SolutionSlide() {
 }
 
 export function HardwareSlide({ hardwareSpecs }: { hardwareSpecs: HardwareSpecOverride }) {
-  const [selectedHardwareId, setSelectedHardwareId] = useState<string | null>(null);
-  const selectedHardware = HARDWARE_ITEMS.find((h) => h.id === selectedHardwareId) ?? null;
-
-  const specRows = [
-    { label: 'Nama & merek:', value: hardwareSpecs.brand },
-    { label: 'Model/tipe:', value: hardwareSpecs.model },
-    { label: 'Prosesor:', value: hardwareSpecs.processor },
-    { label: 'RAM & penyimpanan:', value: hardwareSpecs.ramStorage },
-    { label: 'Ukuran layar:', value: hardwareSpecs.screenSize },
-    { label: 'Sistem operasi:', value: hardwareSpecs.os },
-    { label: 'Konektivitas:', value: hardwareSpecs.connectivity },
-    { label: 'Garansi:', value: hardwareSpecs.warranty },
-    { label: 'Jumlah per TPS:', value: hardwareSpecs.qtyPerTps },
-  ];
-
   return (
     <section id="perangkat" className="flex flex-col gap-5 w-full">
       <div>
         <span className="inline-block px-4 py-1 rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-xs font-semibold">
-          07 — SOLUSI PENYEWAAN PERANGKAT
+          06 — SOLUSI PENYEWAAN PERANGKAT
         </span>
         <h2 className="font-headline text-2xl sm:text-[34px] sm:leading-[40px] font-extrabold tracking-[-0.02em] text-light-primary mt-2 text-balance">
           Penyewaan Perangkat Pilkades Digital
@@ -189,174 +174,24 @@ export function HardwareSlide({ hardwareSpecs }: { hardwareSpecs: HardwareSpecOv
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-        <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-          {HARDWARE_ITEMS.map((item) => {
-            const isSelected = selectedHardwareId === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setSelectedHardwareId(isSelected ? null : item.id)}
-                aria-pressed={isSelected}
-                className={`text-left border-2 border-light-primary rounded-[16px] p-5 card-offset-sm card-offset-hover flex flex-col gap-1.5 cursor-pointer transition-colors ${
-                  isSelected
-                    ? 'bg-accent-amber-soft'
-                    : 'bg-light-surface-container-lowest hover:bg-light-surface'
-                }`}
-              >
-                <div className="flex items-center justify-between w-full">
-                  {renderHardwareIcon(item.icon, item.iconColor)}
-                  <span className="font-mono text-[11px] font-semibold text-light-on-surface-variant tabular-nums">
-                    0{item.number}
-                  </span>
-                </div>
-                <h3 className="font-title text-base font-bold text-light-primary mt-1 leading-snug">
-                  {item.number}. {item.title}
-                </h3>
-                <p className="text-xs leading-relaxed text-light-on-surface-variant">{item.summary}</p>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="lg:col-span-4 bg-light-primary text-light-on-primary border-2 border-light-primary rounded-[16px] p-6 flex flex-col justify-between gap-4">
-          <div>
-            <div className="flex items-center justify-between gap-2 mb-4">
-              <h3 className="font-headline text-lg font-bold text-accent-amber">
-                {selectedHardware ? selectedHardware.title : 'Informasi Teknis Perangkat'}
-              </h3>
-              {selectedHardware && (
-                <button
-                  type="button"
-                  onClick={() => setSelectedHardwareId(null)}
-                  className="no-print text-xs font-label text-accent-amber-soft underline hover:text-white cursor-pointer shrink-0"
-                >
-                  Ringkasan
-                </button>
-              )}
-            </div>
-
-            {selectedHardware ? (
-              <div className="flex flex-col gap-3 text-xs sm:text-sm">
-                <div className="border-b border-light-primary-container pb-2.5">
-                  <span className="opacity-75 block text-xs">Peran operasional</span>
-                  <strong className="font-label font-semibold text-white">{selectedHardware.focusRole}</strong>
-                </div>
-                <div className="border-b border-light-primary-container pb-2.5">
-                  <span className="opacity-75 block text-xs">Referensi kategori</span>
-                  <strong className="font-label font-semibold text-accent-amber">{selectedHardware.specHighlight}</strong>
-                </div>
-                <div>
-                  <span className="opacity-75 block text-xs mb-1.5">Daftar pemeriksaan QC</span>
-                  <ul className="flex flex-col gap-1.5">
-                    {selectedHardware.keyChecks.map((chk, idx) => (
-                      <li key={idx} className="flex items-start gap-2 text-xs text-light-on-primary-container">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-accent-amber shrink-0 mt-0.5" aria-hidden="true" />
-                        <span>{chk}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ) : (
-              <dl className="flex flex-col gap-2 text-xs sm:text-sm">
-                {specRows.map((row, idx) => (
-                  <div
-                    key={row.label}
-                    className={`flex justify-between gap-3 ${
-                      idx < specRows.length - 1 ? 'border-b border-light-primary-container pb-1.5' : ''
-                    }`}
-                  >
-                    <dt className="opacity-80">{row.label}</dt>
-                    <dd className="font-label font-semibold text-right break-words">{row.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-          </div>
-
-          <p className="text-[11px] opacity-70 leading-relaxed">
-            {selectedHardware
-              ? 'Klik kartu lain atau "Ringkasan" untuk kembali ke tabel spesifikasi umum.'
-              : 'Klik salah satu kartu kategori perangkat di samping untuk melihat fokus peran & poin QC.'}
-          </p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function ProcessSlide() {
-  const [activeStageIndex, setActiveStageIndex] = useState<number>(6);
-
-  return (
-    <section id="proses" className="flex flex-col gap-6 w-full">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div className="lg:col-span-7">
-          <span className="inline-block px-4 py-1 rounded-full bg-accent-cobalt-soft text-light-primary border border-light-primary font-label text-xs font-semibold">
-            08 — PROSES PENYEWAAN &amp; DISTRIBUSI
-          </span>
-          <h2 className="font-headline text-2xl sm:text-[34px] sm:leading-[40px] font-extrabold tracking-[-0.02em] text-light-primary mt-2 text-balance">
-            Proses Penyewaan Hingga Distribusi
-          </h2>
-          <p className="text-sm leading-relaxed text-light-on-surface-variant mt-2">
-            PT BIT menerapkan 7 tahapan kerja terstruktur untuk membantu memastikan perangkat tersedia dan siap digunakan sesuai jadwal proyek.
-          </p>
-        </div>
-        <div className="lg:col-span-5">
-          <PitchImage
-            src={PITCH_IMAGES.fieldDeployment}
-            alt="Tim teknisi memeriksa dan mengemas perangkat di ruang staging sebelum pengiriman"
-            fallbackLabel="Ruang Staging & Pengemasan"
-            className="w-full h-[190px] sm:h-[200px] object-cover rounded-[20px] border-2 border-light-primary card-offset-sm"
-          />
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {DEPLOYMENT_STAGES.map((stage, idx) => {
-          const isHighlighted = activeStageIndex === idx;
-          const badgeStyle =
-            stage.accent === 'amber'
-              ? 'bg-accent-amber text-light-primary'
-              : stage.accent === 'cobalt'
-              ? 'bg-light-secondary text-light-on-secondary'
-              : 'bg-light-primary text-light-on-primary';
-
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+        {HARDWARE_ITEMS.map((item) => {
           return (
-            <button
-              key={stage.number}
-              type="button"
-              onClick={() => setActiveStageIndex(idx)}
-              aria-pressed={isHighlighted}
-              className={`text-left border-2 border-light-primary rounded-[16px] p-5 card-offset-sm card-offset-hover cursor-pointer transition-colors ${
-                stage.spanTwo ? 'sm:col-span-2' : ''
-              } ${
-                isHighlighted
-                  ? 'bg-accent-cobalt-soft/45'
-                  : 'bg-light-surface-container-lowest hover:bg-light-surface'
-              }`}
+            <div
+              key={item.id}
+              className="text-left border-2 border-light-primary rounded-[16px] p-5 card-offset-sm bg-light-surface-container-lowest flex flex-col gap-1.5"
             >
-              <span className={`inline-block px-2.5 py-0.5 rounded-full font-label text-xs font-semibold ${badgeStyle}`}>
-                {stage.number}
-              </span>
-              <h3 className="font-title text-base font-bold text-light-primary mt-2.5">{stage.title}</h3>
-              <p className="text-xs sm:text-sm leading-relaxed text-light-on-surface-variant mt-1">
-                {stage.description}
-                {stage.spanTwo && (
-                  <>
-                    {' '}
-                    <strong className="text-light-primary">HASIL:</strong> {stage.deliverable}
-                  </>
-                )}
-              </p>
-              {!stage.spanTwo && isHighlighted && (
-                <p className="text-xs text-light-primary font-medium mt-2.5 pt-2 border-t border-light-primary/20">
-                  <strong>Hasil:</strong> {stage.deliverable}
-                </p>
-              )}
-            </button>
+              <div className="flex items-center justify-between w-full">
+                {renderHardwareIcon(item.icon, item.iconColor)}
+                <span className="font-mono text-[11px] font-semibold text-light-on-surface-variant tabular-nums">
+                  0{item.number}
+                </span>
+              </div>
+              <h3 className="font-title text-base font-bold text-light-primary mt-1 leading-snug">
+                {item.number}. {item.title}
+              </h3>
+              <p className="text-xs leading-relaxed text-light-on-surface-variant">{item.summary}</p>
+            </div>
           );
         })}
       </div>
@@ -378,7 +213,7 @@ export function SupportSlide({ profile }: { profile: PitchProfile }) {
 
       <div className="lg:col-span-7 flex flex-col gap-4">
         <span className="self-start px-4 py-1 rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-xs font-semibold">
-          09 — DUKUNGAN TEKNIS &amp; KESIAPAN OPERASIONAL
+          07 — DUKUNGAN TEKNIS &amp; KESIAPAN OPERASIONAL
         </span>
         <h2 className="font-headline text-2xl sm:text-[34px] sm:leading-[40px] font-extrabold tracking-[-0.02em] text-light-primary text-balance">
           Dukungan Teknis dan Kesiapan Operasional

@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, Home, Layers, ScrollText } from 'lucide-react';
+import { ChevronDown, ChevronUp, FileDown, Home, Layers, ScrollText } from 'lucide-react';
 import { PITCH_SECTIONS } from '../data/pitchData';
 import { BrandMark } from './BrandMark';
 
@@ -8,6 +8,7 @@ interface PresenterBarProps {
   logoDataUrl?: string;
   onSelectIndex: (index: number) => void;
   onToggleViewMode: (mode: 'slide' | 'scroll') => void;
+  onExportPdf: () => void;
 }
 
 export function PresenterBar({
@@ -16,6 +17,7 @@ export function PresenterBar({
   logoDataUrl,
   onSelectIndex,
   onToggleViewMode,
+  onExportPdf,
 }: PresenterBarProps) {
   const current = PITCH_SECTIONS[activeIndex] ?? PITCH_SECTIONS[0];
   const isFirst = activeIndex === 0;
@@ -101,6 +103,19 @@ export function PresenterBar({
               </button>
             </div>
           )}
+
+          <div role="group" aria-label="Ekspor PDF" className="flex items-center gap-1.5">
+            <button
+              type="button"
+              disabled
+              title="Ekspor slide ke PDF (sementara dinonaktifkan)"
+              aria-label="Ekspor slide ke PDF (sementara dinonaktifkan)"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border-2 border-light-primary bg-light-surface-container-lowest text-light-primary text-[11px] font-label font-semibold opacity-40 cursor-not-allowed whitespace-nowrap"
+            >
+              <FileDown className="w-3 h-3" aria-hidden="true" />
+              <span className="hidden md:inline">Export PDF</span>
+            </button>
+          </div>
 
           <div
             role="group"

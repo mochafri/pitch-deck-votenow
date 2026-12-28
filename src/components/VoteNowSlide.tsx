@@ -73,7 +73,7 @@ export function VoteNowSlide() {
         <div className="lg:col-span-7 flex flex-col gap-4">
           <div className="flex flex-wrap items-center gap-2">
             <span className="px-4 py-1 rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-xs font-semibold">
-              06 — APLIKASI VOTENOW
+              05 — APLIKASI VOTENOW
             </span>
             <span className="font-mono text-xs font-semibold text-light-secondary">
               votenow.id

@@ -65,21 +65,14 @@ export const DEFAULT_HARDWARE_SPECS: HardwareSpecOverride = {
 };
 
 export const PITCH_IMAGES = {
-  hero: 'https://lh3.googleusercontent.com/aida/ALJJyrDIVZodPg_MuHC_au3DixP8HOtbVkIcsgbGYpvJs31fiLvW25344OiceNC_zQ0aucD6bquh8IIj52KxKytcMGxwmrV-C6T4KrnBo_F7f_ZeC6thdLoErZTcqbSoQOykZCJqynRvo7aReEgt_muIhqaSNfZJbML9-XzhWj_-c7QuH7HkE9pLNsIIgzUr95XpA2iKL5hsV_2BDBYXCEXA97zEAmUwEDXLHVyQLkFWP1kaWWma1giNbqfzYfr-yW7r',
-  overviewTeam:
-    'https://lh3.googleusercontent.com/aida/ALJJyrC8afzqVIThTz3LimhoZ_bWsqMflmCoqASX17cOCkdEAx8fyBBs4AQKbTuDqDuABfIh4MLPZ757zvnkyk4JyZtzZqO8JrOPs563yjsVk1OCMRrF_4hcbAw4n7qFEYmpm3ojAK8ojrmBxyyEYuaKZZ0ChUAUhm7GLd4DmXBhyT-7yxXOR655FlATBCuU81OoEIYIPRt8f3RC8XrcYg0LN7FROvdic70NJobkbrQd5xq8Ll1oBNQvHrnbmyTjHOQ',
-  challengesLogistics:
-    'https://lh3.googleusercontent.com/aida/ALJJyrB1oCLj2r28T1mSblvnWh9tA0t4X5XisOMBr8H7B8b6wIesHxfyMLwucO1aSVP9K6Uoy6zS7zcL4yOP1vL-Qw2PPp8mZ4bGG8o9724Uunwk_TPX5zwef5eA2_MhmfGDhW26sSrHAoCiIJeLlZLnpqaDelsLAfLLMM-FvZUsE1S5HoYevXCCUvkvQRL7-YhkNlrodZgRuP04J8ox0rRWyl90P3FMVUZ2C5UTrzm4gsLsAjXn9M0gMAbHECs_FeHwji4b_HZ7',
-  digitalKiosk:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBvE-CJ2h0gEnC3s0_SQydqJr0Q9-4VVUy1jeFDLZV8nEvXgBYJXhGljRjtAkfUDhaIJE_XLF5cgXdK7K4uLHGnutXTaxY7JigWkUjJ6qvP9NcBJ_FdZPeMfomyxm7m3aPeReu1FzTQw63dG3As8VSulimVYBCMsuj7vUaKXjBK30WsBpwG9JLIlhrNGon7YdQKw1Kt719AR7UBwPACWbixEUgpIuJ8CdoejWQ_JZY8YMFeng87JzmnZznjuN4',
-  fieldDeployment:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCX30vSNWHzTfe86ohk4D6aIXOHNqBH7ht3xBC3iWY2_TbO6sNAtqrqA3WROKiUTHe29K_FNV1HbnPXm5K3Dm3TmYzeeYsjjY4aYyLZRJpMH9wHdpw4OW1J2QIGuCm1W0Ps5FBUOrQB4FOHMKNA3x6yUbnnpDIRqY9BN1TNQ5iQbMXdTKUWJ-fimTW-xFkVbink2fYwmGD493xKRqBE59WDE9QAtsyxrDFhA-rWd-FPFSpKMR0ss934Gum8uDrzwA',
-  supportHelpdesk:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDhGOzKPo-RBDxrOqfIxgYraxTC8rI3CW4OWYRkBIWl-Ifo5mxtSdHjS5aVWy2Ts0t0uDDoeaCK-LJ91Oz2RP1pmIgdoASc2CTA9fI-KTLeGMNE9SVOtfOMzL7Ku7UMK9mD2yHLDYU6zhneoNme_yE7jxRZAvsOyqH5BEkOAbKIPDEkQkjhz-5jbiX895EDYnE1rJ3C87gLylYFOK4BuTp9pDLXT_sISRPdmMKmyXVp4Pq7gFPb8Undcn7pWZRJfyE',
-  qaTesting:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBbFrvn67EOt_-IFw2AtzrYdalrFHDcSwUiAQdMUZM_vmiQrK9hheIfszij6iw9kDrKhnij28sEYB76EcjLw3nAUcCVgHI-gggWRlVPBIgXSfD_U6aR__SnsJUWpAs-9uBzgb4We7RzbPVQ-Rc09oj1Qq1yd5K9Cix96W-I7hSeuiUFboBC9uL_kn29slIHnknD3zukzVognMFChYUwX-lqBRR6lHKzj5XtjyIMU5lQx_hoj8zIQkzWci5F',
-  partnershipMeeting:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCiX6yr6MEVqam9GulVKsdbBQzaCGD-q7psb70TdUfN5B-a1L0D_Jm8ZM6i7KGGKAHvUCtP69lv5MX9oNSCHvr2tO5eeHvi-qARWD95pqCO4zfWE7Mk02a54mCRqZi7lthuVH2l2gBYuYJnGXgTJ8d3cF9kHvrhaM-QHru4SpiTWYHYSuU0sd7lF-eXV12z81_G8n7MC66WL7GCEoXRq66b9DYeGwK0cUF6-yt3laL9tsIUItJpyxqoWKhjXD4KF8AqajoE',
+  hero: '/src/assets/images/hero.jpg',
+  overviewTeam: '/src/assets/images/overview-team.jpg',
+  challengesLogistics: '/src/assets/images/challenges-logistics.jpg',
+  digitalKiosk: '/src/assets/images/digital-kiosk.jpg',
+  fieldDeployment: '/src/assets/images/field-deployment.jpg',
+  supportHelpdesk: '/src/assets/images/support-helpdesk.jpg',
+  qaTesting: '/src/assets/images/qa-testing.jpg',
+  partnershipMeeting: '/src/assets/images/partnership-meeting.jpg',
   votenowBooth: '/src/assets/images/votenow_booth_showcase_1798427505369.jpg',
   logoBit: '/src/assets/images/logo-bit.png',
   logoVotenow: '/src/assets/images/logo-votenow.png',
@@ -134,7 +127,7 @@ export const NAV_ITEMS = [
   { id: 'overview', label: 'Portofolio' },
   { id: 'solusi', label: 'Solusi' },
   { id: 'perangkat', label: 'Perangkat' },
-  { id: 'proses', label: 'Proses' },
+  { id: 'dukungan', label: 'Dukungan' },
   { id: 'pengalaman', label: 'Pengalaman' },
   { id: 'penawaran', label: 'Penawaran' },
 ] as const;
@@ -142,17 +135,15 @@ export const NAV_ITEMS = [
 export const PITCH_SECTIONS = [
   { id: 'cover', number: '01', title: 'Sampul & Ringkasan Utama' },
   { id: 'overview', number: '02', title: 'Portofolio Pilkades Digital 2025–2026' },
-  { id: 'kapabilitas', number: '03', title: 'Studi Kasus & Capaian Implementasi' },
-  { id: 'tantangan', number: '04', title: 'Latar Belakang & Tantangan' },
-  { id: 'solusi', number: '05', title: 'Solusi Kami: Pilkades Digital' },
-  { id: 'votenow', number: '06', title: 'Aplikasi VoteNow (votenow.id)' },
-  { id: 'perangkat', number: '07', title: 'Penyewaan Perangkat' },
-  { id: 'proses', number: '08', title: 'Proses Penyewaan & Distribusi' },
-  { id: 'dukungan', number: '09', title: 'Dukungan Teknis & Kesiapan' },
-  { id: 'kualitas', number: '10', title: 'Kualitas, Keamanan & Risiko' },
-  { id: 'keunggulan', number: '11', title: 'Mengapa Memilih PT BIT?' },
-  { id: 'penawaran', number: '12', title: 'Penawaran & Kemitraan' },
-  { id: 'kontak', number: '13', title: 'Penutup & Kontak' },
+  { id: 'tantangan', number: '03', title: 'Latar Belakang & Tantangan' },
+  { id: 'solusi', number: '04', title: 'Solusi Kami: Pilkades Digital' },
+  { id: 'votenow', number: '05', title: 'Aplikasi VoteNow (votenow.id)' },
+  { id: 'perangkat', number: '06', title: 'Penyewaan Perangkat' },
+  { id: 'dukungan', number: '07', title: 'Dukungan Teknis & Kesiapan' },
+  { id: 'kualitas', number: '08', title: 'Kualitas, Keamanan & Risiko' },
+  { id: 'keunggulan', number: '09', title: 'Mengapa Memilih PT BIT?' },
+  { id: 'penawaran', number: '10', title: 'Penawaran & Kemitraan' },
+  { id: 'kontak', number: '11', title: 'Penutup & Kontak' },
 ] as const;
 
 export const CAPABILITIES = [
@@ -316,19 +307,8 @@ export const HARDWARE_ITEMS: HardwareItem[] = [
     specHighlight: 'UPS & proteksi tegangan',
   },
   {
-    id: 'operational',
-    number: '5',
-    icon: 'router',
-    iconColor: 'amber',
-    title: 'Pendukung Operasional',
-    summary: 'Contoh: kabel, adaptor, router, pelindung perangkat, perlengkapan instalasi.',
-    focusRole: 'Konektivitas, kerapian & proteksi fisik',
-    keyChecks: ['Kelengkapan kabel & adaptor', 'Pengujian router/modem', 'Casing & pelindung transportasi'],
-    specHighlight: 'Aksesori instalasi & jaringan',
-  },
-  {
     id: 'backup',
-    number: '6',
+    number: '5',
     icon: 'inventory',
     iconColor: 'amber',
     title: 'Perangkat Cadangan',

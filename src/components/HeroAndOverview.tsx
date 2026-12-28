@@ -126,11 +126,11 @@ export function CoverSlide({ profile, onNavigateSection, onOpenPresenter }: Cove
           </div>
           <div>
             <span className="text-xs opacity-80 block font-medium">Website</span>
-            <span className="font-label text-sm font-bold">{profile.website}</span>
+            <span className="font-label text-sm font-bold">www.bit.co.id</span>
           </div>
           <div>
             <span className="text-xs opacity-80 block font-medium">Tahun Presentasi</span>
-            <span className="font-label text-sm font-bold tabular-nums">{profile.presentationYear}</span>
+            <span className="font-label text-sm font-bold tabular-nums">2026</span>
           </div>
         </div>
 
@@ -265,7 +265,7 @@ export function ChallengesSlide() {
     <section id="tantangan" className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center w-full">
       <div className="lg:col-span-7 flex flex-col gap-4">
         <span className="self-start px-4 py-1 rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-xs font-semibold">
-          04 — LATAR BELAKANG &amp; TANTANGAN
+          03 — LATAR BELAKANG &amp; TANTANGAN
         </span>
         <h2 className="font-headline text-2xl sm:text-[34px] sm:leading-[40px] font-extrabold tracking-[-0.02em] text-light-primary text-balance">
           Tantangan Penyelenggaraan Pilkades

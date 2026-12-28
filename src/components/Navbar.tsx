@@ -44,7 +44,6 @@ export function Navbar({ activeSection, scrollProgress, logoDataUrl, onNavigateS
               activeSection === item.id ||
               (item.id === 'overview' && (activeSection === 'kapabilitas' || activeSection === 'tantangan')) ||
               (item.id === 'solusi' && activeSection === 'votenow') ||
-              (item.id === 'proses' && activeSection === 'dukungan') ||
               (item.id === 'pengalaman' && (activeSection === 'kualitas' || activeSection === 'keunggulan'));
 
             return (

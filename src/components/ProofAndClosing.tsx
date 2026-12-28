@@ -14,6 +14,7 @@ import {
   PARTNERSHIP_PACKAGES,
   PITCH_IMAGES,
   PitchProfile,
+  PORTFOLIO_STATS,
   WHY_CHOOSE_ITEMS,
 } from '../data/pitchData';
 import { PitchImage } from './PitchImage';
@@ -158,7 +159,7 @@ export function QualitySlide() {
     <section id="kualitas" className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center w-full">
       <div className="lg:col-span-7 flex flex-col gap-4">
         <span className="self-start px-4 py-1 rounded-full bg-accent-cobalt-soft text-light-primary border border-light-primary font-label text-xs font-semibold">
-          12 — KUALITAS, KEAMANAN &amp; MANAJEMEN RISIKO
+          08 — KUALITAS, KEAMANAN &amp; MANAJEMEN RISIKO
         </span>
         <h2 className="font-headline text-2xl sm:text-[34px] sm:leading-[40px] font-extrabold tracking-[-0.02em] text-light-primary text-balance">
           Kualitas, Keamanan, dan Mitigasi Risiko
@@ -174,7 +175,7 @@ export function QualitySlide() {
           <div className="bg-light-surface-container-lowest border-2 border-light-primary rounded-[16px] p-4 card-offset-sm">
             <h3 className="font-title text-base font-bold text-light-primary mb-1.5">Manajemen Risiko</h3>
             <p className="text-xs leading-relaxed text-light-on-surface-variant">
-              Mitigasi gangguan listrik (UPS), kerusakan perangkat (unit pengganti), keterlambatan logistik, kendala penggunaan (pelatihan), dan konektivitas.
+              Mitigasi gangguan listrik (Power Pack), kerusakan perangkat (unit pengganti), keterlambatan logistik, kendala penggunaan (pelatihan), dan konektivitas.
             </p>
           </div>
           <div className="bg-light-surface-container-lowest border-2 border-light-primary rounded-[16px] p-4 card-offset-sm">
@@ -207,7 +208,7 @@ export function WhyChooseSlide() {
     <section id="keunggulan" className="flex flex-col gap-5 w-full">
       <div>
         <span className="inline-block px-4 py-1 rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-xs font-semibold">
-          13 — MENGAPA MEMILIH PT BIT?
+          09 — MENGAPA MEMILIH PT BIT?
         </span>
         <h2 className="font-headline text-2xl sm:text-[34px] sm:leading-[40px] font-extrabold tracking-[-0.02em] text-light-primary mt-2 text-balance">
           Mengapa Memilih PT Bentang Inspira Teknologi?
@@ -228,6 +229,16 @@ export function WhyChooseSlide() {
             </p>
           </div>
         ))}
+        <div className="bg-light-surface-container-lowest border-2 border-light-primary rounded-[16px] p-5 card-offset-sm card-offset-hover">
+          <h3 className="font-title text-base font-bold text-light-primary">
+            7. Pengalaman Pelaksanaan
+          </h3>
+          <p className="text-xs sm:text-sm leading-relaxed text-light-on-surface-variant mt-1.5">
+            Rekam jejak VoteNow: {PORTFOLIO_STATS.totalProjects} pelaksanaan di {PORTFOLIO_STATS.totalVillages} desa,
+            {PORTFOLIO_STATS.totalTps} TPS, dan {PORTFOLIO_STATS.totalDpt.toLocaleString('id-ID')} DPT terlayani
+            (partisipasi gabungan {PORTFOLIO_STATS.participation}%).
+          </p>
+        </div>
       </div>
     </section>
   );
@@ -252,7 +263,7 @@ export function PackagesSlide({ selectedPackageId, onSelectPackage }: PackagesSl
         </div>
         <div className="lg:col-span-7">
           <span className="inline-block px-4 py-1 rounded-full bg-accent-cobalt-soft text-light-primary border border-light-primary font-label text-xs font-semibold">
-            14 — PENAWARAN &amp; KEMITRAAN
+            10 — PENAWARAN &amp; KEMITRAAN
           </span>
           <h2 className="font-headline text-2xl sm:text-[34px] sm:leading-[40px] font-extrabold tracking-[-0.02em] text-light-primary mt-2 text-balance">
             Penawaran Kerja Sama
@@ -392,7 +403,7 @@ export function ClosingSlide({
     >
       <div className="p-6 sm:p-10 text-center max-w-3xl mx-auto flex flex-col items-center gap-4">
         <span className="px-4 py-1 rounded-full bg-accent-amber-soft border border-light-primary font-label text-xs font-semibold text-light-primary">
-          15 — PENUTUP &amp; KONTAK
+          11 — PENUTUP &amp; KONTAK
         </span>
         <h2 className="font-display text-[26px] leading-[32px] sm:text-[38px] sm:leading-[44px] font-extrabold tracking-[-0.025em] text-light-primary text-balance">
           MARI WUJUDKAN PILKADES DIGITAL YANG LEBIH SIAP

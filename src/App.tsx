@@ -21,7 +21,7 @@ const gsapConfig = {
   },
 };
 import { ChallengesSlide, CoverSlide } from './components/HeroAndOverview';
-import { PortfolioCasesSlide, PortfolioStatsSlide } from './components/PortfolioSlides';
+import { PortfolioStatsSlide } from './components/PortfolioSlides';
 import { Navbar } from './components/Navbar';
 import { PresenterBar } from './components/PresenterBar';
 import { ProfileEditorDrawer } from './components/ProfileEditorDrawer';
@@ -34,11 +34,16 @@ import {
 import { SlideRail } from './components/SlideRail';
 import {
   HardwareSlide,
-  ProcessSlide,
   SolutionSlide,
   SupportSlide,
 } from './components/SolutionsAndProcess';
 import { VoteNowSlide } from './components/VoteNowSlide';
+import {
+  buildPdfFromSlideImages,
+  captureSlideToJpeg,
+  getSlideFontEmbedCSS,
+} from './utils/exportSlide';
+import { ExportPdfDialog } from './components/ExportPdfDialog';
 import {
   DEFAULT_HARDWARE_SPECS,
   DEFAULT_PITCH_PROFILE,
@@ -69,6 +74,12 @@ export default function App() {
   const [direction, setDirection] = useState<'down' | 'up'>('down');
   const [scrollProgress, setScrollProgress] = useState<number>(0);
   const [editorOpen, setEditorOpen] = useState<boolean>(false);
+  const [exportDialogOpen, setExportDialogOpen] = useState<boolean>(false);
+  const [exportingPdf, setExportingPdf] = useState<boolean>(false);
+  const [exportProgress, setExportProgress] = useState<{ current: number; total: number }>({
+    current: 0,
+    total: 0,
+  });
 
   // Shared interactive states across both Slide & Scroll views
   const [selectedPackageId, setSelectedPackageId] = useState<string>('paket-3');
@@ -86,6 +97,7 @@ export default function App() {
   const scrollMainRef = useRef<HTMLElement | null>(null);
   const wheelLockRef = useRef<number>(0);
   const touchStartYRef = useRef<number | null>(null);
+  const exportingRef = useRef<boolean>(false);
 
   const activeSection = PITCH_SECTIONS[activeIndex]?.id ?? 'cover';
 
@@ -143,11 +155,97 @@ export default function App() {
     [activeIndex]
   );
 
+  const handleExportPdf = useCallback(() => {
+    setExportDialogOpen(true);
+  }, []);
+
+  const runPdfExport = useCallback(
+    async (selectedIds: string[]) => {
+      const indices = selectedIds
+        .map((id) => PITCH_SECTIONS.findIndex((s) => s.id === id))
+        .filter((i) => i >= 0)
+        .sort((a, b) => a - b);
+
+      if (indices.length === 0) return;
+
+      const prevViewMode = viewMode;
+      const prevActiveIndex = activeIndex;
+
+      setExportDialogOpen(false);
+      exportingRef.current = true;
+      setExportingPdf(true);
+      setExportProgress({ current: 0, total: indices.length });
+      setViewMode('slide');
+
+      const pages: Array<{ dataUrl: string; width: number; height: number }> = [];
+
+      try {
+        if (document.fonts?.ready) {
+          await document.fonts.ready;
+        }
+
+        let fontEmbedCSS: string | undefined;
+
+        for (let k = 0; k < indices.length; k += 1) {
+          const section = PITCH_SECTIONS[indices[k]];
+          setExportProgress({ current: k + 1, total: indices.length });
+          setDirection('down');
+          setActiveIndex(indices[k]);
+
+          // Wait for React to render the slide and for layout/images to settle.
+          await new Promise<void>((resolve) => {
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+          });
+          await new Promise<void>((resolve) => setTimeout(resolve, 120));
+
+          const el = document.getElementById(section.id);
+          if (!el) continue;
+
+          if (!fontEmbedCSS) {
+            fontEmbedCSS = await getSlideFontEmbedCSS(el);
+          }
+
+          const page = await captureSlideToJpeg(el, fontEmbedCSS);
+          pages.push(page);
+        }
+
+        if (pages.length > 0) {
+          await buildPdfFromSlideImages(pages, 'PT-BIT-Pitch-Deck.pdf');
+        }
+      } catch (error) {
+        console.error('Gagal mengekspor PDF:', error);
+        window.alert('Gagal mengekspor PDF. Silakan coba lagi.');
+      } finally {
+        exportingRef.current = false;
+        setExportingPdf(false);
+        setExportProgress({ current: 0, total: 0 });
+        setViewMode(prevViewMode);
+        setActiveIndex(prevActiveIndex);
+      }
+    },
+    [activeIndex, viewMode]
+  );
+
   // GSAP Slide Mode entrance choreography + ambient starburst rotation
   useLayoutEffect(() => {
     if (viewMode !== 'slide') return;
     const node = activeSlideContentRef.current;
     if (!node) return;
+
+    // Skip entrance choreography while exporting slides so captures are static/complete.
+    if (exportingRef.current) {
+      const staticEls = node.querySelectorAll('h1, h2, article, section img');
+      gsap.killTweensOf(node);
+      gsap.killTweensOf(staticEls);
+      gsap.set(node, { opacity: 1, y: 0, scale: 1, clearProps: 'all' });
+      gsap.set(staticEls, { opacity: 1, y: 0, scale: 1, clearProps: 'all' });
+      const starburst = node.querySelector('.gsap-starburst');
+      if (starburst) {
+        gsap.killTweensOf(starburst);
+        gsap.set(starburst, { rotation: 0 });
+      }
+      return;
+    }
 
     // Check for reduced motion preference
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -524,8 +622,6 @@ export default function App() {
         );
       case 'overview':
         return <PortfolioStatsSlide />;
-      case 'kapabilitas':
-        return <PortfolioCasesSlide />;
       case 'tantangan':
         return <ChallengesSlide />;
       case 'solusi':
@@ -534,8 +630,6 @@ export default function App() {
         return <VoteNowSlide />;
       case 'perangkat':
         return <HardwareSlide hardwareSpecs={hardwareSpecs} />;
-      case 'proses':
-        return <ProcessSlide />;
       case 'dukungan':
         return <SupportSlide profile={profile} />;
       case 'kualitas':
@@ -564,10 +658,32 @@ export default function App() {
     }
   };
 
+  const exportDialog = (
+    <ExportPdfDialog
+      open={exportDialogOpen && !exportingPdf}
+      onClose={() => setExportDialogOpen(false)}
+      onExport={(ids) => void runPdfExport(ids)}
+    />
+  );
+
+  const exportOverlay = exportingPdf ? (
+    <div
+      className="no-print fixed inset-0 z-[95] flex flex-col items-center justify-center gap-3 bg-light-surface/95 backdrop-blur-sm"
+      role="status"
+      aria-live="polite"
+    >
+      <div className="w-10 h-10 rounded-full border-4 border-light-primary/20 border-t-light-secondary animate-spin" />
+      <p className="font-headline text-sm font-bold text-light-primary">Mengekspor PDF…</p>
+      <p className="font-label text-xs font-semibold text-light-on-surface-variant tabular-nums">
+        Slide {exportProgress.current} dari {exportProgress.total}
+      </p>
+    </div>
+  ) : null;
+
   if (viewMode === 'slide') {
     const currentSlide = PITCH_SECTIONS[activeIndex] ?? PITCH_SECTIONS[0];
     return (
-      <div className="h-[100dvh] flex flex-col overflow-hidden">
+      <div className="slide-mode-root h-[100dvh] flex flex-col overflow-hidden">
         <div
           className="no-print h-[4px] w-full bg-light-surface-container-high/80 overflow-hidden shrink-0"
           aria-hidden="true"
@@ -601,6 +717,7 @@ export default function App() {
           logoDataUrl={profile.logoDataUrl}
           onSelectIndex={goToSlide}
           onToggleViewMode={handleToggleViewMode}
+          onExportPdf={handleExportPdf}
         />
 
         <ProfileEditorDrawer
@@ -610,6 +727,9 @@ export default function App() {
           hardwareSpecs={hardwareSpecs}
           onSave={handleSaveData}
         />
+
+        {exportDialog}
+        {exportOverlay}
       </div>
     );
   }
@@ -639,6 +759,7 @@ export default function App() {
           logoDataUrl={profile.logoDataUrl}
           onSelectIndex={(idx) => handleNavigateSection(PITCH_SECTIONS[idx].id)}
           onToggleViewMode={handleToggleViewMode}
+          onExportPdf={handleExportPdf}
         />
       </div>
 
@@ -649,6 +770,9 @@ export default function App() {
         hardwareSpecs={hardwareSpecs}
         onSave={handleSaveData}
       />
+
+      {exportDialog}
+      {exportOverlay}
     </div>
   );
 }
