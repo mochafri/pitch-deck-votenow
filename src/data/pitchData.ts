@@ -150,11 +150,9 @@ export const PITCH_SECTIONS = [
   { id: 'perangkat', number: '07', title: 'Pengadaan Perangkat' },
   { id: 'proses', number: '08', title: 'Proses Pengadaan & Distribusi' },
   { id: 'dukungan', number: '09', title: 'Dukungan Teknis & Kesiapan' },
-  { id: 'pengalaman', number: '10–11', title: 'Pengalaman & Kapasitas' },
   { id: 'kualitas', number: '12', title: 'Kualitas, Keamanan & Risiko' },
   { id: 'keunggulan', number: '13', title: 'Mengapa Memilih PT BIT?' },
   { id: 'penawaran', number: '14', title: 'Penawaran & Kemitraan' },
-  { id: 'kontak', number: '15', title: 'Penutup & Kontak' },
   { id: 'lampiran', number: 'LP', title: 'Lampiran & Catatan Editorial' },
 ] as const;
 

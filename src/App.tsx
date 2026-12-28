@@ -26,8 +26,6 @@ import { Navbar } from './components/Navbar';
 import { PresenterBar } from './components/PresenterBar';
 import { ProfileEditorDrawer } from './components/ProfileEditorDrawer';
 import {
-  ClosingSlide,
-  ExperienceSlide,
   LampiranSlide,
   PackagesSlide,
   QualitySlide,
@@ -51,8 +49,8 @@ import {
 
 gsap.registerPlugin(ScrollTrigger);
 
-const PROFILE_STORAGE_KEY = 'ptbit_pitch_profile_v1';
-const SPECS_STORAGE_KEY = 'ptbit_hardware_specs_v1';
+const PROFILE_STORAGE_KEY = 'ptbit_pitch_profile_v2';
+const SPECS_STORAGE_KEY = 'ptbit_hardware_specs_v2';
 const TOTAL_SLIDES = PITCH_SECTIONS.length;
 
 function loadStored<T>(key: string, fallback: T): T {
@@ -123,7 +121,7 @@ export default function App() {
       setSelectedPackageId(pkgId);
       if (openForm) {
         setInquiryOpen(true);
-        handleNavigateSection('kontak');
+        handleNavigateSection('penawaran');
       }
     },
     [handleNavigateSection]
@@ -540,8 +538,6 @@ export default function App() {
         return <ProcessSlide />;
       case 'dukungan':
         return <SupportSlide profile={profile} />;
-      case 'pengalaman':
-        return <ExperienceSlide profile={profile} />;
       case 'kualitas':
         return <QualitySlide />;
       case 'keunggulan':
@@ -551,16 +547,6 @@ export default function App() {
           <PackagesSlide
             selectedPackageId={selectedPackageId}
             onSelectPackage={handleSelectPackage}
-          />
-        );
-      case 'kontak':
-        return (
-          <ClosingSlide
-            profile={profile}
-            selectedPackageId={selectedPackageId}
-            onSelectPackage={setSelectedPackageId}
-            inquiryOpen={inquiryOpen}
-            onToggleInquiry={setInquiryOpen}
           />
         );
       case 'lampiran':
