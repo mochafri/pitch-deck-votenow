@@ -29,7 +29,7 @@ const PROFILE_FIELDS: Array<{ key: Exclude<keyof PitchProfile, 'logoDataUrl'>; l
   { key: 'slaChannel', label: 'Kanal Dukungan', group: 'Operasional & SLA' },
   { key: 'slaCoverage', label: 'Wilayah Cakupan SLA', group: 'Operasional & SLA' },
   { key: 'slaTechnicians', label: 'Jumlah Teknisi SLA', group: 'Operasional & SLA' },
-  { key: 'monthlyProcurement', label: 'Pengadaan / Bulan', group: 'Kapasitas' },
+  { key: 'monthlyProcurement', label: 'Penyewaan / Bulan', group: 'Kapasitas' },
   { key: 'weeklyDistribution', label: 'Distribusi / Hari-Minggu', group: 'Kapasitas' },
   { key: 'technicalStaff', label: 'Personel Teknis', group: 'Kapasitas' },
   { key: 'serviceRegion', label: 'Wilayah Layanan', group: 'Kapasitas' },

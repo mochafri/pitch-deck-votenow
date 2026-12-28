@@ -67,7 +67,7 @@ export function SolutionSlide() {
             Dukungan Infrastruktur untuk Pilkades Digital
           </h2>
           <p className="text-sm leading-relaxed text-light-on-surface-variant">
-            PT BIT menawarkan dukungan pengadaan dan kesiapan infrastruktur perangkat untuk membantu pelaksanaan Pilkades Digital.
+            PT BIT menawarkan dukungan penyewaan dan kesiapan infrastruktur perangkat untuk membantu pelaksanaan Pilkades Digital.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-light-on-surface">
@@ -152,7 +152,7 @@ export function SolutionSlide() {
         </div>
 
         <p className="text-xs leading-relaxed text-light-on-surface-variant mt-2.5">
-          <strong className="text-light-primary">Catatan:</strong> Layanan aplikasi Pilkades Digital PT BIT adalah <strong className="text-light-primary">VoteNow (votenow.id)</strong>, yang dapat dipadukan secara terintegrasi dengan pengadaan perangkat dan dukungan teknis di bagian berikutnya.
+          <strong className="text-light-primary">Catatan:</strong> Layanan aplikasi Pilkades Digital PT BIT adalah <strong className="text-light-primary">VoteNow (votenow.id)</strong>, yang dapat dipadukan secara terintegrasi dengan penyewaan perangkat dan dukungan teknis di bagian berikutnya.
         </p>
       </div>
     </section>
@@ -179,13 +179,13 @@ export function HardwareSlide({ hardwareSpecs }: { hardwareSpecs: HardwareSpecOv
     <section id="perangkat" className="flex flex-col gap-5 w-full">
       <div>
         <span className="inline-block px-4 py-1 rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-xs font-semibold">
-          07 — SOLUSI PENGADAAN PERANGKAT
+          07 — SOLUSI PENYEWAAN PERANGKAT
         </span>
         <h2 className="font-headline text-2xl sm:text-[34px] sm:leading-[40px] font-extrabold tracking-[-0.02em] text-light-primary mt-2 text-balance">
-          Pengadaan Perangkat Pilkades Digital
+          Penyewaan Perangkat Pilkades Digital
         </h2>
         <p className="text-sm leading-relaxed text-light-on-surface-variant mt-1 max-w-4xl">
-          PT BIT mendukung kebutuhan perangkat untuk pelaksanaan Pilkades Digital melalui pengadaan berdasarkan spesifikasi teknis, jumlah kebutuhan, dan kondisi lokasi pelaksanaan. (Cantumkan hanya perangkat yang masuk paket pengadaan aktual).
+          PT BIT mendukung kebutuhan perangkat untuk pelaksanaan Pilkades Digital melalui penyewaan berdasarkan spesifikasi teknis, jumlah kebutuhan, dan kondisi lokasi pelaksanaan. (Cantumkan hanya perangkat yang masuk paket penyewaan aktual).
         </p>
       </div>
 
@@ -295,10 +295,10 @@ export function ProcessSlide() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div className="lg:col-span-7">
           <span className="inline-block px-4 py-1 rounded-full bg-accent-cobalt-soft text-light-primary border border-light-primary font-label text-xs font-semibold">
-            08 — PROSES PENGADAAN &amp; DISTRIBUSI
+            08 — PROSES PENYEWAAN &amp; DISTRIBUSI
           </span>
           <h2 className="font-headline text-2xl sm:text-[34px] sm:leading-[40px] font-extrabold tracking-[-0.02em] text-light-primary mt-2 text-balance">
-            Proses Pengadaan Hingga Distribusi
+            Proses Penyewaan Hingga Distribusi
           </h2>
           <p className="text-sm leading-relaxed text-light-on-surface-variant mt-2">
             PT BIT menerapkan 7 tahapan kerja terstruktur untuk membantu memastikan perangkat tersedia dan siap digunakan sesuai jadwal proyek.

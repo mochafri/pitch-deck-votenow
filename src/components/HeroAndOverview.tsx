@@ -43,11 +43,11 @@ export function CoverSlide({ profile, onNavigateSection, onOpenPresenter }: Cove
           </div>
 
           <h1 className="font-display text-[30px] leading-[36px] sm:text-[42px] sm:leading-[48px] xl:text-[50px] xl:leading-[56px] tracking-[-0.03em] font-extrabold text-light-primary text-balance">
-            SOLUSI INFRASTRUKTUR PEMILIHAN KEPALA DESA DIGITAL
+            SOLUSI PILKADES DIGITAL CEPAT, AMAN, MUDAH DAN EFISIEN
           </h1>
 
           <p className="font-headline text-lg sm:text-2xl leading-snug font-bold text-light-secondary">
-            Pengadaan Perangkat Terintegrasi &amp; Dukungan Teknis untuk Pilkades Digital
+            Penyewaan Perangkat Terintegrasi &amp; Dukungan Teknis untuk Pilkades Digital
           </p>
 
           <p className="text-sm sm:text-base leading-relaxed text-light-on-surface text-pretty max-w-2xl">

@@ -111,7 +111,7 @@ export function ExperienceSlide({ profile }: { profile: PitchProfile }) {
             11 — KAPASITAS &amp; SKALABILITAS PROYEK
           </span>
           <h2 className="font-headline text-2xl font-bold tracking-[-0.015em] text-light-primary mt-3">
-            Kapasitas Pengadaan dan Distribusi
+            Kapasitas Penyewaan dan Distribusi
           </h2>
           <p className="text-xs sm:text-sm leading-relaxed text-light-on-surface-variant mt-1.5">
             Perencanaan kebutuhan berdasarkan jumlah TPS, pengelolaan inventaris, koordinasi pemasok, QC sebelum distribusi, pengemasan, serah terima, dan perangkat cadangan.
@@ -119,7 +119,7 @@ export function ExperienceSlide({ profile }: { profile: PitchProfile }) {
 
           <div className="grid grid-cols-2 gap-3 mt-5 text-xs sm:text-sm">
             <div className="p-3.5 rounded-[6px] bg-light-surface border border-light-outline-variant">
-              <span className="text-light-on-surface-variant block text-xs">Pengadaan/bulan</span>
+              <span className="text-light-on-surface-variant block text-xs">Penyewaan/bulan</span>
               <strong className="font-label font-bold text-light-primary tabular-nums block mt-0.5">
                 {profile.monthlyProcurement}
               </strong>
@@ -146,7 +146,7 @@ export function ExperienceSlide({ profile }: { profile: PitchProfile }) {
         </div>
 
         <div className="bg-light-secondary text-light-on-secondary rounded-[16px] p-4 text-xs sm:text-sm leading-relaxed">
-          <strong>PESAN UTAMA:</strong> Proses pengadaan dapat disesuaikan dari beberapa TPS hingga banyak lokasi secara bersamaan sesuai kapasitas terverifikasi.
+          <strong>PESAN UTAMA:</strong> Proses penyewaan dapat disesuaikan dari beberapa TPS hingga banyak lokasi secara bersamaan sesuai kapasitas terverifikasi.
         </div>
       </div>
     </section>
@@ -398,7 +398,7 @@ export function ClosingSlide({
           MARI WUJUDKAN PILKADES DIGITAL YANG LEBIH SIAP
         </h2>
         <p className="text-sm sm:text-base leading-relaxed text-light-on-surface text-pretty">
-          PT Bentang Inspira Teknologi berkomitmen mendukung penyelenggaraan Pilkades Digital melalui pengadaan perangkat yang terencana, proses implementasi yang terstruktur, serta dukungan teknis sesuai kebutuhan proyek.
+          PT Bentang Inspira Teknologi berkomitmen mendukung penyelenggaraan Pilkades Digital melalui penyewaan perangkat yang terencana, proses implementasi yang terstruktur, serta dukungan teknis sesuai kebutuhan proyek.
         </p>
 
         <div className="no-print flex flex-wrap items-center justify-center gap-3 pt-1">
@@ -649,9 +649,9 @@ export function LampiranSlide({
       'PT Bentang Inspira Teknologi — Solusi Infrastruktur Pilkades Digital',
       `Perusahaan: ${profile.legalName} | Website: ${profile.website} | Email: ${profile.email} | Telp/WA: ${profile.phone}`,
       'Aplikasi E-Voting: VoteNow (votenow.id) — 100% offline di TPS, absensi digital & QR Code, resi fisik, dan rekapitulasi otomatis.',
-      'Fokus: Pengadaan perangkat Pilkades Digital, konfigurasi, pengujian kualitas, distribusi, dan dukungan teknis lapangan.',
+      'Fokus: Penyewaan perangkat Pilkades Digital, konfigurasi, pengujian kualitas, distribusi, dan dukungan teknis lapangan.',
       'Referensi Publik Pemprov Jabar 2025: 139 desa (Indramayu) + 9 desa (Karawang) = 148 desa.',
-      'Opsi Kerja Sama: Paket 1 (Pengadaan Perangkat), Paket 2 (Pengadaan & Implementasi), Paket 3 (Dukungan Teknis Terintegrasi).',
+      'Opsi Kerja Sama: Paket 1 (Penyewaan Perangkat), Paket 2 (Penyewaan & Implementasi), Paket 3 (Dukungan Teknis Terintegrasi).',
     ].join('\n');
 
     try {

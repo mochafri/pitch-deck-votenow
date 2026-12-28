@@ -146,8 +146,8 @@ export const PITCH_SECTIONS = [
   { id: 'tantangan', number: '04', title: 'Latar Belakang & Tantangan' },
   { id: 'solusi', number: '05', title: 'Solusi Kami: Pilkades Digital' },
   { id: 'votenow', number: '06', title: 'Aplikasi VoteNow (votenow.id)' },
-  { id: 'perangkat', number: '07', title: 'Pengadaan Perangkat' },
-  { id: 'proses', number: '08', title: 'Proses Pengadaan & Distribusi' },
+  { id: 'perangkat', number: '07', title: 'Penyewaan Perangkat' },
+  { id: 'proses', number: '08', title: 'Proses Penyewaan & Distribusi' },
   { id: 'dukungan', number: '09', title: 'Dukungan Teknis & Kesiapan' },
   { id: 'kualitas', number: '10', title: 'Kualitas, Keamanan & Risiko' },
   { id: 'keunggulan', number: '11', title: 'Mengapa Memilih PT BIT?' },
@@ -171,8 +171,8 @@ export const CAPABILITIES = [
   {
     number: '3',
     accent: 'amber' as const,
-    title: 'Pengadaan Perangkat Keras',
-    description: 'Pengadaan perangkat teknologi berdasarkan spesifikasi dan kebutuhan operasional proyek.',
+    title: 'Penyewaan Perangkat Keras',
+    description: 'Penyewaan perangkat teknologi berdasarkan spesifikasi dan kebutuhan operasional proyek.',
   },
   {
     number: '4',
@@ -205,7 +205,7 @@ export const CHALLENGES = [
 ];
 
 export const SOLUTION_CHECKLIST = [
-  'Pengadaan perangkat sesuai spesifikasi dan jumlah kebutuhan.',
+  'Penyewaan perangkat sesuai spesifikasi dan jumlah kebutuhan.',
   'Persiapan serta konfigurasi perangkat sebelum digunakan.',
   'Pengujian fungsi dan pemeriksaan kualitas perangkat.',
   'Pengemasan dan distribusi ke lokasi yang ditentukan.',
@@ -350,15 +350,15 @@ export const DEPLOYMENT_STAGES = [
   {
     number: 'TAHAP 2',
     accent: 'amber' as const,
-    title: 'Perencanaan Pengadaan',
-    description: 'Menyusun rencana pengadaan, jadwal pemenuhan, kebutuhan logistik, serta daftar perangkat.',
-    deliverable: 'Jadwal pengadaan, alokasi logistik, dan matriks perangkat per TPS.',
+    title: 'Perencanaan Penyewaan',
+    description: 'Menyusun rencana penyewaan, jadwal pemenuhan, kebutuhan logistik, serta daftar perangkat.',
+    deliverable: 'Jadwal penyewaan, alokasi logistik, dan matriks perangkat per TPS.',
   },
   {
     number: 'TAHAP 3',
     accent: 'amber' as const,
-    title: 'Pengadaan & Inventarisasi',
-    description: 'Melakukan pengadaan perangkat dan pencatatan inventaris berdasarkan jenis, jumlah, dan identitas.',
+    title: 'Penyewaan & Inventarisasi',
+    description: 'Melakukan penyewaan perangkat dan pencatatan inventaris berdasarkan jenis, jumlah, dan identitas.',
     deliverable: 'Register inventaris lengkap dengan pencatatan nomor seri.',
   },
   {
@@ -411,7 +411,7 @@ export const WHY_CHOOSE_ITEMS = [
   },
   {
     number: '2',
-    title: 'Pendekatan Pengadaan Terintegrasi',
+    title: 'Pendekatan Penyewaan Terintegrasi',
     description: 'Memperhatikan spesifikasi, kompatibilitas, dan kebutuhan operasional.',
   },
   {
@@ -427,7 +427,7 @@ export const WHY_CHOOSE_ITEMS = [
   {
     number: '5',
     title: 'Perencanaan Proyek Terukur',
-    description: 'Perencanaan pengadaan dan distribusi menyesuaikan skala dan cakupan proyek.',
+    description: 'Perencanaan penyewaan dan distribusi menyesuaikan skala dan cakupan proyek.',
   },
   {
     number: '6',
@@ -449,10 +449,10 @@ export const PARTNERSHIP_PACKAGES: PartnershipPackage[] = [
   {
     id: 'paket-1',
     badge: 'PAKET 1',
-    title: 'Pengadaan Perangkat',
+    title: 'Penyewaan Perangkat',
     variant: 'amber',
     features: [
-      'Pengadaan perangkat sesuai spesifikasi.',
+      'Penyewaan perangkat sesuai spesifikasi.',
       'Pemeriksaan dan pengujian perangkat.',
       'Pengemasan dan distribusi.',
       'Dokumentasi serta serah terima.',
@@ -462,7 +462,7 @@ export const PARTNERSHIP_PACKAGES: PartnershipPackage[] = [
   {
     id: 'paket-2',
     badge: 'PAKET 2',
-    title: 'Pengadaan & Implementasi',
+    title: 'Penyewaan & Implementasi',
     variant: 'cobalt',
     features: [
       'Seluruh layanan Paket 1, ditambah:',
@@ -478,12 +478,12 @@ export const PARTNERSHIP_PACKAGES: PartnershipPackage[] = [
     title: 'Dukungan Teknis Terintegrasi',
     variant: 'navy',
     features: [
-      'Pengadaan perangkat & implementasi.',
+      'Penyewaan perangkat & implementasi.',
       'Pelatihan operator.',
       'Dukungan teknis selama pelaksanaan.',
       'Penanganan kendala & penggantian unit.',
     ],
-    summary: 'Pendampingan menyeluruh mulai dari pengadaan, pelatihan operator, hingga dukungan hari pelaksanaan.',
+    summary: 'Pendampingan menyeluruh mulai dari penyewaan, pelatihan operator, hingga dukungan hari pelaksanaan.',
   },
 ];
 
@@ -584,7 +584,7 @@ export const LAMPIRAN_CARDS = [
   {
     title: '3. Data Perangkat + 4. Operasional',
     description:
-      'Foto asli perangkat, merek/model/spek, garansi, unit cadangan, SOP pengadaan/QC/distribusi/instalasi/kendala, dan SLA.',
+      'Foto asli perangkat, merek/model/spek, garansi, unit cadangan, SOP penyewaan/QC/distribusi/instalasi/kendala, dan SLA.',
   },
   {
     title: '5. Data Komersial & Editorial',
