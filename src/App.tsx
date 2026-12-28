@@ -27,7 +27,6 @@ import { PresenterBar } from './components/PresenterBar';
 import { ProfileEditorDrawer } from './components/ProfileEditorDrawer';
 import {
   ClosingSlide,
-  PackagesSlide,
   QualitySlide,
   WhyChooseSlide,
 } from './components/ProofAndClosing';
@@ -636,13 +635,6 @@ export default function App() {
         return <QualitySlide />;
       case 'keunggulan':
         return <WhyChooseSlide />;
-      case 'penawaran':
-        return (
-          <PackagesSlide
-            selectedPackageId={selectedPackageId}
-            onSelectPackage={handleSelectPackage}
-          />
-        );
       case 'kontak':
         return (
           <ClosingSlide

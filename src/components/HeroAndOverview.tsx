@@ -67,14 +67,14 @@ export function CoverSlide({ profile, onNavigateSection, onOpenPresenter }: Cove
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </a>
             <a
-              href="#penawaran"
+              href="#kontak"
               onClick={(e) => {
                 e.preventDefault();
-                onNavigateSection('penawaran');
+                onNavigateSection('kontak');
               }}
               className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-light-surface text-light-primary border-2 border-light-primary font-label text-sm font-semibold whitespace-nowrap shrink-0 hover:bg-accent-amber-soft transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
             >
-              <span>Opsi Kerja Sama</span>
+              <span>Hubungi Kami</span>
             </a>
           </div>
         </div>

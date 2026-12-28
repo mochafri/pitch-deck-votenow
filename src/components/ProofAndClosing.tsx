@@ -244,113 +244,6 @@ export function WhyChooseSlide() {
   );
 }
 
-interface PackagesSlideProps {
-  selectedPackageId: string;
-  onSelectPackage: (pkgId: string, openForm?: boolean) => void;
-}
-
-export function PackagesSlide({ selectedPackageId, onSelectPackage }: PackagesSlideProps) {
-  return (
-    <section id="penawaran" className="flex flex-col gap-6 w-full">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div className="lg:col-span-5">
-          <PitchImage
-            src={PITCH_IMAGES.partnershipMeeting}
-            alt="Pertemuan kemitraan antara pemerintah daerah dan tim infrastruktur teknologi"
-            fallbackLabel="Pertemuan Kemitraan Pemda"
-            className="w-full h-[210px] sm:h-[240px] object-cover rounded-[20px] border-2 border-light-primary card-offset-sm"
-          />
-        </div>
-        <div className="lg:col-span-7">
-          <span className="inline-block px-4 py-1 rounded-full bg-accent-cobalt-soft text-light-primary border border-light-primary font-label text-xs font-semibold">
-            10 — PENAWARAN &amp; KEMITRAAN
-          </span>
-          <h2 className="font-headline text-2xl sm:text-[34px] sm:leading-[40px] font-extrabold tracking-[-0.02em] text-light-primary mt-2 text-balance">
-            Penawaran Kerja Sama
-          </h2>
-          <p className="text-sm leading-relaxed text-light-on-surface-variant mt-2">
-            PT BIT membuka peluang kerja sama untuk mendukung kebutuhan infrastruktur Pilkades Digital melalui 3 opsi lingkup kerja sama yang disesuaikan dengan kebutuhan dan regulasi penyelenggara.
-          </p>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
-        {PARTNERSHIP_PACKAGES.map((pkg) => {
-          const isSelected = selectedPackageId === pkg.id;
-          const isNavy = pkg.variant === 'navy';
-          const badgeClasses =
-            pkg.variant === 'amber'
-              ? 'bg-accent-amber-soft border border-light-primary text-light-primary'
-              : pkg.variant === 'cobalt'
-              ? 'bg-light-secondary text-light-on-secondary'
-              : 'bg-accent-amber text-light-primary';
-
-          return (
-            <article
-              key={pkg.id}
-              onClick={() => onSelectPackage(pkg.id, false)}
-              className={`border-2 border-light-primary rounded-[16px] p-6 card-offset-sm card-offset-hover flex flex-col justify-between gap-4 cursor-pointer transition-all ${
-                isNavy
-                  ? 'bg-light-primary text-light-on-primary'
-                  : 'bg-light-surface-container-lowest text-light-primary'
-              } ${isSelected ? 'ring-2 ring-accent-amber ring-offset-2 ring-offset-light-background' : ''}`}
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className={`px-3 py-0.5 rounded-full font-label text-xs font-semibold ${badgeClasses}`}>
-                    {pkg.badge}
-                  </span>
-                  {isSelected && (
-                    <span
-                      className={`text-xs font-label font-semibold inline-flex items-center gap-1 ${
-                        isNavy ? 'text-accent-amber' : 'text-light-secondary'
-                      }`}
-                    >
-                      <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                      Dipilih
-                    </span>
-                  )}
-                </div>
-                <h3
-                  className={`font-title text-lg font-bold mt-3 ${
-                    isNavy ? 'text-light-on-primary' : 'text-light-primary'
-                  }`}
-                >
-                  {pkg.title}
-                </h3>
-                <ul
-                  className={`text-xs sm:text-sm mt-2.5 flex flex-col gap-1.5 leading-relaxed ${
-                    isNavy ? 'opacity-95' : 'text-light-on-surface'
-                  }`}
-                >
-                  {pkg.features.map((feat, idx) => (
-                    <li key={idx}>• {feat}</li>
-                  ))}
-                </ul>
-              </div>
-
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onSelectPackage(pkg.id, true);
-                }}
-                className={`no-print w-full py-2 px-4 rounded-full font-label text-xs font-semibold border-2 transition-colors cursor-pointer whitespace-nowrap ${
-                  isNavy
-                    ? 'bg-accent-amber text-light-primary border-accent-amber hover:bg-accent-amber-soft'
-                    : 'bg-light-surface text-light-primary border-light-primary hover:bg-light-secondary hover:text-light-on-secondary'
-                }`}
-              >
-                Diskusikan {pkg.badge}
-              </button>
-            </article>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
 interface ClosingSlideProps {
   profile: PitchProfile;
   selectedPackageId: string;
@@ -403,7 +296,7 @@ export function ClosingSlide({
     >
       <div className="p-6 sm:p-10 text-center max-w-3xl mx-auto flex flex-col items-center gap-4">
         <span className="px-4 py-1 rounded-full bg-accent-amber-soft border border-light-primary font-label text-xs font-semibold text-light-primary">
-          11 — PENUTUP &amp; KONTAK
+          10 — PENUTUP &amp; KONTAK
         </span>
         <h2 className="font-display text-[26px] leading-[32px] sm:text-[38px] sm:leading-[44px] font-extrabold tracking-[-0.025em] text-light-primary text-balance">
           MARI WUJUDKAN PILKADES DIGITAL YANG LEBIH SIAP

@@ -129,7 +129,6 @@ export const NAV_ITEMS = [
   { id: 'perangkat', label: 'Perangkat' },
   { id: 'dukungan', label: 'Dukungan' },
   { id: 'pengalaman', label: 'Pengalaman' },
-  { id: 'penawaran', label: 'Penawaran' },
 ] as const;
 
 export const PITCH_SECTIONS = [
@@ -142,8 +141,7 @@ export const PITCH_SECTIONS = [
   { id: 'dukungan', number: '07', title: 'Dukungan Teknis & Kesiapan' },
   { id: 'kualitas', number: '08', title: 'Kualitas, Keamanan & Risiko' },
   { id: 'keunggulan', number: '09', title: 'Mengapa Memilih PT BIT?' },
-  { id: 'penawaran', number: '10', title: 'Penawaran & Kemitraan' },
-  { id: 'kontak', number: '11', title: 'Penutup & Kontak' },
+  { id: 'kontak', number: '10', title: 'Penutup & Kontak' },
 ] as const;
 
 export const CAPABILITIES = [

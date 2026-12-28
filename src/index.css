@@ -180,7 +180,6 @@
     .slide-mode-stage #perangkat,
     .slide-mode-stage #proses,
     .slide-mode-stage #keunggulan,
-    .slide-mode-stage #penawaran,
     .slide-mode-stage #solusi,
     .slide-mode-stage #votenow,
     .slide-mode-stage #lampiran {
@@ -218,8 +217,7 @@
       height: clamp(240px, 31vh, 310px);
     }
 
-    .slide-mode-stage #proses img,
-    .slide-mode-stage #penawaran img {
+    .slide-mode-stage #proses img {
       height: clamp(210px, 28vh, 270px);
     }
 
