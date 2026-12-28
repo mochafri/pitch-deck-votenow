@@ -32,11 +32,14 @@ export async function captureSlideToJpeg(
 ): Promise<{ dataUrl: string; width: number; height: number }> {
   const mod = await loadHtmlToImage();
 
-  const hadGridBg = element.classList.contains('slide-grid-bg');
-  if (!hadGridBg) element.classList.add('slide-grid-bg');
+  // Capture the outer container (including padding/margins) so the PDF
+  // respects the website's slide layout rather than just the card inner.
+  const outer = element.parentElement ?? element;
+  const hadGridBg = outer.classList.contains('slide-grid-bg');
+  if (!hadGridBg) outer.classList.add('slide-grid-bg');
 
   try {
-    const dataUrl = await mod.toJpeg(element, {
+    const dataUrl = await mod.toJpeg(outer, {
       pixelRatio: 2,
       quality: 0.95,
       backgroundColor: PAGE_BG,
@@ -44,10 +47,10 @@ export async function captureSlideToJpeg(
       fontEmbedCSS,
     });
 
-    const rect = element.getBoundingClientRect();
+    const rect = outer.getBoundingClientRect();
     return { dataUrl, width: rect.width, height: rect.height };
   } finally {
-    if (!hadGridBg) element.classList.remove('slide-grid-bg');
+    if (!hadGridBg) outer.classList.remove('slide-grid-bg');
   }
 }
 

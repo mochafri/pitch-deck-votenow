@@ -107,10 +107,10 @@ export function PresenterBar({
           <div role="group" aria-label="Ekspor PDF" className="flex items-center gap-1.5">
             <button
               type="button"
-              disabled
-              title="Ekspor slide ke PDF (sementara dinonaktifkan)"
-              aria-label="Ekspor slide ke PDF (sementara dinonaktifkan)"
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border-2 border-light-primary bg-light-surface-container-lowest text-light-primary text-[11px] font-label font-semibold opacity-40 cursor-not-allowed whitespace-nowrap"
+              onClick={onExportPdf}
+              title="Ekspor slide ke PDF"
+              aria-label="Ekspor slide ke PDF"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border-2 border-light-primary bg-light-surface-container-lowest text-light-primary text-[11px] font-label font-semibold hover:bg-accent-amber-soft transition-colors cursor-pointer whitespace-nowrap"
             >
               <FileDown className="w-3 h-3" aria-hidden="true" />
               <span className="hidden md:inline">Export PDF</span>
