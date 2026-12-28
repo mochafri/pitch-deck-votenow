@@ -7,6 +7,7 @@ import {
   Printer,
   QrCode,
   Router,
+  X,
 } from 'lucide-react';
 import {
   DEPLOYMENT_STAGES,
@@ -160,6 +161,7 @@ export function SolutionSlide() {
 }
 
 export function HardwareSlide({ hardwareSpecs }: { hardwareSpecs: HardwareSpecOverride }) {
+  const [selectedItem, setSelectedItem] = useState<HardwareItem | null>(null);
   return (
     <section id="perangkat" className="flex flex-col gap-5 w-full">
       <div>
@@ -177,9 +179,11 @@ export function HardwareSlide({ hardwareSpecs }: { hardwareSpecs: HardwareSpecOv
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
         {HARDWARE_ITEMS.map((item) => {
           return (
-            <div
+            <button
               key={item.id}
-              className="text-left border-2 border-light-primary rounded-[16px] p-5 card-offset-sm bg-light-surface-container-lowest flex flex-col gap-1.5"
+              type="button"
+              onClick={() => setSelectedItem(item)}
+              className="text-left border-2 border-light-primary rounded-[16px] p-5 card-offset-sm bg-light-surface-container-lowest flex flex-col gap-1.5 cursor-pointer hover:border-light-secondary transition-colors"
             >
               <div className="flex items-center justify-between w-full">
                 {renderHardwareIcon(item.icon, item.iconColor)}
@@ -191,10 +195,65 @@ export function HardwareSlide({ hardwareSpecs }: { hardwareSpecs: HardwareSpecOv
                 {item.number}. {item.title}
               </h3>
               <p className="text-xs leading-relaxed text-light-on-surface-variant">{item.summary}</p>
-            </div>
+              <span className="mt-1 font-label text-xs font-semibold text-light-secondary">
+                Lihat Dokumentasi →
+              </span>
+            </button>
           );
         })}
       </div>
+
+      {selectedItem && (
+        <div
+          className="no-print fixed inset-0 z-[90] flex items-center justify-center bg-black/40 backdrop-blur-sm"
+          onClick={() => setSelectedItem(null)}
+        >
+          <div
+            className="bg-light-surface-container-lowest border-2 border-light-primary rounded-[24px] p-6 card-offset max-w-lg w-full mx-4 flex flex-col gap-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-3">
+              <h3 className="font-title text-lg font-bold text-light-primary">
+                {selectedItem.number}. {selectedItem.title}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setSelectedItem(null)}
+                className="w-8 h-8 rounded-full border border-light-primary bg-light-surface text-light-primary flex items-center justify-center hover:bg-light-surface-container cursor-pointer"
+                aria-label="Tutup"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <img
+              src="/src/assets/images/1.png"
+              alt={`Dokumentasi ${selectedItem.title}`}
+              className="w-full h-[220px] object-cover rounded-[16px] border-2 border-light-primary"
+            />
+            <p className="text-xs sm:text-sm text-light-on-surface-variant leading-relaxed">
+              {selectedItem.summary}
+            </p>
+            <div className="text-xs sm:text-sm text-light-on-surface flex flex-col gap-1.5">
+              <p>
+                <strong>Fokus:</strong> {selectedItem.focusRole}
+              </p>
+              <p>
+                <strong>Spec:</strong> {selectedItem.specHighlight}
+              </p>
+              <p>
+                <strong>Pemeriksaan:</strong> {selectedItem.keyChecks.join(', ')}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setSelectedItem(null)}
+              className="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-xs font-semibold hover:bg-light-secondary transition-colors cursor-pointer"
+            >
+              Tutup
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
@@ -243,11 +302,6 @@ export function SupportSlide({ profile }: { profile: PitchProfile }) {
                 1. Laporan operator → 2. Identifikasi awal → 3. Panduan/perbaikan → 4. Eskalasi/penggantian → 5. Dokumentasi.
               </p>
             </div>
-            <p className="text-xs sm:text-sm leading-relaxed text-light-on-surface-variant pt-2 border-t border-light-outline-variant/60">
-              <strong className="text-light-primary">SLA:</strong> Respons {profile.slaResponse} • Jam{' '}
-              {profile.slaHours} • Kanal {profile.slaChannel} • Wilayah {profile.slaCoverage} • Teknisi{' '}
-              {profile.slaTechnicians}.
-            </p>
           </div>
         </div>
       </div>

@@ -302,7 +302,10 @@ export function ClosingSlide({
           MARI WUJUDKAN PILKADES DIGITAL YANG LEBIH SIAP
         </h2>
         <p className="text-sm sm:text-base leading-relaxed text-light-on-surface text-pretty">
-          PT Bentang Inspira Teknologi berkomitmen mendukung penyelenggaraan Pilkades Digital melalui penyewaan perangkat yang terencana, proses implementasi yang terstruktur, serta dukungan teknis sesuai kebutuhan proyek.
+          PT Bentang Inspira Teknologi berkomitmen mendukung penyelenggaraan
+          Pilkades Digital melalui penyewaan perangkat yang terencana, proses
+          implementasi yang terstruktur, serta dukungan teknis sesuai kebutuhan
+          proyek.
         </p>
 
         <div className="no-print flex flex-wrap items-center justify-center gap-3 pt-1">
@@ -314,23 +317,48 @@ export function ClosingSlide({
             }}
             className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-light-secondary text-light-on-secondary border-2 border-light-primary font-label text-sm font-semibold hover:bg-light-primary transition-colors cursor-pointer whitespace-nowrap"
           >
-            {inquiryOpen ? <X className="w-4 h-4" /> : <Send className="w-4 h-4" />}
-            <span>{inquiryOpen ? 'Tutup Formulir' : 'Ajukan Diskusi Kerja Sama'}</span>
+            {inquiryOpen ? (
+              <X className="w-4 h-4" />
+            ) : (
+              <Send className="w-4 h-4" />
+            )}
+            <span>{inquiryOpen ? "Tutup" : "Tampilkan QR Code"}</span>
           </button>
         </div>
       </div>
 
       {inquiryOpen && (
-        <div className="no-print border-t-2 border-light-primary bg-light-surface-container-low px-6 sm:px-10 py-6">
-          <div className="max-w-3xl mx-auto flex flex-col items-center gap-4">
+        <div
+          className="no-print fixed inset-0 z-[90] flex items-center justify-center bg-black/40 backdrop-blur-sm"
+          onClick={() => onToggleInquiry(false)}
+        >
+          <div
+            className="bg-light-surface-container-lowest border-2 border-light-primary rounded-[24px] p-6 card-offset max-w-sm w-full mx-4 flex flex-col items-center gap-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => onToggleInquiry(false)}
+              className="self-end -mt-2 -mr-2 w-8 h-8 rounded-full border border-light-primary bg-light-surface text-light-primary flex items-center justify-center hover:bg-light-surface-container cursor-pointer"
+              aria-label="Tutup"
+            >
+              <X className="w-4 h-4" />
+            </button>
             <h3 className="font-headline text-base sm:text-lg font-bold text-light-primary">
               Hubungi Kami via WhatsApp
             </h3>
             <p className="text-xs sm:text-sm text-light-on-surface-variant text-center max-w-md">
-              Scan kode QR berikut untuk memulai percakapan (dummy, akan diganti dengan QR WhatsApp).
+              Scan kode QR berikut untuk memulai percakapan (dummy, akan diganti
+              dengan QR WhatsApp).
             </p>
             <div className="bg-white p-4 rounded-[16px] border-2 border-light-primary">
-              <svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-label="QR Code Dummy">
+              <svg
+                width="160"
+                height="160"
+                viewBox="0 0 160 160"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-label="QR Code Dummy"
+              >
                 <rect width="160" height="160" fill="white" />
                 <rect x="10" y="10" width="40" height="40" fill="black" />
                 <rect x="15" y="15" width="30" height="30" fill="white" />
@@ -346,8 +374,17 @@ export function ClosingSlide({
                     const x = 60 + i * 10;
                     const y = 60 + j * 10;
                     const black = (i + j) % 2 === 0;
-                    return black ? <rect key={`${i}-${j}`} x={x} y={y} width="10" height="10" fill="black" /> : null;
-                  })
+                    return black ? (
+                      <rect
+                        key={`${i}-${j}`}
+                        x={x}
+                        y={y}
+                        width="10"
+                        height="10"
+                        fill="black"
+                      />
+                    ) : null;
+                  }),
                 )}
               </svg>
             </div>
@@ -364,7 +401,9 @@ export function ClosingSlide({
 
       <div className="bg-light-secondary text-light-on-secondary px-6 sm:px-10 py-5 border-t-2 border-light-primary grid grid-cols-2 md:grid-cols-5 gap-4">
         <div>
-          <span className="text-xs opacity-80 block font-medium">Perusahaan</span>
+          <span className="text-xs opacity-80 block font-medium">
+            Perusahaan
+          </span>
           <strong className="font-label text-xs sm:text-sm font-bold">
             PT BENTANG INSPIRA TEKNOLOGI
           </strong>
@@ -382,9 +421,11 @@ export function ClosingSlide({
           </strong>
         </div>
         <div>
-          <span className="text-xs opacity-80 block font-medium">Telepon/WA</span>
+          <span className="text-xs opacity-80 block font-medium">
+            Telepon/WA
+          </span>
           <strong className="font-label text-xs sm:text-sm font-bold tabular-nums break-words">
-            (022) 2500 579
+            +62 881-0233-17854
           </strong>
         </div>
         <div className="col-span-2 md:col-span-1">
