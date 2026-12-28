@@ -322,160 +322,42 @@ export function ClosingSlide({
 
       {inquiryOpen && (
         <div className="no-print border-t-2 border-light-primary bg-light-surface-container-low px-6 sm:px-10 py-6">
-          <div className="max-w-3xl mx-auto">
-            {submittedRef ? (
-              <div className="bg-light-surface-container-lowest border-2 border-light-primary rounded-[16px] p-6 card-offset-sm text-center flex flex-col items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-accent-amber border-2 border-light-primary flex items-center justify-center text-light-primary">
-                  <Check className="w-6 h-6" />
-                </div>
-                <h3 className="font-headline text-xl font-bold text-light-primary">
-                  Draf Permintaan Kerja Sama Siap
-                </h3>
-                <p className="text-sm text-light-on-surface-variant max-w-lg leading-relaxed">
-                  Terima kasih, <strong className="text-light-primary">{contactName}</strong> dari{' '}
-                  <strong className="text-light-primary">{orgName}</strong>. Referensi lokal Anda:{' '}
-                  <span className="font-mono font-semibold text-light-secondary">{submittedRef}</span>.
-                  Catatan: formulir ini menyimpan draf di sisi peramban untuk demo presentasi.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSubmittedRef(null);
-                    setOrgName('');
-                    setContactName('');
-                    setEmail('');
-                    setTpsEstimate('');
-                    setMessage('');
-                  }}
-                  className="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-xs font-semibold hover:bg-light-secondary transition-colors cursor-pointer"
-                >
-                  Buat Permintaan Baru
-                </button>
-              </div>
-            ) : (
-              <form
-                onSubmit={handleSubmitInquiry}
-                noValidate
-                className="bg-light-surface-container-lowest border-2 border-light-primary rounded-[16px] p-5 card-offset-sm flex flex-col gap-3 text-left"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-headline text-base sm:text-lg font-bold text-light-primary">
-                    Formulir Permintaan Informasi &amp; Diskusi
-                  </h3>
-                  <span className="text-xs font-label text-light-on-surface-variant">
-                    Simulasi pengiriman klien
-                  </span>
-                </div>
-
-                {formError && (
-                  <div
-                    role="alert"
-                    className="px-4 py-2 rounded-[10px] border border-light-error bg-light-error-container text-light-on-error-container text-xs font-semibold"
-                  >
-                    {formError}
-                  </div>
+          <div className="max-w-3xl mx-auto flex flex-col items-center gap-4">
+            <h3 className="font-headline text-base sm:text-lg font-bold text-light-primary">
+              Hubungi Kami via WhatsApp
+            </h3>
+            <p className="text-xs sm:text-sm text-light-on-surface-variant text-center max-w-md">
+              Scan kode QR berikut untuk memulai percakapan (dummy, akan diganti dengan QR WhatsApp).
+            </p>
+            <div className="bg-white p-4 rounded-[16px] border-2 border-light-primary">
+              <svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-label="QR Code Dummy">
+                <rect width="160" height="160" fill="white" />
+                <rect x="10" y="10" width="40" height="40" fill="black" />
+                <rect x="15" y="15" width="30" height="30" fill="white" />
+                <rect x="20" y="20" width="20" height="20" fill="black" />
+                <rect x="110" y="10" width="40" height="40" fill="black" />
+                <rect x="115" y="15" width="30" height="30" fill="white" />
+                <rect x="120" y="20" width="20" height="20" fill="black" />
+                <rect x="10" y="110" width="40" height="40" fill="black" />
+                <rect x="15" y="115" width="30" height="30" fill="white" />
+                <rect x="20" y="120" width="20" height="20" fill="black" />
+                {Array.from({ length: 8 }).map((_, i) =>
+                  Array.from({ length: 8 }).map((_, j) => {
+                    const x = 60 + i * 10;
+                    const y = 60 + j * 10;
+                    const black = (i + j) % 2 === 0;
+                    return black ? <rect key={`${i}-${j}`} x={x} y={y} width="10" height="10" fill="black" /> : null;
+                  })
                 )}
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <label className="flex flex-col gap-1 text-xs font-label font-semibold text-light-primary">
-                    <span>Nama Instansi / Kabupaten *</span>
-                    <input
-                      type="text"
-                      required
-                      value={orgName}
-                      onChange={(e) => setOrgName(e.target.value)}
-                      placeholder="Contoh: Dinas PMD Kab. ..."
-                      className="rounded-[10px] border-2 border-light-primary/30 bg-light-surface px-3 py-1.5 text-sm font-body font-normal text-light-on-surface focus:border-light-secondary focus:outline-none"
-                    />
-                  </label>
-                  <label className="flex flex-col gap-1 text-xs font-label font-semibold text-light-primary">
-                    <span>Nama Lengkap &amp; Jabatan *</span>
-                    <input
-                      type="text"
-                      required
-                      value={contactName}
-                      onChange={(e) => setContactName(e.target.value)}
-                      placeholder="Contoh: Budi Santoso — Kabid ..."
-                      className="rounded-[10px] border-2 border-light-primary/30 bg-light-surface px-3 py-1.5 text-sm font-body font-normal text-light-on-surface focus:border-light-secondary focus:outline-none"
-                    />
-                  </label>
-                  <label className="flex flex-col gap-1 text-xs font-label font-semibold text-light-primary">
-                    <span>Email Resmi *</span>
-                    <input
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="nama@instansi.go.id"
-                      className="rounded-[10px] border-2 border-light-primary/30 bg-light-surface px-3 py-1.5 text-sm font-body font-normal text-light-on-surface focus:border-light-secondary focus:outline-none"
-                    />
-                  </label>
-                  <label className="flex flex-col gap-1 text-xs font-label font-semibold text-light-primary">
-                    <span>Estimasi Jumlah Desa / TPS</span>
-                    <input
-                      type="text"
-                      value={tpsEstimate}
-                      onChange={(e) => setTpsEstimate(e.target.value)}
-                      placeholder="Contoh: 24 Desa / 72 TPS"
-                      className="rounded-[10px] border-2 border-light-primary/30 bg-light-surface px-3 py-1.5 text-sm font-body font-normal text-light-on-surface focus:border-light-secondary focus:outline-none"
-                    />
-                  </label>
-                </div>
-
-                <div className="flex flex-col gap-1">
-                  <span className="text-xs font-label font-semibold text-light-primary">
-                    Opsi Paket Kerja Sama
-                  </span>
-                  <div className="flex flex-wrap gap-2">
-                    {PARTNERSHIP_PACKAGES.map((pkg) => {
-                      const active = selectedPackageId === pkg.id;
-                      return (
-                        <button
-                          key={pkg.id}
-                          type="button"
-                          onClick={() => onSelectPackage(pkg.id)}
-                          className={`px-3 py-1 rounded-full border-2 font-label text-xs font-semibold transition-colors cursor-pointer ${
-                            active
-                              ? 'bg-light-primary text-light-on-primary border-light-primary'
-                              : 'bg-light-surface text-light-primary border-light-outline-variant hover:border-light-primary'
-                          }`}
-                        >
-                          {pkg.badge}: {pkg.title}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <label className="flex flex-col gap-1 text-xs font-label font-semibold text-light-primary">
-                  <span>Catatan Kebutuhan &amp; Jadwal</span>
-                  <textarea
-                    rows={2}
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Tuliskan target jadwal pelaksanaan atau pertanyaan spesifikasi perangkat..."
-                    className="rounded-[10px] border-2 border-light-primary/30 bg-light-surface px-3 py-1.5 text-sm font-body font-normal text-light-on-surface focus:border-light-secondary focus:outline-none"
-                  />
-                </label>
-
-                <div className="flex justify-end gap-2 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => onToggleInquiry(false)}
-                    className="px-4 py-1.5 rounded-full border border-light-primary text-xs font-label font-semibold text-light-primary hover:bg-light-surface-container cursor-pointer"
-                  >
-                    Batal
-                  </button>
-                  <button
-                    type="submit"
-                    className="inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-light-secondary text-light-on-secondary border-2 border-light-primary text-xs font-label font-semibold hover:bg-light-primary transition-colors cursor-pointer"
-                  >
-                    <Send className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Kirim Permintaan</span>
-                  </button>
-                </div>
-              </form>
-            )}
+              </svg>
+            </div>
+            <button
+              type="button"
+              onClick={() => onToggleInquiry(false)}
+              className="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-xs font-semibold hover:bg-light-secondary transition-colors cursor-pointer"
+            >
+              Tutup
+            </button>
           </div>
         </div>
       )}
