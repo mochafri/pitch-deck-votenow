@@ -85,8 +85,131 @@ export const PITCH_IMAGES = {
   logoVotenow: '/src/assets/images/logo-votenow.png',
 } as const;
 
+export interface PortfolioProject {
+  id: string;
+  region: string;
+  province: string;
+  date: string;
+  year: '2025' | '2026';
+  status: 'Terlaksana' | 'Dalam Persiapan';
+  villages: number;
+  districts: number;
+  candidates?: number;
+  voters?: number;
+  tps?: number;
+  highlight: string;
+  accent: 'amber' | 'cobalt' | 'navy';
+}
+
+export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
+  {
+    id: 'indramayu-2025',
+    region: 'Kab. Indramayu',
+    province: 'Jawa Barat',
+    date: '10 Desember 2025',
+    year: '2025',
+    status: 'Terlaksana',
+    villages: 139,
+    districts: 30,
+    candidates: 482,
+    voters: 590682,
+    tps: 139,
+    highlight: 'Pilkades digital serentak pertama di Jawa Barat. Seluruh TPS menggunakan VoteNow untuk pemungutan & rekap suara.',
+    accent: 'amber',
+  },
+  {
+    id: 'karawang-2025',
+    region: 'Kab. Karawang',
+    province: 'Jawa Barat',
+    date: '28 Desember 2025',
+    year: '2025',
+    status: 'Terlaksana',
+    villages: 9,
+    districts: 8,
+    candidates: 34,
+    voters: 56750,
+    tps: 9,
+    highlight: 'Pilot skala kecil sebelum Indramayu. Validasi alur VoteNow di 9 desa lintas kecamatan.',
+    accent: 'cobalt',
+  },
+  {
+    id: 'bekasi-2026',
+    region: 'Kab. Bekasi',
+    province: 'Jawa Barat',
+    date: '2026 (TPS Digital Pilot)',
+    year: '2026',
+    status: 'Terlaksana',
+    villages: 1,
+    districts: 1,
+    tps: 1,
+    highlight: 'TPS Digital pertama di Kab. Bekasi (Desa Karangbahagia). Validasi kesiapan perangkat & operator.',
+    accent: 'cobalt',
+  },
+  {
+    id: 'ciamis-2026',
+    region: 'Kab. Ciamis',
+    province: 'Jawa Barat',
+    date: '2026 (Serentak)',
+    year: '2026',
+    status: 'Dalam Persiapan',
+    villages: 40,
+    districts: 0,
+    highlight: 'Pilkades serentak 40 desa beralih ke sistem digital. Edukasi masyarakat & simulasi TPS.',
+    accent: 'amber',
+  },
+  {
+    id: 'subang-2026',
+    region: 'Kab. Subang',
+    province: 'Jawa Barat',
+    date: '6 Desember 2026',
+    year: '2026',
+    status: 'Dalam Persiapan',
+    villages: 165,
+    districts: 28,
+    tps: 630,
+    highlight: '165 desa / 28 kecamatan / 630 TPS. Seluruh TPS diarahkan menggunakan sistem elektronik.',
+    accent: 'navy',
+  },
+  {
+    id: 'sumbawa-barat-2026',
+    region: 'Kab. Sumbawa Barat',
+    province: 'Nusa Tenggara Barat',
+    date: '25 Oktober 2026',
+    year: '2026',
+    status: 'Terlaksana',
+    villages: 21,
+    districts: 8,
+    candidates: 65,
+    highlight: 'Daerah pertama di NTB yang menerapkan e-Voting menyeluruh pada Pilkades serentak.',
+    accent: 'cobalt',
+  },
+  {
+    id: 'merangin-2026',
+    region: 'Kab. Merangin',
+    province: 'Jambi',
+    date: '25 November 2026',
+    year: '2026',
+    status: 'Terlaksana',
+    villages: 23,
+    districts: 0,
+    highlight: 'Penerapan perdana e-Voting Pilkades di Provinsi Jambi. 23 desa.',
+    accent: 'amber',
+  },
+];
+
+export const PORTFOLIO_STATS = {
+  totalProjects: PORTFOLIO_PROJECTS.length,
+  completedProjects: PORTFOLIO_PROJECTS.filter((p) => p.status === 'Terlaksana').length,
+  inPrepProjects: PORTFOLIO_PROJECTS.filter((p) => p.status === 'Dalam Persiapan').length,
+  totalVillages: PORTFOLIO_PROJECTS.reduce((a, p) => a + p.villages, 0),
+  totalVoters: PORTFOLIO_PROJECTS.reduce((a, p) => a + (p.voters ?? 0), 0),
+  totalCandidates: PORTFOLIO_PROJECTS.reduce((a, p) => a + (p.candidates ?? 0), 0),
+  totalTps: PORTFOLIO_PROJECTS.reduce((a, p) => a + (p.tps ?? 0), 0),
+  totalProvinces: new Set(PORTFOLIO_PROJECTS.map((p) => p.province)).size,
+} as const;
+
 export const NAV_ITEMS = [
-  { id: 'overview', label: 'Tentang' },
+  { id: 'overview', label: 'Portofolio' },
   { id: 'solusi', label: 'Solusi' },
   { id: 'perangkat', label: 'Perangkat' },
   { id: 'proses', label: 'Proses' },
@@ -97,8 +220,8 @@ export const NAV_ITEMS = [
 
 export const PITCH_SECTIONS = [
   { id: 'cover', number: '01', title: 'Sampul & Ringkasan Utama' },
-  { id: 'overview', number: '02', title: 'Profil Perusahaan' },
-  { id: 'kapabilitas', number: '03', title: 'Keahlian & Kapabilitas' },
+  { id: 'overview', number: '02', title: 'Portofolio Pilkades Digital 2025–2026' },
+  { id: 'kapabilitas', number: '03', title: 'Studi Kasus & Capaian Implementasi' },
   { id: 'tantangan', number: '04', title: 'Latar Belakang & Tantangan' },
   { id: 'solusi', number: '05', title: 'Solusi Kami: Pilkades Digital' },
   { id: 'votenow', number: '06', title: 'Aplikasi VoteNow (votenow.id)' },

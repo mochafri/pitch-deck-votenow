@@ -20,12 +20,8 @@ const gsapConfig = {
     }
   },
 };
-import {
-  CapabilitiesSlide,
-  ChallengesSlide,
-  CoverSlide,
-  OverviewSlide,
-} from './components/HeroAndOverview';
+import { ChallengesSlide, CoverSlide } from './components/HeroAndOverview';
+import { PortfolioCasesSlide, PortfolioStatsSlide } from './components/PortfolioSlides';
 import { Navbar } from './components/Navbar';
 import { PresenterBar } from './components/PresenterBar';
 import { ProfileEditorDrawer } from './components/ProfileEditorDrawer';
@@ -529,9 +525,9 @@ export default function App() {
           />
         );
       case 'overview':
-        return <OverviewSlide profile={profile} />;
+        return <PortfolioStatsSlide />;
       case 'kapabilitas':
-        return <CapabilitiesSlide />;
+        return <PortfolioCasesSlide />;
       case 'tantangan':
         return <ChallengesSlide />;
       case 'solusi':
