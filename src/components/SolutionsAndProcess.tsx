@@ -53,7 +53,7 @@ export function SolutionSlide() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         <div className="lg:col-span-5">
           <PitchImage
-            src="/src/assets/images/3.png"
+            src="/src/assets/images/perangkat2.jpg"
             alt="Terminal pemungutan suara layar sentuh, printer termal, dan pemindai QR"
             fallbackLabel="Perangkat Terminal TPS"
             className="w-full h-[220px] sm:h-[260px] object-cover rounded-[20px] border-2 border-light-primary card-offset-sm"
@@ -226,7 +226,7 @@ export function HardwareSlide({ hardwareSpecs }: { hardwareSpecs: HardwareSpecOv
               </button>
             </div>
             <img
-              src="/src/assets/images/1.png"
+              src="/src/assets/images/perangkat2.jpg"
               alt={`Dokumentasi ${selectedItem.title}`}
               className="w-full h-[220px] object-cover rounded-[16px] border-2 border-light-primary"
             />

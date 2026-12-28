@@ -292,16 +292,25 @@ export function ClosingSlide({
   return (
     <section
       id="kontak"
-      className="bg-light-surface-container-lowest border-2 border-light-primary rounded-[28px] card-offset overflow-hidden w-full"
+      className="bg-light-surface-container-lowest border-2 border-light-primary rounded-[28px] card-offset overflow-hidden w-full relative"
     >
-      <div className="p-6 sm:p-10 text-center max-w-3xl mx-auto flex flex-col items-center gap-4">
-        <span className="px-4 py-1 rounded-full bg-accent-amber-soft border border-light-primary font-label text-xs font-semibold text-light-primary">
+      <div className="absolute inset-0 z-0">
+        <img
+          src="/src/assets/images/pilkades.jpg"
+          alt=""
+          aria-hidden="true"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-black/30" />
+      </div>
+      <div className="relative z-10 p-6 sm:p-10 text-center max-w-3xl mx-auto flex flex-col items-center gap-4">
+        <span className="px-4 py-1 rounded-full bg-accent-amber-soft/90 border border-white/40 font-label text-xs font-semibold text-light-primary">
           10 — PENUTUP &amp; KONTAK
         </span>
-        <h2 className="font-display text-[26px] leading-[32px] sm:text-[38px] sm:leading-[44px] font-extrabold tracking-[-0.025em] text-light-primary text-balance">
+        <h2 className="font-display text-[26px] leading-[32px] sm:text-[38px] sm:leading-[44px] font-extrabold tracking-[-0.025em] text-white text-balance drop-shadow">
           MARI WUJUDKAN PILKADES DIGITAL YANG LEBIH SIAP
         </h2>
-        <p className="text-sm sm:text-base leading-relaxed text-light-on-surface text-pretty">
+        <p className="text-sm sm:text-base leading-relaxed text-white/90 text-pretty drop-shadow">
           PT Bentang Inspira Teknologi berkomitmen mendukung penyelenggaraan
           Pilkades Digital melalui penyewaan perangkat yang terencana, proses
           implementasi yang terstruktur, serta dukungan teknis sesuai kebutuhan
@@ -322,7 +331,7 @@ export function ClosingSlide({
             ) : (
               <Send className="w-4 h-4" />
             )}
-            <span>{inquiryOpen ? "Tutup" : "Tampilkan QR Code"}</span>
+            <span>{inquiryOpen ? "Tutup" : "Hubungi Kami"}</span>
           </button>
         </div>
       </div>
@@ -399,7 +408,7 @@ export function ClosingSlide({
         </div>
       )}
 
-      <div className="bg-light-secondary text-light-on-secondary px-6 sm:px-10 py-5 border-t-2 border-light-primary grid grid-cols-2 md:grid-cols-5 gap-4">
+      <div className="relative z-10 bg-light-secondary text-light-on-secondary px-6 sm:px-10 py-5 border-t-2 border-light-primary grid grid-cols-2 md:grid-cols-5 gap-4">
         <div>
           <span className="text-xs opacity-80 block font-medium">
             Perusahaan

@@ -66,12 +66,12 @@ export const DEFAULT_HARDWARE_SPECS: HardwareSpecOverride = {
 
 export const PITCH_IMAGES = {
   hero: '/src/assets/images/hero.jpg',
-  overviewTeam: '/src/assets/images/overview-team.jpg',
-  challengesLogistics: '/src/assets/images/challenges-logistics.jpg',
-  digitalKiosk: '/src/assets/images/digital-kiosk.jpg',
-  fieldDeployment: '/src/assets/images/field-deployment.jpg',
-  supportHelpdesk: '/src/assets/images/support-helpdesk.jpg',
-  qaTesting: '/src/assets/images/qa-testing.jpg',
+  overviewTeam: '/src/assets/images/pemilihan1.jpg',
+  challengesLogistics: '/src/assets/images/pemilihan2.jpg',
+  digitalKiosk: '/src/assets/images/perangkat1.jpg',
+  fieldDeployment: '/src/assets/images/perangkat2.jpg',
+  supportHelpdesk: '/src/assets/images/dukungan.jpg',
+  qaTesting: '/src/assets/images/perangkat3.jpg',
   partnershipMeeting: '/src/assets/images/partnership-meeting.jpg',
   votenowBooth: '/src/assets/images/votenow_booth_showcase_1798427505369.jpg',
   logoBit: '/src/assets/images/logo-bit.png',
