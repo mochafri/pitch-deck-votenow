@@ -5,10 +5,10 @@ import {
 
 export function PortfolioStatsSlide() {
   const stats = [
-    { label: 'Proyek Terlaksana', value: PORTFOLIO_STATS.completedProjects },
+    { label: 'Pelaksanaan', value: PORTFOLIO_STATS.totalProjects },
     { label: 'Total Desa', value: PORTFOLIO_STATS.totalVillages },
-    { label: 'Pemilih Terlayani', value: PORTFOLIO_STATS.totalVoters },
-    { label: 'Provinsi', value: PORTFOLIO_STATS.totalProvinces },
+    { label: 'Total TPS', value: PORTFOLIO_STATS.totalTps },
+    { label: 'Total DPT', value: PORTFOLIO_STATS.totalDpt },
   ];
   return (
     <section id="overview" className="flex flex-col gap-6 w-full">
@@ -22,7 +22,7 @@ export function PortfolioStatsSlide() {
           </h2>
         </div>
         <p className="text-sm leading-relaxed text-light-on-surface-variant max-w-md">
-          Ringkasan capaian implementasi VoteNow pada Pemilihan Kepala Desa digital di berbagai kabupaten/kota.
+          Rekam jejak resmi VoteNow: {PORTFOLIO_STATS.totalProjects} pelaksanaan, {PORTFOLIO_STATS.totalVillages} desa, {PORTFOLIO_STATS.totalTps} TPS, {PORTFOLIO_STATS.totalDpt.toLocaleString('id-ID')} DPT terlayani.
         </p>
       </div>
 
@@ -43,7 +43,7 @@ export function PortfolioStatsSlide() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {PORTFOLIO_PROJECTS.filter((p) => p.status === 'Terlaksana').map((p) => (
+        {PORTFOLIO_PROJECTS.map((p) => (
           <article
             key={p.id}
             className="bg-light-surface-container-lowest border-2 border-light-primary rounded-[16px] p-5 card-offset-sm card-offset-hover flex flex-col gap-2"
@@ -51,17 +51,15 @@ export function PortfolioStatsSlide() {
             <div className="flex items-center justify-between gap-2">
               <span
                 className={`px-2.5 py-0.5 rounded-full border border-light-primary font-label text-[10px] font-bold ${
-                  p.accent === 'amber'
-                    ? 'bg-accent-amber text-light-primary'
-                    : p.accent === 'cobalt'
+                  p.method === 'Full Digital'
                     ? 'bg-light-secondary text-light-on-secondary'
-                    : 'bg-light-primary text-light-on-primary'
+                    : 'bg-accent-amber text-light-primary'
                 }`}
               >
-                {p.year}
+                {p.method}
               </span>
               <span className="font-label text-[10px] font-semibold text-light-on-surface-variant">
-                {p.status}
+                {p.year}
               </span>
             </div>
             <h3 className="font-title text-base font-bold text-light-primary">{p.region}</h3>
@@ -71,16 +69,12 @@ export function PortfolioStatsSlide() {
               <span>
                 <strong className="text-light-primary tabular-nums">{p.villages}</strong> desa
               </span>
-              {p.districts > 0 && (
-                <span>
-                  <strong className="text-light-primary tabular-nums">{p.districts}</strong> kec.
-                </span>
-              )}
-              {p.voters ? (
-                <span>
-                  <strong className="text-light-primary tabular-nums">{p.voters.toLocaleString('id-ID')}</strong> pemilih
-                </span>
-              ) : null}
+              <span>
+                <strong className="text-light-primary tabular-nums">{p.tps}</strong> TPS
+              </span>
+              <span>
+                <strong className="text-light-primary tabular-nums">{p.participation.toFixed(2).replace('.', ',')}%</strong> partisipasi
+              </span>
             </div>
           </article>
         ))}
@@ -89,7 +83,7 @@ export function PortfolioStatsSlide() {
       <div className="bg-light-secondary text-light-on-secondary border-2 border-light-primary rounded-[20px] px-6 py-4 flex items-center gap-4">
         <span className="font-extrabold text-accent-amber text-lg tabular-nums">{PORTFOLIO_STATS.totalProjects}</span>
         <p className="font-title text-sm sm:text-base font-semibold leading-snug">
-          <strong className="font-extrabold">TOTAL PROYEK:</strong> {PORTFOLIO_STATS.completedProjects} terlaksana &amp; {PORTFOLIO_STATS.inPrepProjects} dalam persiapan, mencakup {PORTFOLIO_STATS.totalVillages} desa di {PORTFOLIO_STATS.totalProvinces} provinsi.
+          <strong className="font-extrabold">TOTAL:</strong> {PORTFOLIO_STATS.year2025Count} pelaksanaan 2025 &amp; {PORTFOLIO_STATS.year2026Count} pelaksanaan 2026 — {PORTFOLIO_STATS.totalVillages} desa, {PORTFOLIO_STATS.totalTps} TPS, {PORTFOLIO_STATS.totalDpt.toLocaleString('id-ID')} DPT, partisipasi gabungan {PORTFOLIO_STATS.participation}%.
         </p>
       </div>
     </section>
@@ -109,7 +103,7 @@ export function PortfolioCasesSlide() {
           </h2>
         </div>
         <p className="text-sm leading-relaxed text-light-on-surface-variant max-w-md">
-          Detail per kabupaten/kota, termasuk skala, tanggal pelaksanaan, dan status.
+          Data resmi VoteNow per kabupaten: DPT, TPS, partisipasi, dan metode pelaksanaan.
         </p>
       </div>
 
@@ -124,41 +118,33 @@ export function PortfolioCasesSlide() {
                 <h3 className="font-title text-base font-bold text-light-primary">{p.region}</h3>
                 <span
                   className={`px-2.5 py-0.5 rounded-full border border-light-primary font-label text-[10px] font-bold ${
-                    p.status === 'Terlaksana'
+                    p.method === 'Full Digital'
                       ? 'bg-light-secondary text-light-on-secondary'
                       : 'bg-accent-amber text-light-primary'
                   }`}
                 >
-                  {p.status}
+                  {p.method}
                 </span>
               </div>
               <p className="text-xs text-light-on-surface-variant">{p.province} • {p.date}</p>
               <p className="text-xs sm:text-sm leading-relaxed text-light-on-surface">{p.highlight}</p>
             </div>
-            <div className="flex flex-wrap sm:flex-col gap-2 sm:gap-1 sm:items-end text-xs text-light-on-surface-variant sm:min-w-[140px]">
+            <div className="flex flex-wrap sm:flex-col gap-2 sm:gap-1 sm:items-end text-xs text-light-on-surface-variant sm:min-w-[160px]">
               <span>
                 <strong className="text-light-primary tabular-nums">{p.villages}</strong> desa
               </span>
-              {p.districts > 0 && (
-                <span>
-                  <strong className="text-light-primary tabular-nums">{p.districts}</strong> kecamatan
-                </span>
-              )}
-              {p.candidates ? (
-                <span>
-                  <strong className="text-light-primary tabular-nums">{p.candidates}</strong> calon
-                </span>
-              ) : null}
-              {p.voters ? (
-                <span>
-                  <strong className="text-light-primary tabular-nums">{p.voters.toLocaleString('id-ID')}</strong> pemilih
-                </span>
-              ) : null}
-              {p.tps ? (
-                <span>
-                  <strong className="text-light-primary tabular-nums">{p.tps}</strong> TPS
-                </span>
-              ) : null}
+              <span>
+                <strong className="text-light-primary tabular-nums">{p.tps}</strong> TPS
+              </span>
+              <span>
+                <strong className="text-light-primary tabular-nums">{p.dpt.toLocaleString('id-ID')}</strong> DPT
+              </span>
+              <span>
+                <strong className="text-light-primary tabular-nums">{p.hadir.toLocaleString('id-ID')}</strong> hadir
+              </span>
+              <span>
+                <strong className="text-light-primary tabular-nums">{p.participation.toFixed(2).replace('.', ',')}%</strong> partisipasi
+              </span>
             </div>
           </article>
         ))}

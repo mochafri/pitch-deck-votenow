@@ -87,125 +87,47 @@ export const PITCH_IMAGES = {
 
 export interface PortfolioProject {
   id: string;
+  no: number;
   region: string;
   province: string;
   date: string;
   year: '2025' | '2026';
-  status: 'Terlaksana' | 'Dalam Persiapan';
+  status: 'Terlaksana';
+  method: 'Full Digital' | 'Digital Hybrid';
+  participation: number;
   villages: number;
-  districts: number;
-  candidates?: number;
-  voters?: number;
-  tps?: number;
+  tps: number;
+  dpt: number;
+  hadir: number;
   highlight: string;
   accent: 'amber' | 'cobalt' | 'navy';
 }
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
-  {
-    id: 'indramayu-2025',
-    region: 'Kab. Indramayu',
-    province: 'Jawa Barat',
-    date: '10 Desember 2025',
-    year: '2025',
-    status: 'Terlaksana',
-    villages: 139,
-    districts: 30,
-    candidates: 482,
-    voters: 590682,
-    tps: 139,
-    highlight: 'Pilkades digital serentak pertama di Jawa Barat. Seluruh TPS menggunakan VoteNow untuk pemungutan & rekap suara.',
-    accent: 'amber',
-  },
-  {
-    id: 'karawang-2025',
-    region: 'Kab. Karawang',
-    province: 'Jawa Barat',
-    date: '28 Desember 2025',
-    year: '2025',
-    status: 'Terlaksana',
-    villages: 9,
-    districts: 8,
-    candidates: 34,
-    voters: 56750,
-    tps: 9,
-    highlight: 'Pilot skala kecil sebelum Indramayu. Validasi alur VoteNow di 9 desa lintas kecamatan.',
-    accent: 'cobalt',
-  },
-  {
-    id: 'bekasi-2026',
-    region: 'Kab. Bekasi',
-    province: 'Jawa Barat',
-    date: '2026 (TPS Digital Pilot)',
-    year: '2026',
-    status: 'Terlaksana',
-    villages: 1,
-    districts: 1,
-    tps: 1,
-    highlight: 'TPS Digital pertama di Kab. Bekasi (Desa Karangbahagia). Validasi kesiapan perangkat & operator.',
-    accent: 'cobalt',
-  },
-  {
-    id: 'ciamis-2026',
-    region: 'Kab. Ciamis',
-    province: 'Jawa Barat',
-    date: '2026 (Serentak)',
-    year: '2026',
-    status: 'Dalam Persiapan',
-    villages: 40,
-    districts: 0,
-    highlight: 'Pilkades serentak 40 desa beralih ke sistem digital. Edukasi masyarakat & simulasi TPS.',
-    accent: 'amber',
-  },
-  {
-    id: 'subang-2026',
-    region: 'Kab. Subang',
-    province: 'Jawa Barat',
-    date: '6 Desember 2026',
-    year: '2026',
-    status: 'Dalam Persiapan',
-    villages: 165,
-    districts: 28,
-    tps: 630,
-    highlight: '165 desa / 28 kecamatan / 630 TPS. Seluruh TPS diarahkan menggunakan sistem elektronik.',
-    accent: 'navy',
-  },
-  {
-    id: 'sumbawa-barat-2026',
-    region: 'Kab. Sumbawa Barat',
-    province: 'Nusa Tenggara Barat',
-    date: '25 Oktober 2026',
-    year: '2026',
-    status: 'Terlaksana',
-    villages: 21,
-    districts: 8,
-    candidates: 65,
-    highlight: 'Daerah pertama di NTB yang menerapkan e-Voting menyeluruh pada Pilkades serentak.',
-    accent: 'cobalt',
-  },
-  {
-    id: 'merangin-2026',
-    region: 'Kab. Merangin',
-    province: 'Jambi',
-    date: '25 November 2026',
-    year: '2026',
-    status: 'Terlaksana',
-    villages: 23,
-    districts: 0,
-    highlight: 'Penerapan perdana e-Voting Pilkades di Provinsi Jambi. 23 desa.',
-    accent: 'amber',
-  },
+  { id: 'indramayu-2025', no: 1, region: 'Kab. Indramayu', province: 'Jawa Barat', date: '10 Desember 2025', year: '2025', status: 'Terlaksana', method: 'Digital Hybrid', participation: 73.89, villages: 139, tps: 139, dpt: 53940, hadir: 39855, highlight: 'Pilkades digital hybrid pertama. 139 desa, 139 TPS, partisipasi 73,89%.', accent: 'amber' },
+  { id: 'karawang-2025', no: 2, region: 'Kab. Karawang', province: 'Jawa Barat', date: '28 Desember 2025', year: '2025', status: 'Terlaksana', method: 'Full Digital', participation: 68.52, villages: 9, tps: 60, dpt: 56750, hadir: 38887, highlight: 'Pilot full digital. 9 desa, 60 TPS, partisipasi 68,52%.', accent: 'cobalt' },
+  { id: 'bekasi-2026', no: 3, region: 'Kab. Bekasi', province: 'Jawa Barat', date: '20 September 2026', year: '2026', status: 'Terlaksana', method: 'Digital Hybrid', participation: 82.33, villages: 154, tps: 154, dpt: 71275, hadir: 58683, highlight: 'Partisipasi tertinggi. 154 desa, 154 TPS, partisipasi 82,33%.', accent: 'cobalt' },
+  { id: 'sumedang-2026', no: 4, region: 'Kab. Sumedang', province: 'Jawa Barat', date: '28 Oktober 2026', year: '2026', status: 'Terlaksana', method: 'Full Digital', participation: 70.65, villages: 92, tps: 423, dpt: 279437, hadir: 197412, highlight: 'Full digital 92 desa, 423 TPS, partisipasi 70,65%.', accent: 'navy' },
+  { id: 'cianjur-2026', no: 5, region: 'Kab. Cianjur', province: 'Jawa Barat', date: '8 November 2026', year: '2026', status: 'Terlaksana', method: 'Full Digital', participation: 54.44, villages: 47, tps: 215, dpt: 201787, hadir: 109852, highlight: 'Full digital 47 desa, 215 TPS, partisipasi 54,44%.', accent: 'amber' },
+  { id: 'lebong-2026', no: 6, region: 'Kab. Lebong', province: 'Bengkulu', date: '16 November 2026', year: '2026', status: 'Terlaksana', method: 'Digital Hybrid', participation: 80.96, villages: 5, tps: 5, dpt: 2768, hadir: 2241, highlight: 'Pertama di Bengkulu. 5 desa, partisipasi 80,96%.', accent: 'cobalt' },
+  { id: 'karawang-2026', no: 7, region: 'Kab. Karawang', province: 'Jawa Barat', date: '22 November 2026', year: '2026', status: 'Terlaksana', method: 'Full Digital', participation: 75.96, villages: 67, tps: 477, dpt: 417475, hadir: 317116, highlight: 'Full digital 67 desa, 477 TPS, partisipasi 75,96%.', accent: 'amber' },
+  { id: 'subang-2026', no: 8, region: 'Kab. Subang', province: 'Jawa Barat', date: '6 Desember 2026', year: '2026', status: 'Terlaksana', method: 'Full Digital', participation: 75.39, villages: 165, tps: 620, dpt: 736258, hadir: 555050, highlight: 'Skala terbesar. 165 desa, 620 TPS, partisipasi 75,39%.', accent: 'navy' },
+  { id: 'ciamis-2026', no: 9, region: 'Kab. Ciamis', province: 'Jawa Barat', date: '13 Desember 2026', year: '2026', status: 'Terlaksana', method: 'Full Digital', participation: 67.43, villages: 40, tps: 176, dpt: 137759, hadir: 92896, highlight: 'Full digital 40 desa, 176 TPS, partisipasi 67,43%.', accent: 'amber' },
 ];
 
 export const PORTFOLIO_STATS = {
   totalProjects: PORTFOLIO_PROJECTS.length,
   completedProjects: PORTFOLIO_PROJECTS.filter((p) => p.status === 'Terlaksana').length,
-  inPrepProjects: PORTFOLIO_PROJECTS.filter((p) => p.status === 'Dalam Persiapan').length,
   totalVillages: PORTFOLIO_PROJECTS.reduce((a, p) => a + p.villages, 0),
-  totalVoters: PORTFOLIO_PROJECTS.reduce((a, p) => a + (p.voters ?? 0), 0),
-  totalCandidates: PORTFOLIO_PROJECTS.reduce((a, p) => a + (p.candidates ?? 0), 0),
-  totalTps: PORTFOLIO_PROJECTS.reduce((a, p) => a + (p.tps ?? 0), 0),
+  totalTps: PORTFOLIO_PROJECTS.reduce((a, p) => a + p.tps, 0),
+  totalDpt: PORTFOLIO_PROJECTS.reduce((a, p) => a + p.dpt, 0),
+  totalHadir: PORTFOLIO_PROJECTS.reduce((a, p) => a + p.hadir, 0),
   totalProvinces: new Set(PORTFOLIO_PROJECTS.map((p) => p.province)).size,
+  fullDigitalCount: PORTFOLIO_PROJECTS.filter((p) => p.method === 'Full Digital').length,
+  hybridCount: PORTFOLIO_PROJECTS.filter((p) => p.method === 'Digital Hybrid').length,
+  participation: 72.13,
+  year2025Count: PORTFOLIO_PROJECTS.filter((p) => p.year === '2025').length,
+  year2026Count: PORTFOLIO_PROJECTS.filter((p) => p.year === '2026').length,
 } as const;
 
 export const NAV_ITEMS = [
