@@ -26,7 +26,7 @@ import { Navbar } from './components/Navbar';
 import { PresenterBar } from './components/PresenterBar';
 import { ProfileEditorDrawer } from './components/ProfileEditorDrawer';
 import {
-  LampiranSlide,
+  ClosingSlide,
   PackagesSlide,
   QualitySlide,
   WhyChooseSlide,
@@ -121,7 +121,7 @@ export default function App() {
       setSelectedPackageId(pkgId);
       if (openForm) {
         setInquiryOpen(true);
-        handleNavigateSection('penawaran');
+        handleNavigateSection('kontak');
       }
     },
     [handleNavigateSection]
@@ -549,14 +549,14 @@ export default function App() {
             onSelectPackage={handleSelectPackage}
           />
         );
-      case 'lampiran':
+      case 'kontak':
         return (
-          <LampiranSlide
+          <ClosingSlide
             profile={profile}
-            viewMode={viewMode}
-            onToggleViewMode={handleToggleViewMode}
-            onNavigateSection={handleNavigateSection}
-            onOpenEditor={() => setEditorOpen(true)}
+            selectedPackageId={selectedPackageId}
+            onSelectPackage={setSelectedPackageId}
+            inquiryOpen={inquiryOpen}
+            onToggleInquiry={setInquiryOpen}
           />
         );
       default:
