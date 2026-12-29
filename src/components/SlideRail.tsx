@@ -1,17 +1,16 @@
-import { PITCH_SECTIONS } from '../data/pitchData';
-
 interface SlideRailProps {
+  sections: readonly { id: string; number: string; title: string }[];
   activeIndex: number;
   onSelectSlide: (index: number) => void;
 }
 
-export function SlideRail({ activeIndex, onSelectSlide }: SlideRailProps) {
+export function SlideRail({ sections, activeIndex, onSelectSlide }: SlideRailProps) {
   return (
     <nav
       aria-label="Indikator slide presentasi"
       className="no-print hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-30 flex-col items-end gap-2"
     >
-      {PITCH_SECTIONS.map((section, idx) => {
+      {sections.map((section, idx) => {
         const isActive = idx === activeIndex;
         return (
           <button

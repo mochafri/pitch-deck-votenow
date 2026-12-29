@@ -1,10 +1,11 @@
 import { ChevronDown, ChevronUp, FileDown, Home, Layers, ScrollText } from 'lucide-react';
-import { PITCH_SECTIONS } from '../data/pitchData';
-import { BrandMark } from './BrandMark';
 
 interface PresenterBarProps {
   viewMode: 'slide' | 'scroll';
   activeIndex: number;
+  sections: readonly { id: string; number: string; title: string }[];
+  part: 1 | 2 | 3;
+  onSelectPart: (part: 1 | 2 | 3) => void;
   logoDataUrl?: string;
   onSelectIndex: (index: number) => void;
   onToggleViewMode: (mode: 'slide' | 'scroll') => void;
@@ -14,14 +15,17 @@ interface PresenterBarProps {
 export function PresenterBar({
   viewMode,
   activeIndex,
+  sections,
+  part,
+  onSelectPart,
   logoDataUrl,
   onSelectIndex,
   onToggleViewMode,
   onExportPdf,
 }: PresenterBarProps) {
-  const current = PITCH_SECTIONS[activeIndex] ?? PITCH_SECTIONS[0];
+  const current = sections[activeIndex] ?? sections[0];
   const isFirst = activeIndex === 0;
-  const isLast = activeIndex === PITCH_SECTIONS.length - 1;
+  const isLast = activeIndex === sections.length - 1;
 
   return (
     <div
@@ -51,19 +55,27 @@ export function PresenterBar({
           )}
 
           <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary tabular-nums shrink-0">
-            {String(activeIndex + 1).padStart(2, '0')} / {PITCH_SECTIONS.length}
+            {String(activeIndex + 1).padStart(2, '0')} / {sections.length}
           </span>
 
           <select
             aria-label="Lompat ke slide"
             value={current.id}
             onChange={(e) => {
-              const targetIdx = PITCH_SECTIONS.findIndex((s) => s.id === e.target.value);
-              if (targetIdx !== -1) onSelectIndex(targetIdx);
+              const targetId = e.target.value;
+              const targetIdx = sections.findIndex((s) => s.id === targetId);
+              if (targetIdx !== -1) {
+                // Toggle: if currently on this slide, go to first; otherwise go to this slide
+                if (activeIndex === targetIdx) {
+                  onSelectIndex(0);
+                } else {
+                  onSelectIndex(targetIdx);
+                }
+              }
             }}
             className="hidden sm:block bg-light-surface-container-lowest text-light-primary border border-light-primary/40 rounded-full px-3 py-1 text-xs font-label font-semibold truncate max-w-[260px] focus:outline-none focus:border-light-secondary cursor-pointer"
           >
-            {PITCH_SECTIONS.map((s, idx) => (
+            {sections.map((s, idx) => (
               <option key={s.id} value={s.id}>
                 {String(idx + 1).padStart(2, '0')} — {s.title}
               </option>
@@ -94,7 +106,7 @@ export function PresenterBar({
               <button
                 type="button"
                 disabled={isLast}
-                onClick={() => onSelectIndex(Math.min(PITCH_SECTIONS.length - 1, activeIndex + 1))}
+                onClick={() => onSelectIndex(Math.min(sections.length - 1, activeIndex + 1))}
                 aria-label="Slide berikutnya"
                 className="inline-flex items-center gap-1 px-3 py-1 rounded-full border-2 border-light-primary bg-light-secondary text-light-on-secondary text-xs font-label font-semibold hover:bg-light-primary disabled:opacity-35 transition-colors cursor-pointer disabled:cursor-not-allowed whitespace-nowrap"
               >
@@ -119,6 +131,52 @@ export function PresenterBar({
 
           <div
             role="group"
+            aria-label="Pilih bagian presentasi"
+            className="inline-flex items-center p-0.5 rounded-full border-2 border-light-primary bg-light-surface-container-lowest"
+          >
+            <button
+              type="button"
+              onClick={() => onSelectPart(1)}
+              aria-pressed={part === 1}
+              title="Bagian 1 — deck utama"
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-label font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                part === 1
+                  ? 'bg-light-secondary text-light-on-secondary'
+                  : 'text-light-primary hover:bg-accent-amber-soft'
+              }`}
+            >
+              <span>Slide 1</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onSelectPart(2)}
+              aria-pressed={part === 2}
+              title="Bagian 2 — deck VoteNow"
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-label font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                part === 2
+                  ? 'bg-light-secondary text-light-on-secondary'
+                  : 'text-light-primary hover:bg-accent-amber-soft'
+              }`}
+            >
+              <span>Slide 2</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onSelectPart(3)}
+              aria-pressed={part === 3}
+              title="Bagian 3 — Best Practice Pemilihan Digital"
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-label font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                part === 3
+                  ? 'bg-light-secondary text-light-on-secondary'
+                  : 'text-light-primary hover:bg-accent-amber-soft'
+              }`}
+            >
+              <span>Slide 3</span>
+            </button>
+          </div>
+
+          <div
+            role="group"
             aria-label="Mode tampilan"
             className="inline-flex items-center p-0.5 rounded-full border-2 border-light-primary bg-light-surface-container-lowest"
           >
@@ -135,6 +193,7 @@ export function PresenterBar({
               <Layers className="w-3 h-3" aria-hidden="true" />
               <span>Slide</span>
             </button>
+
             <button
               type="button"
               onClick={() => onToggleViewMode('scroll')}

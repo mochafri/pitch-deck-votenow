@@ -126,7 +126,7 @@ export function CoverSlide({ profile, onNavigateSection, onOpenPresenter }: Cove
           </div>
           <div>
             <span className="text-xs opacity-80 block font-medium">Website</span>
-            <span className="font-label text-sm font-bold">www.bit.co.id</span>
+            <span className="font-label text-sm font-bold">votenow.id</span>
           </div>
           <div>
             <span className="text-xs opacity-80 block font-medium">Tahun Presentasi</span>
@@ -299,8 +299,8 @@ export function ChallengesSlide() {
 
       <div className="lg:col-span-5">
         <PitchImage
-          src="/src/assets/images/distribusi.jpg"
-          alt="Distribusi logistik perangkat teknologi ke balai desa untuk persiapan Pilkades Digital"
+          src="/src/assets/images/tantangan.jpg"
+          alt="Tantangan penyelenggaraan Pilkades digital"
           fallbackLabel="Distribusi Logistik TPS"
           className="w-full h-[300px] lg:h-[420px] object-cover rounded-[28px] border-2 border-light-primary card-offset"
         />

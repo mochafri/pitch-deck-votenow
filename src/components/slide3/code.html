@@ -1,0 +1,1345 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Best Practice Pemilihan Digital — PT BIT &amp; VoteNow (Bagian 3)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-amber': '#F59E0B',
+        'accent-amber-soft': '#FFEEDE',
+        'accent-cobalt': '#2454FF',
+        'accent-cobalt-soft': '#DDE1FF',
+        'accent-navy': '#111B4D',
+        'light-primary': '#111B4D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#232C5E',
+        'light-on-primary-container': '#DEE0FF',
+        'light-secondary': '#003BD6',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#2354FF',
+        'light-on-secondary-container': '#FFFFFF',
+        'light-tertiary': '#855300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDDB8',
+        'light-on-tertiary-container': '#2A1700',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF9F3',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#FDF9F3',
+        'light-surface-dim': '#EBE8E2',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3ED',
+        'light-surface-container': '#F1EDE7',
+        'light-surface-container-high': '#EBE8E2',
+        'light-surface-container-highest': '#E6E2DC',
+        'light-on-surface': '#1C1C18',
+        'light-surface-variant': '#E3E1ED',
+        'light-on-surface-variant': '#46464F',
+        'light-outline': '#767680',
+        'light-outline-variant': '#C6C5D0',
+        'light-inverse-surface': '#111B4D',
+        'light-inverse-on-surface': '#FDF9F3',
+        'light-inverse-primary': '#BAC3FF',
+        'light-shadow': '#111B4D',
+        'light-scrim': '#000000',
+        'dark-primary': '#BAC3FF',
+        'dark-on-primary': '#111B4D',
+        'dark-primary-container': '#232C5E',
+        'dark-on-primary-container': '#DEE0FF',
+        'dark-secondary': '#B9C3FF',
+        'dark-on-secondary': '#002389',
+        'dark-secondary-container': '#0345F3',
+        'dark-on-secondary-container': '#FFFFFF',
+        'dark-tertiary': '#FFB95F',
+        'dark-on-tertiary': '#472A00',
+        'dark-tertiary-container': '#653E00',
+        'dark-on-tertiary-container': '#FFDDB8',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141310',
+        'dark-on-background': '#E6E2DC',
+        'dark-surface': '#141310',
+        'dark-surface-dim': '#0F0E0B',
+        'dark-surface-bright': '#2B2A26',
+        'dark-surface-container-lowest': '#0F0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2B2A26',
+        'dark-surface-container-highest': '#363531',
+        'dark-on-surface': '#E6E2DC',
+        'dark-surface-variant': '#46464F',
+        'dark-on-surface-variant': '#C6C5D0',
+        'dark-outline': '#90909A',
+        'dark-outline-variant': '#46464F',
+        'dark-inverse-surface': '#E6E2DC',
+        'dark-inverse-on-surface': '#1C1C18',
+        'dark-inverse-primary': '#111B4D',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .slide-grid-bg {
+      background-color: #FDF9F3;
+      background-image:
+        linear-gradient(to right, rgba(17, 27, 77, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 27, 77, 0.045) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .slide-card-shadow {
+      box-shadow: 4px 4px 0px #111B4D;
+    }
+
+    .slide-card-shadow-sm {
+      box-shadow: 2.5px 2.5px 0px #111B4D;
+    }
+
+    @keyframes slideEnter {
+      from {
+        opacity: 1;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(4deg); }
+    }
+
+    .animate-slide-enter {
+      animation: slideEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .animate-float {
+      animation: gentleFloat 4.5s ease-in-out infinite;
+    }
+
+    .template-slot {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(36, 84, 255, 0.04),
+        rgba(36, 84, 255, 0.04) 8px,
+        transparent 8px,
+        transparent 16px
+      );
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-slide-enter, .animate-float {
+        animation: none !important;
+      }
+    }
+
+    body.screenshot-mode .chrome-ui {
+      display: none !important;
+    }
+    body.screenshot-mode .screenshot-exit-hint {
+      display: inline-flex !important;
+    }
+    body.screenshot-mode {
+      padding-top: 16px;
+      padding-bottom: 16px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Utility Bar (Hidden in Screenshot Mode) -->
+  <header class="chrome-ui sticky top-0 z-30 bg-light-surface border-b-2 border-light-primary px-gutter-lg py-gutter-sm">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-8 h-8 rounded-sm bg-accent-amber text-light-primary border-2 border-light-primary flex items-center justify-center font-headline text-label-lg">B3</span>
+        <div>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-light-primary leading-tight">Best Practice Pemilihan Digital — PT BIT &amp; VoteNow</p>
+          <p class="font-label text-label-sm text-light-on-surface-variant">Bagian 3 • Pendahuluan, Regulasi, Pengalaman, Keamanan &amp; Pengembangan</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button id="btn-overview" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-primary border-2 border-light-primary font-label hover:bg-accent-amber-soft transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_view</span>
+          <span data-design-text-token="label-md" class="text-label-md">Semua Slide (9)</span>
+        </button>
+
+        <button id="btn-screenshot-mode" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary border-2 border-light-primary font-label hover:bg-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
+          <span data-design-text-token="label-md" class="text-label-md">Mode Screenshot PPT</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Exit Hint for Screenshot Mode -->
+  <button id="btn-exit-screenshot" type="button" class="screenshot-exit-hint hidden fixed bottom-4 right-4 z-50 items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary/85 text-light-on-primary font-label text-label-sm border border-light-on-primary/30 hover:bg-light-primary transition-opacity" title="Tekan ESC atau S untuk kembali">
+    <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+    <span>Keluar Mode Screenshot (ESC / S)</span>
+  </button>
+
+  <!-- Main 16:9 Presentation Stage -->
+  <main class="flex-1 flex flex-col items-center justify-center px-gutter-md py-gutter-md">
+    <div id="slide-frame" class="w-full max-w-[1160px] min-h-[652px] slide-grid-bg border-2 border-light-primary rounded-xl slide-card-shadow overflow-hidden flex flex-col justify-between relative">
+
+      <!-- Persistent Top Slide Header -->
+      <div class="px-gutter-xl pt-gutter-md pb-gutter-xs flex items-center justify-between gap-gutter-md z-10">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified</span>
+          </div>
+          <div>
+            <span class="font-title text-label-lg text-light-primary block leading-none">PT Bentang Inspira Teknologi (PT BIT)</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">VoteNow • Best Practice Pemilihan Digital (Bagian 3)</span>
+          </div>
+        </div>
+        <span id="slide-counter-pill" class="px-gutter-md py-gutter-xs rounded-full border border-light-primary bg-light-surface-container-lowest font-mono text-label-sm text-light-primary">
+          SLIDE 01 / 09
+        </span>
+      </div>
+
+      <!-- ==================== SLIDE 1: COVER BEST PRACTICE ==================== -->
+      <section data-slide="1" class="slide-panel animate-slide-enter flex-1 flex flex-col justify-between relative">
+        <div class="px-gutter-xl py-gutter-md grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center flex-1">
+          <div class="lg:col-span-7 flex flex-col items-start gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-accent-amber-soft border border-light-primary font-label text-label-sm text-light-primary">
+                <span class="w-2.5 h-2.5 rounded-full bg-accent-amber"></span>
+                BAGIAN 3 • BEST PRACTICE
+              </span>
+              <div class="template-slot px-gutter-md py-gutter-xs rounded-full border border-dashed border-light-primary font-label text-label-sm text-light-secondary inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">add_photo_alternate</span>
+                <span>Template Logo Mitra / Pemda</span>
+              </div>
+            </div>
+
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-primary text-balance">
+              BEST PRACTICE PEMILIHAN DIGITAL
+            </h1>
+
+            <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-secondary text-pretty">
+              Pendekatan Regulasi, Tata Kelola, Keamanan Informasi &amp; Pengalaman Implementasi di Indonesia
+            </p>
+
+            <p data-design-text-token="body-lg" class="text-body-lg text-light-on-surface-variant text-pretty max-w-xl">
+              Panduan ringkas mengenai lanskap pemilihan di Indonesia, alasan transformasi digital, landasan hukum, serta praktik terbaik melalui ekosistem <strong>VoteNow</strong> oleh <strong>PT BIT</strong>.
+            </p>
+
+            <div class="grid grid-cols-3 gap-gutter-sm w-full pt-gutter-xs">
+              <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-sm slide-card-shadow-sm">
+                <p class="font-display text-headline-md text-light-primary tabular-nums">4 Jenis</p>
+                <p class="font-label text-label-sm text-light-on-surface-variant">Pemilihan di RI</p>
+              </div>
+              <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-sm slide-card-shadow-sm">
+                <p class="font-display text-headline-md text-light-secondary tabular-nums">718 Desa</p>
+                <p class="font-label text-label-sm text-light-on-surface-variant">Teruji VoteNow</p>
+              </div>
+              <div class="bg-accent-amber-soft border-2 border-light-primary rounded-md p-gutter-sm slide-card-shadow-sm">
+                <p class="font-display text-headline-md text-light-primary tabular-nums">17+ Thn</p>
+                <p class="font-label text-label-sm text-light-primary">Pengalaman PT BIT</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col gap-gutter-sm relative">
+            <svg class="hidden md:block absolute -top-5 -right-3 w-12 h-12 text-accent-amber z-20 animate-float" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+              <path d="M50 0L56 32L85 15L66 42L100 50L66 58L85 85L56 68L50 100L44 68L15 85L34 58L0 50L34 42L15 15L44 32Z"></path>
+            </svg>
+
+            <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-lg overflow-hidden slide-card-shadow">
+              <img src="images/image_1.png" alt="Pelaksanaan Pemilihan Digital di TPS" class="w-full h-56 object-cover">
+              <div class="px-gutter-md py-gutter-xs border-t-2 border-light-primary flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-primary">Best Practice TPS Digital • Indonesia</span>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-accent-cobalt-soft text-light-secondary font-label text-label-sm">LUBER JURDIL</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md overflow-hidden slide-card-shadow-sm">
+                <img src="images/image_2.png" alt="Tim Teknis PT BIT" class="w-full h-24 object-cover">
+              </div>
+              <div class="template-slot border-2 border-dashed border-light-primary rounded-md p-gutter-sm flex flex-col items-center justify-center text-center h-24">
+                <span class="material-symbols-outlined text-headline-sm text-light-secondary" aria-hidden="true">add_photo_alternate</span>
+                <span class="font-label text-label-sm text-light-primary">Template Foto Acara</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-light-secondary text-light-on-secondary px-gutter-xl py-gutter-sm border-t-2 border-light-primary flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-xl">
+            <div>
+              <span class="font-label text-label-sm opacity-80 block">Bagian Materi</span>
+              <span class="font-title text-title-md">BAGIAN 3 • BEST PRACTICE</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm opacity-80 block">Cakupan Pembahasan</span>
+              <span class="font-title text-title-md">Regulasi, Masalah-Solusi, Pengalaman &amp; Keamanan</span>
+            </div>
+          </div>
+          <button type="button" onclick="goToSlide(2)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-primary border border-light-primary font-label text-label-md hover:bg-accent-amber-soft transition-colors">
+            <span>Mulai Presentasi</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 2: PENDAHULUAN — PEMILIHAN DI INDONESIA ==================== -->
+      <section data-slide="2" hidden class="slide-panel animate-slide-enter flex-1 px-gutter-xl pb-gutter-lg pt-gutter-sm flex flex-col justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-label-sm">PENDAHULUAN • LANSKAP DEMOKRASI</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary mt-gutter-xs">
+              Pemilihan di Indonesia (Macam-Macam Pemilihan)
+            </h2>
+          </div>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container border border-light-primary font-label text-label-sm text-light-primary">
+            Sumber: UUD NRI 1945, UU 7/2017 &amp; UU Desa
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg flex-1 items-center">
+          <!-- Left: Vertical Spine Spectrum (Non-card list with connected icon nodes) -->
+          <div class="lg:col-span-7 relative flex flex-col gap-gutter-md pl-2">
+            <div class="hidden sm:block absolute left-7 top-6 bottom-6 border-l-2 border-dashed border-light-primary z-0" aria-hidden="true"></div>
+
+            <!-- Tier 1 -->
+            <div class="relative z-10 flex items-start gap-gutter-md">
+              <div class="w-11 h-11 rounded-full bg-light-secondary text-light-on-secondary border-2 border-light-primary flex items-center justify-center shrink-0 slide-card-shadow-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance</span>
+              </div>
+              <div class="flex-1 border-b border-light-outline-variant pb-gutter-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="font-headline text-headline-sm text-light-primary">1. Pemilu Nasional</h3>
+                  <span class="font-mono text-label-sm text-light-secondary">Pasal 22E UUD 1945 • KPU RI</span>
+                </div>
+                <p class="text-body-sm text-light-on-surface-variant mt-0.5">
+                  Memilih <strong>Presiden &amp; Wakil Presiden</strong> serta anggota legislatif (<strong>DPR RI, DPD RI, DPRD Prov/Kab/Kota</strong>) dengan pengawasan Bawaslu.
+                </p>
+              </div>
+            </div>
+
+            <!-- Tier 2 -->
+            <div class="relative z-10 flex items-start gap-gutter-md">
+              <div class="w-11 h-11 rounded-full bg-accent-amber text-light-primary border-2 border-light-primary flex items-center justify-center shrink-0 slide-card-shadow-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_city</span>
+              </div>
+              <div class="flex-1 border-b border-light-outline-variant pb-gutter-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="font-headline text-headline-sm text-light-primary">2. Pilkada Serentak</h3>
+                  <span class="font-mono text-label-sm text-light-primary">Pasal 18(4) UUD 1945 • 545 Daerah</span>
+                </div>
+                <p class="text-body-sm text-light-on-surface-variant mt-0.5">
+                  Memilih <strong>Gubernur, Bupati, dan Walikota</strong> beserta wakilnya secara serentak oleh KPU Provinsi &amp; Kabupaten/Kota.
+                </p>
+              </div>
+            </div>
+
+            <!-- Tier 3 (Highlighted) -->
+            <div class="relative z-10 flex items-start gap-gutter-md bg-accent-amber-soft border-2 border-light-primary rounded-xl p-gutter-sm slide-card-shadow-sm">
+              <div class="w-11 h-11 rounded-full bg-light-primary text-light-on-primary border-2 border-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">holiday_village</span>
+              </div>
+              <div class="flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="font-headline text-headline-sm text-light-primary">3. Pilkades (Fokus Digitalisasi)</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">PIONIR DIGITAL</span>
+                </div>
+                <p class="text-body-sm text-light-primary mt-0.5">
+                  Pemilihan <strong>Kepala Desa</strong> langsung oleh warga (Pasal 18B Ayat 2 UUD 1945 &amp; UU Desa) — ruang inovasi demokrasi digital tercepat di Indonesia.
+                </p>
+              </div>
+            </div>
+
+            <!-- Tier 4 -->
+            <div class="relative z-10 flex items-start gap-gutter-md">
+              <div class="w-11 h-11 rounded-full bg-light-surface-container-lowest text-light-secondary border-2 border-light-primary flex items-center justify-center shrink-0 slide-card-shadow-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+              </div>
+              <div class="flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="font-headline text-headline-sm text-light-primary">4. Pemilihan Organisasi &amp; Komunitas</h3>
+                  <span class="font-mono text-label-sm text-light-on-surface-variant">AD/ART Organisasi</span>
+                </div>
+                <p class="text-body-sm text-light-on-surface-variant mt-0.5">
+                  Pemilihan ketua <strong>ikatan alumni, koperasi, asosiasi profesi, hingga organisasi kampus</strong> yang fleksibel mengadopsi voting digital penuh.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Visual Infographic Callout -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <div class="bg-light-primary text-light-on-primary rounded-2xl p-gutter-lg slide-card-shadow relative overflow-hidden">
+              <svg class="absolute -right-4 -top-4 w-20 h-20 text-accent-amber opacity-90" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+                <path d="M50 0L56 32L85 15L66 42L100 50L66 58L85 85L56 68L50 100L44 68L15 85L34 58L0 50L34 42L15 15L44 32Z"></path>
+              </svg>
+              <span class="font-label text-label-sm text-accent-amber">MENGAPA MULAI DARI PILKADES?</span>
+              <h3 class="font-display text-headline-lg mt-1">Titik Masuk Paling Adaptif</h3>
+              <p class="text-body-md opacity-90 mt-gutter-xs">
+                Berbeda dengan rezim Pemilu nasional yang terikat UU terpusat, Pilkades memberi ruang bagi Pemda &amp; DPMD untuk berinovasi menghadirkan bilik suara digital yang transparan.
+              </p>
+              <div class="mt-gutter-md pt-gutter-sm border-t border-light-on-primary/20 grid grid-cols-2 gap-gutter-sm">
+                <div>
+                  <p class="font-display text-headline-md text-accent-amber tabular-nums">718</p>
+                  <p class="font-label text-label-sm opacity-85">Desa Terbukti VoteNow</p>
+                </div>
+                <div>
+                  <p class="font-display text-headline-md text-accent-amber tabular-nums">1,95 Jt+</p>
+                  <p class="font-label text-label-sm opacity-85">DPT Terlayani</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl bg-light-surface-container border-2 border-dashed border-light-primary">
+              <span class="material-symbols-outlined text-headline-sm text-light-secondary shrink-0" aria-hidden="true">verified</span>
+              <p class="text-body-sm text-light-primary"><strong>Kesamaan Prinsip:</strong> Semua jenis pemilihan menuntut transparansi, kecepatan rekap, dan akuntabilitas suara.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 3: MENGAPA PEMILIHAN DIGITAL — PERMASALAHAN ==================== -->
+      <section data-slide="3" hidden class="slide-panel animate-slide-enter flex-1 px-gutter-xl pb-gutter-lg pt-gutter-sm flex flex-col justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container border border-light-primary font-label text-label-sm">MENGAPA PEMILIHAN DIGITAL? (1/2)</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary mt-gutter-xs">
+              5 Titik Rawan Pemilihan Konvensional
+            </h2>
+          </div>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container border border-light-primary font-label text-label-sm text-light-primary">
+            Tantangan Biaya, Waktu &amp; Akurasi
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg flex-1 items-center">
+          <!-- Left: Clean Editorial Numbered List with Icon Badges (No Cards) -->
+          <div class="lg:col-span-7 flex flex-col divide-y divide-light-outline-variant">
+            <div class="py-gutter-sm flex items-start gap-gutter-md">
+              <span class="w-10 h-10 rounded-lg bg-light-error-container text-light-on-error-container border border-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">print</span>
+              </span>
+              <div>
+                <h3 class="font-title text-title-md text-light-primary">1. Biaya Cetak &amp; Logistik Surat Suara Tinggi</h3>
+                <p class="text-body-sm text-light-on-surface-variant">Pengadaan jutaan surat suara kertas, kotak suara, dan distribusi ke daerah terpencil membebani anggaran daerah.</p>
+              </div>
+            </div>
+
+            <div class="py-gutter-sm flex items-start gap-gutter-md">
+              <span class="w-10 h-10 rounded-lg bg-light-error-container text-light-on-error-container border border-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">report_problem</span>
+              </span>
+              <div>
+                <h3 class="font-title text-title-md text-light-primary">2. Surat Suara Rusak &amp; Tidak Sah</h3>
+                <p class="text-body-sm text-light-on-surface-variant">Salah coblos, kertas robek, atau tanda ganda memicu suara hangus dan sengketa interpretasi saat penghitungan.</p>
+              </div>
+            </div>
+
+            <div class="py-gutter-sm flex items-start gap-gutter-md">
+              <span class="w-10 h-10 rounded-lg bg-light-error-container text-light-on-error-container border border-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+              </span>
+              <div>
+                <h3 class="font-title text-title-md text-light-primary">3. Rekapitulasi Lambat &amp; Rawan Human Error</h3>
+                <p class="text-body-sm text-light-on-surface-variant">Penghitungan manual berjenjang menyita waktu hingga larut malam dan rawan salah catat pada formulir rekap.</p>
+              </div>
+            </div>
+
+            <div class="py-gutter-sm flex items-start gap-gutter-md">
+              <span class="w-10 h-10 rounded-lg bg-light-error-container text-light-on-error-container border border-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_off</span>
+              </span>
+              <div>
+                <h3 class="font-title text-title-md text-light-primary">4. Antrean Panjang &amp; Validasi DPT Manual</h3>
+                <p class="text-body-sm text-light-on-surface-variant">Pencarian nama pada daftar kertas memperlambat alur TPS dan membuka celah kelalaian verifikasi pemilih ganda.</p>
+              </div>
+            </div>
+
+            <div class="py-gutter-sm flex items-start gap-gutter-md">
+              <span class="w-10 h-10 rounded-lg bg-accent-amber text-light-primary border border-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">wifi_off</span>
+              </span>
+              <div>
+                <h3 class="font-title text-title-md text-light-primary">5. Area Minim Sinyal &amp; Aksesibilitas Terbatas</h3>
+                <p class="text-body-sm text-light-on-surface-variant">Wilayah desa <em>blank spot</em> sulit mengandalkan sistem online murni, sementara lansia &amp; disabilitas kesulitan melipat/mencoblos kertas.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Visual Photo & Bold Takeaway -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <button type="button" onclick="openLightbox(&#39;../../images/scroll_challenges_logistics.jpg&#39;, &#39;Tantangan Logistik Pemilihan Konvensional&#39;)" class="relative rounded-2xl overflow-hidden border-2 border-light-primary slide-card-shadow group text-left">
+              <img src="images/image_3.png" alt="Tantangan logistik surat suara konvensional" class="w-full h-64 object-cover">
+              <div class="bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm flex items-center justify-between">
+                <span class="font-label text-label-sm">Beban Logistik Kertas &amp; Distribusi TPS</span>
+                <span class="material-symbols-outlined text-title-md text-accent-amber" aria-hidden="true">zoom_in</span>
+              </div>
+            </button>
+
+            <div class="bg-accent-amber-soft border-2 border-light-primary rounded-xl p-gutter-md flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-light-primary shrink-0" aria-hidden="true">lightbulb</span>
+              <p class="text-body-sm text-light-primary">
+                <strong>Kesimpulan:</strong> Tanpa modernisasi, biaya operasional terus naik sementara kepercayaan publik rentan terganggu oleh lambatnya rekapitulasi.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 4: MENGAPA PEMILIHAN DIGITAL — SOLUSI ==================== -->
+      <section data-slide="4" hidden class="slide-panel animate-slide-enter flex-1 px-gutter-xl pb-gutter-lg pt-gutter-sm flex flex-col justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">MENGAPA PEMILIHAN DIGITAL? (2/2)</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary mt-gutter-xs">
+              Solusi: Menjawab Masalah, PPD, LUBER JURDIL &amp; Aksesibilitas
+            </h2>
+          </div>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-accent-amber-soft border border-light-primary font-label text-label-sm text-light-primary">
+            Transformasi Konvensional → Digital
+          </span>
+        </div>
+
+        <!-- Top: Before -> After Transformation Matrix (Visual Comparison Strip) -->
+        <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-2xl p-gutter-md slide-card-shadow-sm">
+          <span class="font-label text-label-sm text-light-secondary block mb-gutter-xs">1. MENJAWAB PERMASALAHAN TEKNIS DI LAPANGAN</span>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm bg-light-surface-container rounded-lg p-gutter-sm border border-light-outline-variant">
+              <span class="material-symbols-outlined text-headline-sm text-light-secondary shrink-0" aria-hidden="true">eco</span>
+              <div class="text-body-sm">
+                <p class="text-light-on-surface-variant line-through">Surat suara kertas masif</p>
+                <p class="font-title text-light-primary">→ Efisiensi logistik TPS</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm bg-light-surface-container rounded-lg p-gutter-sm border border-light-outline-variant">
+              <span class="material-symbols-outlined text-headline-sm text-light-secondary shrink-0" aria-hidden="true">touch_app</span>
+              <div class="text-body-sm">
+                <p class="text-light-on-surface-variant line-through">Coblos rusak / tidak sah</p>
+                <p class="font-title text-light-primary">→ 2X Sentuh konfirmasi valid</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm bg-light-surface-container rounded-lg p-gutter-sm border border-light-outline-variant">
+              <span class="material-symbols-outlined text-headline-sm text-light-secondary shrink-0" aria-hidden="true">bolt</span>
+              <div class="text-body-sm">
+                <p class="text-light-on-surface-variant line-through">Rekap manual berhari-hari</p>
+                <p class="font-title text-light-primary">→ Rekap otomatis seketika</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom: 3 Contrasting Pillar Blocks (PPD, LUBER JURDIL, Accessibility) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md flex-1 items-stretch">
+          <div class="bg-accent-amber-soft border-2 border-light-primary rounded-2xl p-gutter-md slide-card-shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-full bg-accent-amber border-2 border-light-primary flex items-center justify-center mb-gutter-sm">
+                <span class="material-symbols-outlined text-headline-sm text-light-primary" aria-hidden="true">fact_check</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-primary">2. Mendukung PPD / Panitia</h3>
+              <p class="text-body-sm text-light-primary mt-1">
+                Pengelolaan DPT digital terintegrasi, absensi cepat, serta otomatisasi berita acara yang meringankan beban kerja petugas TPS.
+              </p>
+            </div>
+            <span class="font-mono text-label-sm text-light-primary pt-gutter-xs border-t border-light-primary/25">Tertib • Cepat • Akurat</span>
+          </div>
+
+          <div class="bg-light-primary text-light-on-primary border-2 border-light-primary rounded-2xl p-gutter-md slide-card-shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-full bg-accent-amber flex items-center justify-center mb-gutter-sm">
+                <span class="material-symbols-outlined text-headline-sm text-light-primary" aria-hidden="true">gavel</span>
+              </div>
+              <h3 class="font-headline text-headline-sm">3. Menjaga Asas LUBER JURDIL</h3>
+              <p class="text-body-sm opacity-90 mt-1">
+                <strong>Langsung &amp; Bebas</strong> di bilik tertutup, <strong>Rahasia</strong> lewat QR Code anonim, serta <strong>Jujur &amp; Adil</strong> lewat cetak resi fisik kotak audit.
+              </p>
+            </div>
+            <span class="font-mono text-label-sm text-accent-amber pt-gutter-xs border-t border-light-on-primary/20">Anonim + Audit Fisik</span>
+          </div>
+
+          <div class="bg-light-secondary text-light-on-secondary border-2 border-light-primary rounded-2xl p-gutter-md slide-card-shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-full bg-light-surface-container-lowest border-2 border-light-primary flex items-center justify-center mb-gutter-sm">
+                <span class="material-symbols-outlined text-headline-sm text-light-secondary" aria-hidden="true">accessibility_new</span>
+              </div>
+              <h3 class="font-headline text-headline-sm">4. Aksesibilitas Inklusif</h3>
+              <p class="text-body-sm opacity-90 mt-1">
+                Layar sentuh kontras tinggi dengan foto besar ramah lansia, dukungan pendampingan disabilitas, serta berjalan penuh secara <em>offline</em> di area <em>blank spot</em>.
+              </p>
+            </div>
+            <span class="font-mono text-label-sm text-accent-amber pt-gutter-xs border-t border-light-on-secondary/25">Ramah Lansia &amp; Disabilitas</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 5: ATURAN (BEST PRACTICE REGULASI) ==================== -->
+      <section data-slide="5" hidden class="slide-panel animate-slide-enter flex-1 px-gutter-xl pb-gutter-lg pt-gutter-sm flex flex-col justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">LANDASAN HUKUM &amp; TATA KELOLA</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary mt-gutter-xs">
+              Aturan (Best Practice Regulasi Pemilihan Digital)
+            </h2>
+          </div>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-accent-amber-soft border border-light-primary font-label text-label-sm text-light-primary">
+            Hierarki Regulasi &amp; Kepatuhan
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg flex-1 items-center">
+          <!-- Left: Stepped Legal Hierarchy Ribbons -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md bg-light-primary text-light-on-primary rounded-xl px-gutter-md py-gutter-sm slide-card-shadow-sm">
+              <span class="font-display text-headline-md text-accent-amber w-10 text-center shrink-0">01</span>
+              <div class="flex-1">
+                <h3 class="font-title text-title-md">Putusan MK No. 147/PUU-VII/2009</h3>
+                <p class="text-body-sm opacity-90">E-voting konstitusional sepanjang memenuhi LUBER JURDIL serta kesiapan teknologi, biaya, SDM, dan masyarakat.</p>
+              </div>
+              <span class="material-symbols-outlined text-headline-sm text-accent-amber shrink-0" aria-hidden="true">gavel</span>
+            </div>
+
+            <div class="flex items-center gap-gutter-md bg-light-secondary text-light-on-secondary rounded-xl px-gutter-md py-gutter-sm slide-card-shadow-sm lg:ml-4">
+              <span class="font-display text-headline-md text-accent-amber w-10 text-center shrink-0">02</span>
+              <div class="flex-1">
+                <h3 class="font-title text-title-md">UU Desa No. 6/2014 jo. UU 3/2024 &amp; PP 16/2026</h3>
+                <p class="text-body-sm opacity-90">Payung hukum pemerintahan desa, masa jabatan Kepala Desa, dan peraturan pelaksanaannya.</p>
+              </div>
+              <span class="material-symbols-outlined text-headline-sm text-accent-amber shrink-0" aria-hidden="true">menu_book</span>
+            </div>
+
+            <div class="flex items-center gap-gutter-md bg-light-surface-container-lowest border-2 border-light-primary rounded-xl px-gutter-md py-gutter-sm slide-card-shadow-sm lg:ml-8">
+              <span class="font-display text-headline-md text-light-secondary w-10 text-center shrink-0">03</span>
+              <div class="flex-1">
+                <h3 class="font-title text-title-md text-light-primary">Permendagri 112/2014 jo. 65/2017 &amp; 72/2020</h3>
+                <p class="text-body-sm text-light-on-surface-variant">Mengatur tahapan teknis Pilkades serta peran Panitia Pemilihan tingkat Kabupaten/Kota.</p>
+              </div>
+              <span class="material-symbols-outlined text-headline-sm text-light-secondary shrink-0" aria-hidden="true">description</span>
+            </div>
+
+            <div class="flex items-center gap-gutter-md bg-accent-amber-soft border-2 border-light-primary rounded-xl px-gutter-md py-gutter-sm slide-card-shadow-sm lg:ml-12">
+              <span class="font-display text-headline-md text-light-primary w-10 text-center shrink-0">04</span>
+              <div class="flex-1">
+                <h3 class="font-title text-title-md text-light-primary">SE Gubernur Jabar 72/PMD.01/DPMD &amp; Perbup</h3>
+                <p class="text-body-sm text-light-primary">Rujukan teknis fasilitasi Pilkades Digital (Full Digital &amp; Digital Hybrid) di tingkat provinsi dan kabupaten.</p>
+              </div>
+              <span class="material-symbols-outlined text-headline-sm text-light-primary shrink-0" aria-hidden="true">verified</span>
+            </div>
+          </div>
+
+          <!-- Right: 4 Syarat Best Practice Checklist + Template -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+            <h3 class="font-headline text-headline-sm text-light-primary">4 Standar Kepatuhan Best Practice</h3>
+            <div class="divide-y divide-light-outline-variant">
+              <div class="py-2 flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-md text-accent-amber shrink-0" aria-hidden="true">check_circle</span>
+                <p class="text-body-sm text-light-on-surface"><strong>Payung Hukum Daerah:</strong> Perda/Perbup atau SK Kepala Daerah ditetapkan sebelum tahapan dimulai.</p>
+              </div>
+              <div class="py-2 flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-md text-accent-amber shrink-0" aria-hidden="true">check_circle</span>
+                <p class="text-body-sm text-light-on-surface"><strong>Bimtek &amp; Uji Petik:</strong> Pelatihan panitia PPD/KPPS dan simulasi publik bersama tokoh masyarakat.</p>
+              </div>
+              <div class="py-2 flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-md text-accent-amber shrink-0" aria-hidden="true">check_circle</span>
+                <p class="text-body-sm text-light-on-surface"><strong>Jejak Audit Fisik:</strong> Tersedia resi kertas di kotak audit tersegel sebagai pembanding independen.</p>
+              </div>
+              <div class="py-2 flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-md text-accent-amber shrink-0" aria-hidden="true">check_circle</span>
+                <p class="text-body-sm text-light-on-surface"><strong>Transparansi Saksi:</strong> Berita acara hasil rekapitulasi dapat diverifikasi terbuka oleh seluruh saksi.</p>
+              </div>
+            </div>
+
+            <div class="template-slot rounded-xl border-2 border-dashed border-light-primary p-gutter-sm text-center mt-1">
+              <span class="font-label text-label-sm text-light-secondary">Template Lampiran Perda / SK Daerah (Siap Diisi)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 6: PENGALAMAN + DETAIL SOLUSI + ALUR ==================== -->
+      <section data-slide="6" hidden class="slide-panel animate-slide-enter flex-1 px-gutter-xl pb-gutter-lg pt-gutter-sm flex flex-col justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-label-sm">PENGALAMAN &amp; IMPLEMENTASI NYATA</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary mt-gutter-xs">
+              Pengalaman PT BIT &amp; VoteNow + Detail Solusi + Alur TPS
+            </h2>
+          </div>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">
+            Sumber: bit.co.id &amp; votenow.id
+          </span>
+        </div>
+
+        <!-- Top: Bold Typographic Stat Strip (No Card Grid) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-light-primary/20 bg-light-surface-container-lowest border-2 border-light-primary rounded-2xl py-gutter-sm px-gutter-md slide-card-shadow-sm">
+          <div class="px-gutter-sm py-1 flex items-center gap-gutter-sm">
+            <div class="w-10 h-10 rounded-full bg-accent-amber-soft border border-light-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-sm text-light-primary" aria-hidden="true">workspace_premium</span>
+            </div>
+            <div>
+              <p class="font-display text-headline-md text-light-primary tabular-nums leading-none">17+ Thn</p>
+              <p class="text-body-sm text-light-on-surface-variant mt-0.5">500+ Proyek GovTech</p>
+            </div>
+          </div>
+
+          <div class="px-gutter-sm py-1 flex items-center gap-gutter-sm">
+            <div class="w-10 h-10 rounded-full bg-accent-cobalt-soft border border-light-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-sm text-light-secondary" aria-hidden="true">location_city</span>
+            </div>
+            <div>
+              <p class="font-display text-headline-md text-light-secondary tabular-nums leading-none">718 Desa</p>
+              <p class="text-body-sm text-light-on-surface-variant mt-0.5">9 Pelaksanaan (2025–2026)</p>
+            </div>
+          </div>
+
+          <div class="px-gutter-sm py-1 flex items-center gap-gutter-sm">
+            <div class="w-10 h-10 rounded-full bg-accent-amber border border-light-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-sm text-light-primary" aria-hidden="true">groups</span>
+            </div>
+            <div>
+              <p class="font-display text-headline-md text-light-primary tabular-nums leading-none">1.957.449</p>
+              <p class="text-body-sm text-light-on-surface-variant mt-0.5">DPT • 2.269 TPS</p>
+            </div>
+          </div>
+
+          <div class="px-gutter-sm py-1 flex items-center gap-gutter-sm">
+            <div class="w-10 h-10 rounded-full bg-light-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-sm text-accent-amber" aria-hidden="true">trending_up</span>
+            </div>
+            <div>
+              <p class="font-display text-headline-md text-light-primary tabular-nums leading-none">72,13%</p>
+              <p class="text-body-sm text-light-on-surface-variant mt-0.5">Maks 82,33% (Kab. Bekasi)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle: Rekam Jejak + Detail Solusi Inline Strip -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center">
+          <div class="lg:col-span-6 border-l-4 border-light-secondary pl-gutter-md space-y-1">
+            <span class="font-label text-label-sm text-light-secondary">REKAM JEJAK &amp; CAKUPAN WILAYAH</span>
+            <p class="text-body-sm text-light-on-surface">
+              <strong>PT BIT (ITB 1998 / 2009):</strong> Pengembang <em>SIPD, Perizinan Online Bandung, KPU SIDAPIL/SATUPETA, &amp; KPU Coklit</em>.
+            </p>
+            <p class="text-body-sm text-light-on-surface-variant">
+              <strong>Full Digital (420 Desa):</strong> Karawang, Sumedang, Cianjur, Subang, Ciamis. <strong>Hybrid (298 Desa):</strong> Indramayu, Bekasi, Lebong Bengkulu.
+            </p>
+          </div>
+
+          <div class="lg:col-span-6 flex flex-wrap items-center gap-gutter-sm">
+            <div class="flex items-center gap-2 bg-light-surface-container-lowest border border-light-primary rounded-full px-gutter-sm py-1.5">
+              <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">badge</span>
+              <span class="text-body-sm font-medium text-light-primary">Absensi Digital</span>
+            </div>
+            <div class="flex items-center gap-2 bg-light-surface-container-lowest border border-light-primary rounded-full px-gutter-sm py-1.5">
+              <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">fact_check</span>
+              <span class="text-body-sm font-medium text-light-primary">Pengelolaan DPT</span>
+            </div>
+            <div class="flex items-center gap-2 bg-accent-amber-soft border border-light-primary rounded-full px-gutter-sm py-1.5">
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">wifi_off</span>
+              <span class="text-body-sm font-medium text-light-primary">Offline-First di TPS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom: Horizontal 4-Step Visual TPS Flow Diagram -->
+        <div class="bg-light-primary text-light-on-primary border-2 border-light-primary rounded-2xl px-gutter-lg py-gutter-md slide-card-shadow-sm flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-accent-amber">ALUR PELAKSANAAN DI TPS (4 TAHAP TERSTRUKTUR)</span>
+            <span class="font-mono text-label-sm text-light-on-primary/70 hidden sm:inline">Gerbang Masuk → Bilik Suara → Rekap</span>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md relative">
+            <!-- Step 1 -->
+            <div class="flex items-start gap-gutter-sm relative">
+              <div class="w-12 h-12 rounded-full bg-accent-amber text-light-primary flex items-center justify-center shrink-0 border-2 border-light-on-primary">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">badge</span>
+              </div>
+              <div class="flex-1">
+                <span class="font-mono text-label-sm text-accent-amber block">01 • GERBANG</span>
+                <strong class="font-title text-title-md block">Absensi &amp; DPT</strong>
+                <span class="text-body-sm opacity-85 block mt-0.5">Verifikasi hak pilih sah sebelum masuk bilik.</span>
+              </div>
+              <span class="material-symbols-outlined text-accent-amber hidden lg:block self-center shrink-0" aria-hidden="true">arrow_forward</span>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="flex items-start gap-gutter-sm relative">
+              <div class="w-12 h-12 rounded-full bg-light-secondary text-light-on-secondary flex items-center justify-center shrink-0 border-2 border-light-on-primary">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">qr_code_2</span>
+              </div>
+              <div class="flex-1">
+                <span class="font-mono text-label-sm text-accent-amber block">02 • TOKEN</span>
+                <strong class="font-title text-title-md block">Scan QR Code</strong>
+                <span class="text-body-sm opacity-85 block mt-0.5">Buka surat suara sekali pakai; cegah pilih ganda.</span>
+              </div>
+              <span class="material-symbols-outlined text-accent-amber hidden lg:block self-center shrink-0" aria-hidden="true">arrow_forward</span>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="flex items-start gap-gutter-sm relative">
+              <div class="w-12 h-12 rounded-full bg-light-surface-container-lowest text-light-primary flex items-center justify-center shrink-0 border-2 border-accent-amber">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">touch_app</span>
+              </div>
+              <div class="flex-1">
+                <span class="font-mono text-label-sm text-accent-amber block">03 • BILIK</span>
+                <strong class="font-title text-title-md block">Voting &amp; Resi</strong>
+                <span class="text-body-sm opacity-85 block mt-0.5">Pilih offline &amp; cetak resi bukti audit fisik.</span>
+              </div>
+              <span class="material-symbols-outlined text-accent-amber hidden lg:block self-center shrink-0" aria-hidden="true">arrow_forward</span>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="flex items-start gap-gutter-sm">
+              <div class="w-12 h-12 rounded-full bg-accent-amber text-light-primary flex items-center justify-center shrink-0 border-2 border-light-on-primary">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">analytics</span>
+              </div>
+              <div class="flex-1">
+                <span class="font-mono text-label-sm text-accent-amber block">04 • HASIL</span>
+                <strong class="font-title text-title-md block">Rekap Otomatis</strong>
+                <span class="text-body-sm opacity-85 block mt-0.5">Hasil langsung tampil &amp; siap verifikasi saksi.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 7: KEAMANAN INFORMASI ==================== -->
+      <section data-slide="7" hidden class="slide-panel animate-slide-enter flex-1 px-gutter-xl pb-gutter-lg pt-gutter-sm flex flex-col justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">KEAMANAN INFORMASI &amp; INTEGRITAS DATA</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary mt-gutter-xs">
+              Keamanan Informasi VoteNow &amp; PT BIT
+            </h2>
+          </div>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-accent-amber-soft border border-light-primary font-label text-label-sm text-light-primary">
+            Pertahanan Berlapis &amp; Audit Fisik
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg flex-1 items-stretch">
+          <!-- Left: Deep Navy Shield Core Hub -->
+          <div class="lg:col-span-5 bg-light-primary text-light-on-primary border-2 border-light-primary rounded-2xl p-gutter-lg slide-card-shadow flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col items-center text-center gap-gutter-sm pt-gutter-sm">
+              <div class="w-20 h-20 rounded-full bg-accent-amber text-light-primary border-4 border-light-on-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-display-md" aria-hidden="true">shield</span>
+              </div>
+              <span class="font-mono text-label-sm text-accent-amber">ARSITEKTUR KEAMANAN BERLAPIS</span>
+              <h3 class="font-headline text-headline-md">Isolasi Jaringan + Anonimitas + Audit Fisik</h3>
+              <p class="text-body-sm opacity-90">
+                Dirancang untuk meminimalkan risiko manipulasi digital maupun gangguan lapangan tanpa mengorbankan asas kerahasiaan pemilih.
+              </p>
+            </div>
+
+            <div class="rounded-xl border-2 border-dashed border-accent-amber/70 bg-light-surface-container-lowest/10 p-gutter-sm text-center">
+              <div class="flex items-center justify-center gap-1.5 text-accent-amber mb-0.5">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+                <span class="font-label text-label-sm">TEMPLATE SERTIFIKASI KEAMANAN</span>
+              </div>
+              <p class="text-body-sm opacity-85">
+                [TEMPLATE: Nomor sertifikasi ISO 27001 / hasil uji penetrasi independen PT BIT siap diisi]
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: 5 Crisp Horizontal Protection Rows (No Card Boxes) -->
+          <div class="lg:col-span-7 flex flex-col justify-center divide-y divide-light-outline-variant">
+            <div class="py-gutter-sm flex items-start gap-gutter-md">
+              <div class="w-11 h-11 rounded-xl bg-accent-cobalt-soft border-2 border-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm text-light-secondary" aria-hidden="true">wifi_off</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-md text-light-primary">1. Isolasi Jaringan (Offline-First)</h3>
+                <p class="text-body-sm text-light-on-surface-variant">
+                  Pemungutan suara di bilik berjalan lokal tanpa internet publik, sehingga meminimalkan risiko peretasan jarak jauh saat hari-H.
+                </p>
+              </div>
+            </div>
+
+            <div class="py-gutter-sm flex items-start gap-gutter-md">
+              <div class="w-11 h-11 rounded-xl bg-accent-amber-soft border-2 border-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm text-light-primary" aria-hidden="true">qr_code_2</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-md text-light-primary">2. Token QR Sekali Pakai &amp; Anonim</h3>
+                <p class="text-body-sm text-light-on-surface-variant">
+                  QR Code otomatis hangus setelah suara masuk. Data pilihan tersimpan anonim dan dipisahkan dari identitas NIK pemilih.
+                </p>
+              </div>
+            </div>
+
+            <div class="py-gutter-sm flex items-start gap-gutter-md">
+              <div class="w-11 h-11 rounded-xl bg-light-secondary text-light-on-secondary border-2 border-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">receipt_long</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-md text-light-primary">3. Resi Fisik (Audit Trail Independen)</h3>
+                <p class="text-body-sm text-light-on-surface-variant">
+                  Pencetakan resi bukti pemilihan ke kotak audit tersegel memungkinkan verifikasi silang manual bila terjadi sengketa.
+                </p>
+              </div>
+            </div>
+
+            <div class="py-gutter-sm flex items-start gap-gutter-md">
+              <div class="w-11 h-11 rounded-xl bg-light-primary text-accent-amber border-2 border-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">lock</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-md text-light-primary">4. Enkripsi Lokal &amp; Kontrol Akses</h3>
+                <p class="text-body-sm text-light-on-surface-variant">
+                  Penyimpanan lokal terenkripsi dengan pembatasan hak akses operator serta pencatatan log aktivitas untuk menjaga integritas data.
+                </p>
+              </div>
+            </div>
+
+            <div class="py-gutter-sm flex items-start gap-gutter-md">
+              <div class="w-11 h-11 rounded-xl bg-accent-amber text-light-primary border-2 border-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">security</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-md text-light-primary">5. Pengujian QC &amp; Cadangan Daya TPS</h3>
+                <p class="text-body-sm text-light-on-surface-variant">
+                  Setiap unit diuji di Gudang Pusat PT BIT Bandung serta dilengkapi UPS dan perangkat cadangan untuk mengantisipasi gangguan listrik.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 8: PENGEMBANGAN KEDEPAN ==================== -->
+      <section data-slide="8" hidden class="slide-panel animate-slide-enter flex-1 px-gutter-xl pb-gutter-lg pt-gutter-sm flex flex-col justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-label-sm">INOVASI &amp; PETA JALAN BERKELANJUTAN</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary mt-gutter-xs">
+              Pengembangan Kedepan (VoteNow &amp; PT BIT)
+            </h2>
+          </div>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container border border-light-primary font-label text-label-sm text-light-primary">
+            Roadmap 2026 – 2028+
+          </span>
+        </div>
+
+        <!-- Top: Horizontal Connected Roadmap Track -->
+        <div class="relative py-gutter-sm">
+          <div class="hidden md:block absolute top-10 left-12 right-12 border-t-2 border-dashed border-light-primary/40" aria-hidden="true"></div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg relative z-10">
+            <!-- Milestone 2026 -->
+            <div class="flex flex-col items-start gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-14 h-14 rounded-full bg-light-primary text-accent-amber border-2 border-light-primary flex items-center justify-center slide-card-shadow-sm shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">how_to_vote</span>
+                </div>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-light-primary text-light-on-primary font-mono text-label-sm">2026 • SAAT INI</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-primary mt-1">Konsolidasi 718 Desa</h3>
+              <p class="text-body-sm text-light-on-surface-variant">
+                Optimalisasi skema Full Digital &amp; Digital Hybrid, standarisasi SOP bimbingan teknis, serta penguatan logistik perangkat regional.
+              </p>
+            </div>
+
+            <!-- Milestone 2027 -->
+            <div class="flex flex-col items-start gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-14 h-14 rounded-full bg-light-secondary text-light-on-secondary border-2 border-light-primary flex items-center justify-center slide-card-shadow-sm shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">map</span>
+                </div>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary text-light-on-secondary font-mono text-label-sm">2027 • EKSPANSI</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-primary mt-1">12 Kab/Kota &amp; Lintas Provinsi</h3>
+              <p class="text-body-sm text-light-on-surface-variant">
+                Mendukung peta jalan DPMD Jawa Barat (12 Kab/Kota di 2027) serta perluasan implementasi di luar Pulau Jawa.
+              </p>
+            </div>
+
+            <!-- Milestone 2028+ -->
+            <div class="flex flex-col items-start gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-14 h-14 rounded-full bg-accent-amber text-light-primary border-2 border-light-primary flex items-center justify-center slide-card-shadow-sm shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">rocket_launch</span>
+                </div>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-accent-amber-soft border border-light-primary text-light-primary font-mono text-label-sm">2028+ • SKALA NASIONAL</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-primary mt-1">1.817+ Desa &amp; Multi-Sektor</h3>
+              <p class="text-body-sm text-light-on-surface-variant">
+                Kesiapan melayani 292+ desa lanjutan di 2028 serta adaptasi VoteNow untuk pemilihan kampus, koperasi, dan asosiasi profesi.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom: 2-Column Innovation Spotlight (Asymmetric Left-Border & Dashed R&D) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg pt-gutter-sm border-t-2 border-light-primary/15">
+          <div class="border-l-4 border-light-secondary pl-gutter-md flex items-start gap-gutter-md">
+            <div class="w-11 h-11 rounded-full bg-accent-cobalt-soft border border-light-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-sm text-light-secondary" aria-hidden="true">auto_awesome</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-light-secondary">KAPABILITAS AI &amp; GIS PT BIT</span>
+              <h3 class="font-title text-title-md text-light-primary">Analitik AI &amp; Pemetaan Geospasial TPS</h3>
+              <p class="text-body-sm text-light-on-surface-variant mt-0.5">
+                Memanfaatkan kapabilitas <em>AI Data Management</em> dan <em>GIS</em> PT BIT untuk pemantauan partisipasi real-time serta optimasi distribusi perangkat antar-kecamatan.
+              </p>
+            </div>
+          </div>
+
+          <div class="template-slot rounded-xl border-2 border-dashed border-light-primary p-gutter-md flex items-start gap-gutter-md">
+            <div class="w-11 h-11 rounded-full bg-accent-amber border border-light-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-sm text-light-primary" aria-hidden="true">fingerprint</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-light-primary">R&amp;D BIOMETRIK &amp; AKSESIBILITAS [DUMMY]</span>
+              <h3 class="font-title text-title-md text-light-primary">e-KTP Reader &amp; Mode Audio Disabilitas</h3>
+              <p class="text-body-sm text-light-on-surface-variant mt-0.5">
+                [DUMMY: Pengembangan opsi verifikasi biometrik/e-KTP di meja pendaftaran serta panduan suara penuh bagi pemilih disabilitas netra].
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 9: KESIMPULAN ==================== -->
+      <section data-slide="9" hidden class="slide-panel animate-slide-enter flex-1 flex flex-col justify-between relative">
+        <div class="px-gutter-xl py-gutter-md flex-1 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+          <!-- Left: Editorial 4-Point Numbered Summary List (No Card Grid) -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+            <span class="self-start px-gutter-md py-gutter-xs rounded-full bg-accent-amber-soft border border-light-primary font-label text-label-sm text-light-primary">KESIMPULAN &amp; AJAKAN KOLABORASI</span>
+            <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-primary">
+              Pemilihan Digital yang Aman, Inklusif &amp; Teruji
+            </h2>
+
+            <div class="divide-y divide-light-outline-variant mt-gutter-xs">
+              <div class="py-2.5 flex items-center gap-gutter-md">
+                <span class="font-display text-headline-md text-light-secondary w-9 shrink-0">01</span>
+                <span class="material-symbols-outlined text-headline-sm text-accent-amber shrink-0" aria-hidden="true">gavel</span>
+                <div>
+                  <p class="font-title text-title-md text-light-primary">Sah Secara Regulasi</p>
+                  <p class="text-body-sm text-light-on-surface-variant">Berlandaskan Putusan MK 147/2009, UU Desa, Permendagri, dan regulasi daerah.</p>
+                </div>
+              </div>
+
+              <div class="py-2.5 flex items-center gap-gutter-md">
+                <span class="font-display text-headline-md text-light-secondary w-9 shrink-0">02</span>
+                <span class="material-symbols-outlined text-headline-sm text-accent-amber shrink-0" aria-hidden="true">fact_check</span>
+                <div>
+                  <p class="font-title text-title-md text-light-primary">Menjawab Tantangan Lapangan</p>
+                  <p class="text-body-sm text-light-on-surface-variant">Hemat logistik cetak, nol suara rusak, rekap cepat, dan ramah lansia/disabilitas.</p>
+                </div>
+              </div>
+
+              <div class="py-2.5 flex items-center gap-gutter-md">
+                <span class="font-display text-headline-md text-light-secondary w-9 shrink-0">03</span>
+                <span class="material-symbols-outlined text-headline-sm text-accent-amber shrink-0" aria-hidden="true">how_to_vote</span>
+                <div>
+                  <p class="font-title text-title-md text-light-primary">Terbukti di 718 Desa &amp; 1,95 Jt+ DPT</p>
+                  <p class="text-body-sm text-light-on-surface-variant">Berjalan dengan arsitektur Offline-First, QR Code sekali pakai, dan Resi Audit Fisik.</p>
+                </div>
+              </div>
+
+              <div class="py-2.5 flex items-center gap-gutter-md">
+                <span class="font-display text-headline-md text-light-primary w-9 shrink-0">04</span>
+                <span class="material-symbols-outlined text-headline-sm text-light-secondary shrink-0" aria-hidden="true">rocket_launch</span>
+                <div>
+                  <p class="font-title text-title-md text-light-primary">Siap Simulasi &amp; Uji Petik</p>
+                  <p class="text-body-sm text-light-on-surface-variant">Tersedia skema Full Digital maupun Digital Hybrid sesuai kesiapan tiap daerah.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Bold QR Code Demo & Contact Focal Block -->
+          <div class="lg:col-span-5 bg-light-primary text-light-on-primary border-2 border-light-primary rounded-2xl p-gutter-lg slide-card-shadow flex flex-col gap-gutter-md">
+            <div class="rounded-xl border-2 border-dashed border-accent-amber bg-light-surface-container-lowest text-light-primary p-gutter-md flex flex-col items-center text-center gap-1.5">
+              <span class="material-symbols-outlined text-display-md text-light-secondary" aria-hidden="true">qr_code_2</span>
+              <h3 class="font-headline text-headline-sm">Template QR Code Demo &amp; Simulasi</h3>
+              <p class="text-body-sm text-light-on-surface-variant">
+                Siap diisi QR Code jadwal uji petik VoteNow atau kontak PIC daerah.
+              </p>
+            </div>
+
+            <div class="space-y-2 text-body-sm">
+              <p class="font-label text-label-sm text-accent-amber">KONTAK RESMI PT BIT &amp; VOTENOW</p>
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-title-md text-accent-amber" aria-hidden="true">mail</span>
+                <span>info@bit.co.id • admin@votenow.id</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-title-md text-accent-amber" aria-hidden="true">call</span>
+                <span>(022) 2500 579 • 0881-0233-17854</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-title-md text-accent-amber shrink-0" aria-hidden="true">location_on</span>
+                <span>Jl. Merak Ngibing No.12, Sukaluyu, Bandung 40122</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-light-secondary text-light-on-secondary px-gutter-xl py-gutter-sm border-t-2 border-light-primary flex flex-wrap items-center justify-between gap-gutter-md">
+          <span class="font-label text-label-lg">TERIMA KASIH • PT BENTANG INSPIRA TEKNOLOGI (PT BIT)</span>
+          <span class="font-label text-label-md">votenow.id • bit.co.id • 2026</span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Slide Navigation Bar (Hidden in Screenshot Mode) -->
+  <footer class="chrome-ui sticky bottom-0 z-30 bg-light-surface border-t-2 border-light-primary px-gutter-lg py-gutter-sm">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <button id="btn-prev" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-primary border-2 border-light-primary font-label hover:bg-accent-amber-soft disabled:opacity-40 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md" class="text-label-md">Sebelumnya</span>
+        </button>
+
+        <button id="btn-next" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary border-2 border-light-primary font-label hover:bg-light-secondary disabled:opacity-40 transition-colors duration-state-change">
+          <span data-design-text-token="label-md" class="text-label-md">Berikutnya</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+
+      <div id="slide-dots" class="flex items-center gap-1.5 flex-wrap justify-center" aria-label="Navigasi nomor slide"></div>
+
+      <span class="font-label text-label-sm text-light-on-surface-variant hidden md:inline">
+        Gunakan panah ← → • Tekan S untuk Mode Screenshot PPT
+      </span>
+    </div>
+  </footer>
+
+  <!-- All Slides Overview Modal -->
+  <div id="overview-modal" hidden class="fixed inset-0 z-50 bg-light-scrim/60 flex items-center justify-center p-gutter-lg">
+    <div class="bg-light-surface border-2 border-light-primary rounded-xl slide-card-shadow max-w-4xl w-full p-gutter-lg flex flex-col gap-gutter-md max-h-[921px] overflow-y-auto" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between border-b-2 border-light-primary pb-gutter-sm">
+        <h2 class="font-headline text-headline-md text-light-primary">Daftar Semua Slide — Bagian 3 (Best Practice)</h2>
+        <button id="btn-close-overview" type="button" class="w-9 h-9 rounded-full border-2 border-light-primary flex items-center justify-center hover:bg-accent-amber-soft">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="overview-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-gutter-sm"></div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="lightbox-modal" hidden class="fixed inset-0 z-50 bg-light-scrim/75 flex items-center justify-center p-gutter-lg">
+    <div class="bg-light-surface border-2 border-light-primary rounded-xl slide-card-shadow max-w-4xl w-full p-gutter-md flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <p id="lightbox-caption" class="font-title text-title-md text-light-primary"></p>
+        <button id="btn-close-lightbox" type="button" class="w-8 h-8 rounded-full border-2 border-light-primary flex items-center justify-center hover:bg-accent-amber-soft">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <img id="lightbox-img" src alt class="w-full max-h-[768px] object-contain rounded-lg border border-light-primary bg-light-surface-container-lowest" data-stitch-vh="max-h-[768px]===max-h-[75vh]">
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const slideTitles = [
+        'Best Practice Pemilihan Digital',
+        'Pendahuluan: Pemilihan di Indonesia',
+        'Mengapa Digital: Permasalahan',
+        'Mengapa Digital: Solusi & LUBER',
+        'Aturan & Regulasi Best Practice',
+        'Pengalaman, Detail Solusi & Alur',
+        'Keamanan Informasi VoteNow',
+        'Pengembangan Kedepan (Roadmap)',
+        'Kesimpulan & Kontak Resmi'
+      ];
+
+      let currentSlide = 1;
+      const totalSlides = slideTitles.length;
+      const panels = document.querySelectorAll('.slide-panel');
+      const counterPill = document.getElementById('slide-counter-pill');
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const dotsContainer = document.getElementById('slide-dots');
+      const overviewModal = document.getElementById('overview-modal');
+      const overviewGrid = document.getElementById('overview-grid');
+      const lightboxModal = document.getElementById('lightbox-modal');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+
+      window.goToSlide = function (num) {
+        if (num < 1 || num > totalSlides) return;
+        currentSlide = num;
+        panels.forEach(function (panel) {
+          const slideNum = parseInt(panel.getAttribute('data-slide'), 10);
+          panel.hidden = (slideNum !== currentSlide);
+        });
+        counterPill.textContent = 'SLIDE ' + String(currentSlide).padStart(2, '0') + ' / ' + String(totalSlides).padStart(2, '0');
+        btnPrev.disabled = (currentSlide === 1);
+        btnNext.disabled = (currentSlide === totalSlides);
+        renderDots();
+      };
+
+      function renderDots() {
+        dotsContainer.innerHTML = '';
+        for (let i = 1; i <= totalSlides; i++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = String(i);
+          btn.title = 'Slide ' + i + ': ' + slideTitles[i - 1];
+          btn.className = (i === currentSlide)
+            ? 'w-7 h-7 rounded-full bg-light-secondary text-light-on-secondary border border-light-primary font-label text-label-sm'
+            : 'w-7 h-7 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:border-light-primary font-label text-label-sm';
+          btn.addEventListener('click', function () { goToSlide(i); });
+          dotsContainer.appendChild(btn);
+        }
+      }
+
+      function renderOverview() {
+        overviewGrid.innerHTML = '';
+        slideTitles.forEach(function (title, idx) {
+          const num = idx + 1;
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'text-left p-gutter-sm rounded-lg border-2 border-light-primary bg-light-surface-container-lowest hover:bg-accent-amber-soft transition-colors flex flex-col gap-1';
+          card.innerHTML = '<span class="font-mono text-label-sm text-light-secondary">SLIDE ' + String(num).padStart(2, '0') + '</span><span class="font-title text-title-md text-light-primary">' + title + '</span>';
+          card.addEventListener('click', function () {
+            overviewModal.hidden = true;
+            goToSlide(num);
+          });
+          overviewGrid.appendChild(card);
+        });
+      }
+
+      function toggleScreenshotMode(force) {
+        if (typeof force === 'boolean') {
+          document.body.classList.toggle('screenshot-mode', force);
+        } else {
+          document.body.classList.toggle('screenshot-mode');
+        }
+      }
+
+      window.openLightbox = function (src, caption) {
+        lightboxImg.src = src;
+        lightboxImg.alt = caption;
+        lightboxCaption.textContent = caption;
+        lightboxModal.hidden = false;
+      };
+
+      btnPrev.addEventListener('click', function () { goToSlide(currentSlide - 1); });
+      btnNext.addEventListener('click', function () { goToSlide(currentSlide + 1); });
+      document.getElementById('btn-screenshot-mode').addEventListener('click', function () { toggleScreenshotMode(true); });
+      document.getElementById('btn-exit-screenshot').addEventListener('click', function () { toggleScreenshotMode(false); });
+      document.getElementById('btn-overview').addEventListener('click', function () {
+        renderOverview();
+        overviewModal.hidden = false;
+      });
+      document.getElementById('btn-close-overview').addEventListener('click', function () { overviewModal.hidden = true; });
+      document.getElementById('btn-close-lightbox').addEventListener('click', function () { lightboxModal.hidden = true; });
+      lightboxModal.addEventListener('click', function (e) { if (e.target === lightboxModal) lightboxModal.hidden = true; });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') goToSlide(currentSlide + 1);
+        else if (e.key === 'ArrowLeft') goToSlide(currentSlide - 1);
+        else if (e.key === 'Escape') {
+          toggleScreenshotMode(false);
+          overviewModal.hidden = true;
+          lightboxModal.hidden = true;
+        } else if (e.key === 's' || e.key === 'S') {
+          if (overviewModal.hidden && lightboxModal.hidden) toggleScreenshotMode();
+        } else if (e.key === 'g' || e.key === 'G') {
+          renderOverview();
+          overviewModal.hidden = !overviewModal.hidden;
+        }
+      });
+
+      goToSlide(1);
+    })();
+  </script>
+
+
+</body></html>

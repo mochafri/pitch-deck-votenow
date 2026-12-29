@@ -17,7 +17,7 @@ export function PortfolioStatsSlide() {
           <span className="inline-block px-3 py-0.5 rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-xs font-semibold">
             02 — PORTOFOLIO PILKADES DIGITAL
           </span>
-          <h2 className="font-headline text-2xl sm:text-[30px] sm:leading-[36px] font-extrabold tracking-[-0.02em] text-light-primary mt-1.5 text-balance">
+          <h2 className="font-headline text-3xl sm:text-[34px] sm:leading-[40px] font-extrabold tracking-[-0.02em] text-light-primary mt-1.5 text-balance">
             Portofolio Pelaksanaan Pilkades Digital 2025–2026
           </h2>
         </div>
@@ -32,10 +32,10 @@ export function PortfolioStatsSlide() {
             key={s.label}
             className="bg-light-surface-container-lowest border-2 border-light-primary rounded-[14px] px-4 py-3 card-offset-sm flex flex-col gap-0.5"
           >
-            <span className="font-headline text-2xl sm:text-3xl font-extrabold text-light-secondary tabular-nums leading-none">
+            <span className="font-headline text-3xl sm:text-4xl font-extrabold text-light-secondary tabular-nums leading-none">
               {s.value.toLocaleString('id-ID')}
             </span>
-            <span className="font-label text-[11px] font-semibold text-light-on-surface-variant uppercase tracking-wide">
+            <span className="font-label text-xs font-semibold text-light-on-surface-variant uppercase tracking-wide">
               {s.label}
             </span>
           </article>
@@ -50,7 +50,7 @@ export function PortfolioStatsSlide() {
           >
             <div className="flex items-center justify-between gap-2">
               <span
-                className={`px-2.5 py-0.5 rounded-full border border-light-primary font-label text-[10px] font-bold leading-tight ${
+                className={`px-2.5 py-0.5 rounded-full border border-light-primary font-label text-[11px] font-bold leading-tight ${
                   p.method === 'Full Digital'
                     ? 'bg-light-secondary text-light-on-secondary'
                     : 'bg-accent-amber text-light-primary'
@@ -58,13 +58,13 @@ export function PortfolioStatsSlide() {
               >
                 {p.method}
               </span>
-              <span className="font-label text-[10px] font-semibold text-light-on-surface-variant">
+              <span className="font-label text-[11px] font-semibold text-light-on-surface-variant">
                 {p.year}
               </span>
             </div>
-            <h3 className="font-title text-sm font-bold text-light-primary leading-tight">{p.region}</h3>
-            <p className="text-[11px] text-light-on-surface-variant leading-snug">{p.province} • {p.date}</p>
-            <p className="text-[11px] leading-snug text-light-on-surface line-clamp-1">{p.highlight}</p>
+            <h3 className="font-title text-base font-bold text-light-primary leading-tight">{p.region}</h3>
+            <p className="text-xs text-light-on-surface-variant leading-snug">{p.province} • {p.date}</p>
+            <p className="text-xs leading-snug text-light-on-surface line-clamp-1">{p.highlight}</p>
             <div className="flex flex-wrap gap-x-3 gap-y-0.5 pt-0.5 text-[11px] text-light-on-surface-variant leading-snug">
               <span>
                 <strong className="text-light-primary tabular-nums">{p.villages}</strong> desa
@@ -117,7 +117,7 @@ export function PortfolioCasesSlide() {
               <div className="flex items-center gap-2 flex-wrap">
                 <h3 className="font-title text-base font-bold text-light-primary">{p.region}</h3>
                 <span
-                  className={`px-2.5 py-0.5 rounded-full border border-light-primary font-label text-[10px] font-bold ${
+                  className={`px-2.5 py-0.5 rounded-full border border-light-primary font-label text-[11px] font-bold ${
                     p.method === 'Full Digital'
                       ? 'bg-light-secondary text-light-on-secondary'
                       : 'bg-accent-amber text-light-primary'

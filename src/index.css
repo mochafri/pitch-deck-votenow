@@ -121,7 +121,19 @@
     max-width: 100%;
   }
 
+  /* Hatch pattern for "image slot" placeholders in the VoteNow v2 deck */
+  .template-slot {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(36, 84, 255, 0.04),
+      rgba(36, 84, 255, 0.04) 8px,
+      transparent 8px,
+      transparent 16px
+    );
+  }
+
   @media (min-width: 1024px) {
+    /* Keep the compact v2 deck typography (skip Slide-mode upscaling) */
     .slide-mode-stage h1 {
       font-size: clamp(2.6rem, 3.65vw, 3.85rem);
       line-height: 1.07;
@@ -159,6 +171,14 @@
       align-content: center;
     }
 
+    /* Bagian 2 (deck VoteNow): kartu mengisi tinggi layar seperti bagian 1 */
+    .slide-mode-stage .slide-enter-down > section.v2-deck,
+    .slide-mode-stage .slide-enter-up > section.v2-deck {
+      display: flex;
+      flex-direction: column;
+    }
+
+
     .slide-mode-stage #cover,
     .slide-mode-stage #kontak {
       display: flex;
@@ -166,13 +186,14 @@
       justify-content: space-between;
     }
 
-    .slide-mode-stage #cover > div:first-child,
-    .slide-mode-stage #kontak > div:first-child {
+    .slide-mode-stage #cover > div:first-child {
       flex: 1;
       align-content: center;
     }
 
-    .slide-mode-stage #kontak > div:first-child {
+    .slide-mode-stage #kontak .slide-kontak-main {
+      flex: 1;
+      align-content: center;
       justify-content: center;
     }
 
@@ -232,17 +253,17 @@
 
     /* Slide 2 (Portofolio): compact typography so all 9 cards fit without scrolling */
     .slide-mode-stage #overview h2 {
-      font-size: clamp(1.6rem, 2.1vw, 2.1rem);
+      font-size: clamp(1.8rem, 2.3vw, 2.3rem);
       line-height: 1.15;
     }
 
     .slide-mode-stage #overview h3 {
-      font-size: 0.95rem;
+      font-size: 1.05rem;
       line-height: 1.3;
     }
 
     .slide-mode-stage #overview p {
-      font-size: 0.84rem;
+      font-size: 0.9rem;
       line-height: 1.42;
     }
 

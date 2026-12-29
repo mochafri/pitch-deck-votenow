@@ -144,6 +144,32 @@ export const PITCH_SECTIONS = [
   { id: 'kontak', number: '10', title: 'Penutup & Kontak' },
 ] as const;
 
+/** Bagian 2: deck VoteNow (slide 01–09 di bagian ini) */
+export const V2_SECTIONS = [
+  { id: 'v2-1', number: '01', title: 'VoteNow — Sampul PT BIT' },
+  { id: 'v2-2', number: '02', title: 'Regulasi Pilkades Digital & VoteNow' },
+  { id: 'v2-3', number: '03', title: 'Infrastruktur PT BIT & Legalitas VoteNow' },
+  { id: 'v2-4', number: '04', title: 'Layout & Ekosistem TPS VoteNow' },
+  { id: 'v2-5', number: '05', title: 'Alur VoteNow & Simulasi 2X Sentuh' },
+  { id: 'v2-6', number: '06', title: '9 Kelebihan & 5 Aspek Keamanan' },
+  { id: 'v2-7', number: '07', title: 'Statistik VoteNow 2025–2028' },
+  { id: 'v2-8', number: '08', title: 'Milestones, Studi Kasus & Dokumentasi' },
+  { id: 'v2-9', number: '09', title: 'Terima Kasih & Kontak PIC PT BIT' },
+] as const;
+
+/** Bagian 3: deck Best Practice Pemilihan Digital (slide 01–09 di bagian ini) */
+export const V3_SECTIONS = [
+  { id: 'v3-1', number: '01', title: 'Best Practice Pemilihan Digital — Sampul' },
+  { id: 'v3-2', number: '02', title: 'Pendahuluan: Pemilihan di Indonesia' },
+  { id: 'v3-3', number: '03', title: 'Mengapa Digital: Permasalahan' },
+  { id: 'v3-4', number: '04', title: 'Mengapa Digital: Solusi & LUBER JURDIL' },
+  { id: 'v3-5', number: '05', title: 'Aturan & Regulasi Best Practice' },
+  { id: 'v3-6', number: '06', title: 'Pengalaman, Detail Solusi & Alur TPS' },
+  { id: 'v3-7', number: '07', title: 'Keamanan Informasi VoteNow & PT BIT' },
+  { id: 'v3-8', number: '08', title: 'Pengembangan Kedepan (Roadmap)' },
+  { id: 'v3-9', number: '09', title: 'Kesimpulan & Kontak Resmi' },
+] as const;
+
 export const CAPABILITIES = [
   {
     number: '1',

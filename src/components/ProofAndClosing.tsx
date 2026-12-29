@@ -303,7 +303,7 @@ export function ClosingSlide({
         />
         <div className="absolute inset-0 bg-black/30" />
       </div>
-      <div className="relative z-10 p-6 sm:p-10 text-center max-w-3xl mx-auto flex flex-col items-center gap-4">
+      <div className="slide-kontak-main relative z-10 p-6 sm:p-10 text-center max-w-3xl mx-auto flex flex-col items-center gap-4">
         <span className="px-4 py-1 rounded-full bg-accent-amber-soft/90 border border-white/40 font-label text-xs font-semibold text-light-primary">
           10 — PENUTUP &amp; KONTAK
         </span>
@@ -357,45 +357,14 @@ export function ClosingSlide({
               Hubungi Kami via WhatsApp
             </h3>
             <p className="text-xs sm:text-sm text-light-on-surface-variant text-center max-w-md">
-              Scan kode QR berikut untuk memulai percakapan (dummy, akan diganti
-              dengan QR WhatsApp).
+              Scan kode QR berikut untuk memulai percakapan
             </p>
             <div className="bg-white p-4 rounded-[16px] border-2 border-light-primary">
-              <svg
-                width="160"
-                height="160"
-                viewBox="0 0 160 160"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-label="QR Code Dummy"
-              >
-                <rect width="160" height="160" fill="white" />
-                <rect x="10" y="10" width="40" height="40" fill="black" />
-                <rect x="15" y="15" width="30" height="30" fill="white" />
-                <rect x="20" y="20" width="20" height="20" fill="black" />
-                <rect x="110" y="10" width="40" height="40" fill="black" />
-                <rect x="115" y="15" width="30" height="30" fill="white" />
-                <rect x="120" y="20" width="20" height="20" fill="black" />
-                <rect x="10" y="110" width="40" height="40" fill="black" />
-                <rect x="15" y="115" width="30" height="30" fill="white" />
-                <rect x="20" y="120" width="20" height="20" fill="black" />
-                {Array.from({ length: 8 }).map((_, i) =>
-                  Array.from({ length: 8 }).map((_, j) => {
-                    const x = 60 + i * 10;
-                    const y = 60 + j * 10;
-                    const black = (i + j) % 2 === 0;
-                    return black ? (
-                      <rect
-                        key={`${i}-${j}`}
-                        x={x}
-                        y={y}
-                        width="10"
-                        height="10"
-                        fill="black"
-                      />
-                    ) : null;
-                  }),
-                )}
-              </svg>
+              <img
+                src="/src/assets/images/qr-wa.png"
+                alt="Kode QR WhatsApp"
+                className="w-36 h-36 sm:w-40 sm:h-40 object-contain"
+              />
             </div>
             <button
               type="button"
@@ -420,13 +389,13 @@ export function ClosingSlide({
         <div>
           <span className="text-xs opacity-80 block font-medium">Website</span>
           <strong className="font-label text-xs sm:text-sm font-bold break-words">
-            www.bit.co.id
+            votenow.id
           </strong>
         </div>
         <div>
           <span className="text-xs opacity-80 block font-medium">Email</span>
           <strong className="font-label text-xs sm:text-sm font-bold break-all">
-            info@bit.co.id
+            admin@votenow.id
           </strong>
         </div>
         <div>
@@ -434,7 +403,7 @@ export function ClosingSlide({
             Telepon/WA
           </span>
           <strong className="font-label text-xs sm:text-sm font-bold tabular-nums break-words">
-            +62 881-0233-17854
+            0881023317854
           </strong>
         </div>
         <div className="col-span-2 md:col-span-1">
@@ -454,7 +423,7 @@ export function ClosingSlide({
             </div>
           ) : (
             <strong className="font-label text-xs sm:text-sm font-bold break-words">
-              Sukaluyu, Bandung, Jawa Barat
+              Jl. Merak Ngibing No.12, Sukaluyu, Cibeunying Kaler, Bandung 40122
             </strong>
           )}
         </div>

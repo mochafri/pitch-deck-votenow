@@ -37,6 +37,8 @@ import {
   SupportSlide,
 } from './components/SolutionsAndProcess';
 import { VoteNowSlide } from './components/VoteNowSlide';
+import { V2Slide } from './components/slide2/V2Slide';
+import { V3Slide } from './components/slide3/V3Slide';
 import {
   buildPdfFromSlideImages,
   captureSlideToJpeg,
@@ -49,13 +51,14 @@ import {
   HardwareSpecOverride,
   PITCH_SECTIONS,
   PitchProfile,
+  V2_SECTIONS,
+  V3_SECTIONS,
 } from './data/pitchData';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const PROFILE_STORAGE_KEY = 'ptbit_pitch_profile_v2';
 const SPECS_STORAGE_KEY = 'ptbit_hardware_specs_v2';
-const TOTAL_SLIDES = PITCH_SECTIONS.length;
 
 function loadStored<T>(key: string, fallback: T): T {
   try {
@@ -70,6 +73,7 @@ function loadStored<T>(key: string, fallback: T): T {
 export default function App() {
   const [viewMode, setViewMode] = useState<'slide' | 'scroll'>('slide');
   const [activeIndex, setActiveIndex] = useState<number>(0);
+  const [part, setPart] = useState<1 | 2 | 3>(1);
   const [direction, setDirection] = useState<'down' | 'up'>('down');
   const [scrollProgress, setScrollProgress] = useState<number>(0);
   const [editorOpen, setEditorOpen] = useState<boolean>(false);
@@ -98,11 +102,14 @@ export default function App() {
   const touchStartYRef = useRef<number | null>(null);
   const exportingRef = useRef<boolean>(false);
 
-  const activeSection = PITCH_SECTIONS[activeIndex]?.id ?? 'cover';
+  // Bagian (part) presentasi: 1 = deck utama, 2 = deck VoteNow, 3 = Best Practice
+  const sections = part === 3 ? V3_SECTIONS : part === 2 ? V2_SECTIONS : PITCH_SECTIONS;
+  const totalSlides = sections.length;
+  const activeSection = sections[activeIndex]?.id ?? 'cover';
 
   const goToSlide = useCallback(
     (nextIndex: number) => {
-      const clamped = Math.max(0, Math.min(TOTAL_SLIDES - 1, nextIndex));
+      const clamped = Math.max(0, Math.min(totalSlides - 1, nextIndex));
       if (clamped === activeIndex) return;
       setDirection(clamped > activeIndex ? 'down' : 'up');
       setActiveIndex(clamped);
@@ -110,12 +117,21 @@ export default function App() {
         slideScrollRef.current.scrollTop = 0;
       }
     },
-    [activeIndex]
+    [activeIndex, totalSlides]
   );
+
+  const handleSelectPart = useCallback((nextPart: 1 | 2 | 3) => {
+    setPart(nextPart);
+    setActiveIndex(0);
+    setDirection('down');
+    if (slideScrollRef.current) {
+      slideScrollRef.current.scrollTop = 0;
+    }
+  }, []);
 
   const handleNavigateSection = useCallback(
     (sectionId: string) => {
-      const idx = PITCH_SECTIONS.findIndex((s) => s.id === sectionId);
+      const idx = sections.findIndex((s) => s.id === sectionId);
       if (viewMode === 'slide') {
         if (idx !== -1) goToSlide(idx);
       } else {
@@ -124,7 +140,7 @@ export default function App() {
         el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     },
-    [viewMode, goToSlide]
+    [viewMode, goToSlide, sections]
   );
 
   const handleSelectPackage = useCallback(
@@ -142,7 +158,7 @@ export default function App() {
     (nextMode: 'slide' | 'scroll') => {
       setViewMode(nextMode);
       if (nextMode === 'scroll') {
-        const targetId = PITCH_SECTIONS[activeIndex]?.id;
+        const targetId = sections[activeIndex]?.id;
         requestAnimationFrame(() => {
           if (targetId) {
             document.getElementById(targetId)?.scrollIntoView({ behavior: 'auto', block: 'start' });
@@ -151,7 +167,7 @@ export default function App() {
         });
       }
     },
-    [activeIndex]
+    [activeIndex, sections]
   );
 
   const handleExportPdf = useCallback(() => {
@@ -231,9 +247,15 @@ export default function App() {
     const node = activeSlideContentRef.current;
     if (!node) return;
 
+    // Leave the standalone VoteNow v2 deck out of the global slide choreography.
+    const pick = (selector: string) =>
+      Array.from(node.querySelectorAll<HTMLElement>(selector)).filter(
+        (el) => !el.closest('.v2-deck, .v3-deck')
+      );
+
     // Skip entrance choreography while exporting slides so captures are static/complete.
     if (exportingRef.current) {
-      const staticEls = node.querySelectorAll('h1, h2, article, section img');
+      const staticEls = pick('h1, h2, article, section img');
       gsap.killTweensOf(node);
       gsap.killTweensOf(staticEls);
       gsap.set(node, { opacity: 1, y: 0, scale: 1, clearProps: 'all' });
@@ -251,9 +273,9 @@ export default function App() {
 
     // Kill any existing animations on this node to prevent overlap
     gsap.killTweensOf(node);
-    const headings = node.querySelectorAll('h1, h2');
+    const headings = pick('h1, h2');
     gsap.killTweensOf(headings);
-    const cards = node.querySelectorAll('article, section img');
+    const cards = pick('article, section img');
     gsap.killTweensOf(cards);
     const starburst = node.querySelector('.gsap-starburst');
     if (starburst) {
@@ -285,7 +307,7 @@ export default function App() {
         { opacity: 1, y: 0, scale: 1, duration: 0.5 }
       );
 
-      const headings = node.querySelectorAll('h1, h2');
+      const headings = pick('h1, h2');
       if (headings.length > 0) {
         tl.from(
           headings,
@@ -294,7 +316,7 @@ export default function App() {
         );
       }
 
-      const cards = node.querySelectorAll('article, section img');
+      const cards = pick('article, section img');
       if (cards.length > 0) {
         tl.from(
           cards,
@@ -326,9 +348,9 @@ export default function App() {
       mm.revert();
       // Clean up all animations on exit
       gsap.killTweensOf(node);
-      const headings = node.querySelectorAll('h1, h2');
+      const headings = pick('h1, h2');
       gsap.killTweensOf(headings);
-      const cards = node.querySelectorAll('article, section img');
+      const cards = pick('article, section img');
       gsap.killTweensOf(cards);
       const starburst = node.querySelector('.gsap-starburst');
       if (starburst) {
@@ -462,7 +484,7 @@ export default function App() {
 
       e.preventDefault();
       const targetIdx = scrollingDown
-        ? Math.min(TOTAL_SLIDES - 1, activeIndex + 1)
+        ? Math.min(totalSlides - 1, activeIndex + 1)
         : Math.max(0, activeIndex - 1);
 
       if (targetIdx !== activeIndex) {
@@ -494,7 +516,7 @@ export default function App() {
       if (!swipingDown && canScrollUp) return;
 
       const targetIdx = swipingDown
-        ? Math.min(TOTAL_SLIDES - 1, activeIndex + 1)
+        ? Math.min(totalSlides - 1, activeIndex + 1)
         : Math.max(0, activeIndex - 1);
 
       if (targetIdx !== activeIndex) {
@@ -511,7 +533,7 @@ export default function App() {
       container.removeEventListener('touchstart', handleTouchStart);
       container.removeEventListener('touchend', handleTouchEnd);
     };
-  }, [viewMode, activeIndex, editorOpen, goToSlide]);
+  }, [viewMode, activeIndex, editorOpen, goToSlide, totalSlides]);
 
   // Keyboard navigation (Slide mode)
   useEffect(() => {
@@ -541,18 +563,18 @@ export default function App() {
         goToSlide(0);
       } else if (e.key === 'End') {
         e.preventDefault();
-        goToSlide(TOTAL_SLIDES - 1);
+        goToSlide(totalSlides - 1);
       }
     };
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [viewMode, activeIndex, editorOpen, goToSlide]);
+  }, [viewMode, activeIndex, editorOpen, goToSlide, totalSlides]);
 
   // Scroll mode progress + scroll-spy
   useEffect(() => {
     if (viewMode !== 'scroll') {
-      setScrollProgress((activeIndex + 1) / TOTAL_SLIDES);
+      setScrollProgress((activeIndex + 1) / totalSlides);
       return;
     }
 
@@ -574,7 +596,7 @@ export default function App() {
     window.addEventListener('scroll', updateScroll, { passive: true });
     window.addEventListener('resize', handleResize, { passive: true });
 
-    const elements = PITCH_SECTIONS.map((s) => document.getElementById(s.id)).filter(
+    const elements = sections.map((s) => document.getElementById(s.id)).filter(
       (el): el is HTMLElement => el !== null
     );
     const observer = new IntersectionObserver(
@@ -583,7 +605,7 @@ export default function App() {
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => Math.abs(a.boundingClientRect.top) - Math.abs(b.boundingClientRect.top));
         if (visible.length > 0) {
-          const foundIdx = PITCH_SECTIONS.findIndex((s) => s.id === visible[0].target.id);
+          const foundIdx = sections.findIndex((s) => s.id === visible[0].target.id);
           if (foundIdx !== -1) setActiveIndex(foundIdx);
         }
       },
@@ -596,7 +618,7 @@ export default function App() {
       window.removeEventListener('resize', handleResize);
       observer.disconnect();
     };
-  }, [viewMode, activeIndex]);
+  }, [viewMode, activeIndex, sections, totalSlides]);
 
   const handleSaveData = useCallback((nextProfile: PitchProfile, nextSpecs: HardwareSpecOverride) => {
     setProfile(nextProfile);
@@ -610,6 +632,12 @@ export default function App() {
   }, []);
 
   const renderSlideById = (id: string) => {
+    if (id.startsWith('v2-')) {
+      return <V2Slide id={id} onNext={() => goToSlide(activeIndex + 1)} />;
+    }
+    if (id.startsWith('v3-')) {
+      return <V3Slide id={id} onNext={() => goToSlide(activeIndex + 1)} />;
+    }
     switch (id) {
       case 'cover':
         return (
@@ -673,7 +701,7 @@ export default function App() {
   ) : null;
 
   if (viewMode === 'slide') {
-    const currentSlide = PITCH_SECTIONS[activeIndex] ?? PITCH_SECTIONS[0];
+    const currentSlide = sections[activeIndex] ?? sections[0];
     return (
       <div className="slide-mode-root h-[100dvh] flex flex-col overflow-hidden">
         <div
@@ -701,11 +729,14 @@ export default function App() {
           </div>
         </main>
 
-        <SlideRail activeIndex={activeIndex} onSelectSlide={goToSlide} />
+        <SlideRail sections={sections} activeIndex={activeIndex} onSelectSlide={goToSlide} />
 
         <PresenterBar
           viewMode={viewMode}
           activeIndex={activeIndex}
+          sections={sections}
+          part={part}
+          onSelectPart={handleSelectPart}
           logoDataUrl={profile.logoDataUrl}
           onSelectIndex={goToSlide}
           onToggleViewMode={handleToggleViewMode}
@@ -739,7 +770,7 @@ export default function App() {
         ref={scrollMainRef}
         className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 flex flex-col gap-12 sm:gap-14 pb-20"
       >
-        {PITCH_SECTIONS.map((s) => (
+        {sections.map((s) => (
           <div key={s.id}>{renderSlideById(s.id)}</div>
         ))}
       </main>
@@ -748,8 +779,11 @@ export default function App() {
         <PresenterBar
           viewMode={viewMode}
           activeIndex={activeIndex}
+          sections={sections}
+          part={part}
+          onSelectPart={handleSelectPart}
           logoDataUrl={profile.logoDataUrl}
-          onSelectIndex={(idx) => handleNavigateSection(PITCH_SECTIONS[idx].id)}
+          onSelectIndex={(idx) => handleNavigateSection(sections[idx].id)}
           onToggleViewMode={handleToggleViewMode}
           onExportPdf={handleExportPdf}
         />
