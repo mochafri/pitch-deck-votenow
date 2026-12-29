@@ -205,11 +205,11 @@ export function HardwareSlide({ hardwareSpecs }: { hardwareSpecs: HardwareSpecOv
 
       {selectedItem && (
         <div
-          className="no-print fixed inset-0 z-[90] flex items-center justify-center bg-black/40 backdrop-blur-sm"
+          className="no-print fixed inset-0 z-[90] flex items-center justify-center bg-black/40 backdrop-blur-sm modal-fade"
           onClick={() => setSelectedItem(null)}
         >
           <div
-            className="bg-light-surface-container-lowest border-2 border-light-primary rounded-[24px] p-6 card-offset max-w-lg w-full mx-4 flex flex-col gap-4"
+            className="bg-light-surface-container-lowest border-2 border-light-primary rounded-[24px] p-6 card-offset max-w-lg w-full mx-4 flex flex-col gap-4 modal-pop"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-3">
@@ -226,24 +226,25 @@ export function HardwareSlide({ hardwareSpecs }: { hardwareSpecs: HardwareSpecOv
               </button>
             </div>
             <img
-              src="/src/assets/images/perangkat2.jpg"
+              src={
+                selectedItem.id === 'voting-device'
+                  ? '/src/assets/images/perangkat.jpeg'
+                  : selectedItem.id === 'printer'
+                    ? '/src/assets/images/printer.jpeg'
+                    :                 selectedItem.id === 'verification'
+                      ? '/src/assets/images/verifikasi.jpeg'
+                      : selectedItem.id === 'power'
+                        ? '/src/assets/images/powerpack.jpeg'
+                        : selectedItem.id === 'backup'
+                          ? '/src/assets/images/cadangan.jpg'
+                          : '/src/assets/images/perangkat2.jpg'
+              }
               alt={`Dokumentasi ${selectedItem.title}`}
               className="w-full h-[220px] object-cover rounded-[16px] border-2 border-light-primary"
             />
             <p className="text-xs sm:text-sm text-light-on-surface-variant leading-relaxed">
               {selectedItem.summary}
             </p>
-            <div className="text-xs sm:text-sm text-light-on-surface flex flex-col gap-1.5">
-              <p>
-                <strong>Fokus:</strong> {selectedItem.focusRole}
-              </p>
-              <p>
-                <strong>Spec:</strong> {selectedItem.specHighlight}
-              </p>
-              <p>
-                <strong>Pemeriksaan:</strong> {selectedItem.keyChecks.join(', ')}
-              </p>
-            </div>
             <button
               type="button"
               onClick={() => setSelectedItem(null)}
