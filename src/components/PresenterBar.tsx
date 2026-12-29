@@ -164,7 +164,7 @@ export function PresenterBar({
               type="button"
               onClick={() => onSelectPart(3)}
               aria-pressed={part === 3}
-              title="Bagian 3 — Best Practice Pemilihan Digital"
+              title="Bagian 3 — Panduan Pemilihan Digital"
               className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-label font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                 part === 3
                   ? 'bg-light-secondary text-light-on-secondary'

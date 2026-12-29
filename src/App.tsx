@@ -247,15 +247,24 @@ export default function App() {
     const node = activeSlideContentRef.current;
     if (!node) return;
 
-    // Leave the standalone VoteNow v2 deck out of the global slide choreography.
-    const pick = (selector: string) =>
-      Array.from(node.querySelectorAll<HTMLElement>(selector)).filter(
-        (el) => !el.closest('.v2-deck, .v3-deck')
-      );
+    // Part 1 animates article/img cards. Parts 2 and 3 (v2/v3 decks) animate their
+    // card, image and template boxes inside the deck section.
+    const CARD_SELECTOR =
+      'article, section img, .v2-deck .card-offset, .v2-deck .card-offset-sm, .v2-deck .template-slot, .v3-deck .card-offset, .v3-deck .card-offset-sm, .v3-deck .template-slot';
+    const pickHeadings = () => Array.from(node.querySelectorAll<HTMLElement>('h1, h2'));
+    const pickCards = () =>
+      Array.from(node.querySelectorAll<HTMLElement>(CARD_SELECTOR)).filter((el) => {
+        // Skip deck images inside a card that already animates on its own.
+        if (el.tagName === 'IMG' && el.closest('.v2-deck, .v3-deck')) {
+          const parentCard = el.closest<HTMLElement>('.card-offset, .card-offset-sm');
+          if (parentCard && parentCard !== el) return false;
+        }
+        return true;
+      });
 
     // Skip entrance choreography while exporting slides so captures are static/complete.
     if (exportingRef.current) {
-      const staticEls = pick('h1, h2, article, section img');
+      const staticEls = [...pickHeadings(), ...pickCards()];
       gsap.killTweensOf(node);
       gsap.killTweensOf(staticEls);
       gsap.set(node, { opacity: 1, y: 0, scale: 1, clearProps: 'all' });
@@ -273,9 +282,9 @@ export default function App() {
 
     // Kill any existing animations on this node to prevent overlap
     gsap.killTweensOf(node);
-    const headings = pick('h1, h2');
+    const headings = pickHeadings();
     gsap.killTweensOf(headings);
-    const cards = pick('article, section img');
+    const cards = pickCards();
     gsap.killTweensOf(cards);
     const starburst = node.querySelector('.gsap-starburst');
     if (starburst) {
@@ -307,7 +316,7 @@ export default function App() {
         { opacity: 1, y: 0, scale: 1, duration: 0.5 }
       );
 
-      const headings = pick('h1, h2');
+      const headings = pickHeadings();
       if (headings.length > 0) {
         tl.from(
           headings,
@@ -316,7 +325,7 @@ export default function App() {
         );
       }
 
-      const cards = pick('article, section img');
+      const cards = pickCards();
       if (cards.length > 0) {
         tl.from(
           cards,
@@ -348,9 +357,9 @@ export default function App() {
       mm.revert();
       // Clean up all animations on exit
       gsap.killTweensOf(node);
-      const headings = pick('h1, h2');
+      const headings = pickHeadings();
       gsap.killTweensOf(headings);
-      const cards = pick('article, section img');
+      const cards = pickCards();
       gsap.killTweensOf(cards);
       const starburst = node.querySelector('.gsap-starburst');
       if (starburst) {

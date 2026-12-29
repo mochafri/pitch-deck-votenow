@@ -159,11 +159,11 @@ export const V2_SECTIONS = [
 
 /** Bagian 3: deck Best Practice Pemilihan Digital (slide 01–09 di bagian ini) */
 export const V3_SECTIONS = [
-  { id: 'v3-1', number: '01', title: 'Best Practice Pemilihan Digital — Sampul' },
+  { id: 'v3-1', number: '01', title: 'Panduan Pemilihan Digital — Sampul' },
   { id: 'v3-2', number: '02', title: 'Pendahuluan: Pemilihan di Indonesia' },
   { id: 'v3-3', number: '03', title: 'Mengapa Digital: Permasalahan' },
   { id: 'v3-4', number: '04', title: 'Mengapa Digital: Solusi & LUBER JURDIL' },
-  { id: 'v3-5', number: '05', title: 'Aturan & Regulasi Best Practice' },
+  { id: 'v3-5', number: '05', title: 'Aturan & Regulasi Pemilihan Digital' },
   { id: 'v3-6', number: '06', title: 'Pengalaman, Detail Solusi & Alur TPS' },
   { id: 'v3-7', number: '07', title: 'Keamanan Informasi VoteNow & PT BIT' },
   { id: 'v3-8', number: '08', title: 'Pengembangan Kedepan (Roadmap)' },

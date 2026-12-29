@@ -10,7 +10,7 @@ export function V3Cover({ onNext }: { onNext: () => void }) {
           <div className="flex flex-wrap items-center gap-2">
             <Tag>
               <span className="w-2 h-2 rounded-full bg-accent-amber border border-light-primary" />
-              Bagian 3 • Best Practice
+              Bagian 3 • Panduan
             </Tag>
             <TemplateSlot
               icon={ImagePlus}
@@ -20,7 +20,7 @@ export function V3Cover({ onNext }: { onNext: () => void }) {
           </div>
 
           <h1 className="font-display text-[30px] leading-[36px] sm:text-[42px] sm:leading-[48px] xl:text-[50px] xl:leading-[56px] tracking-[-0.03em] font-extrabold text-light-primary text-balance">
-            BEST PRACTICE PEMILIHAN DIGITAL
+            PANDUAN PEMILIHAN DIGITAL
           </h1>
 
           <p className="font-headline text-lg sm:text-2xl leading-snug font-bold text-light-secondary max-w-2xl text-balance">
@@ -30,7 +30,7 @@ export function V3Cover({ onNext }: { onNext: () => void }) {
 
           <p className="text-sm sm:text-base leading-relaxed text-light-on-surface-variant max-w-2xl text-pretty">
             Panduan ringkas mengenai lanskap pemilihan di Indonesia, alasan transformasi digital,
-            landasan hukum, serta praktik terbaik melalui ekosistem <strong>VoteNow</strong> oleh{' '}
+            landasan hukum, serta panduan penerapan melalui ekosistem <strong>VoteNow</strong> oleh{' '}
             <strong>PT BIT</strong>.
           </p>
 
@@ -71,7 +71,7 @@ export function V3Cover({ onNext }: { onNext: () => void }) {
             />
             <div className="px-4 py-2.5 flex items-center justify-between gap-2">
               <span className="font-label text-[11px] sm:text-xs font-semibold text-light-primary">
-                Best Practice TPS Digital • Indonesia
+                Panduan TPS Digital • Indonesia
               </span>
               <span className="px-2.5 py-1 rounded-full bg-accent-cobalt-soft text-light-secondary font-label text-[11px] font-semibold">
                 LUBER JURDIL
@@ -93,7 +93,7 @@ export function V3Cover({ onNext }: { onNext: () => void }) {
         <div className="flex flex-wrap items-center gap-6 sm:gap-10">
           <div>
             <p className="text-xs opacity-80">Bagian Materi</p>
-            <p className="font-label text-sm font-bold">BAGIAN 3 • BEST PRACTICE</p>
+            <p className="font-label text-sm font-bold">BAGIAN 3 • PANDUAN</p>
           </div>
           <div>
             <p className="text-xs opacity-80">Cakupan Pembahasan</p>

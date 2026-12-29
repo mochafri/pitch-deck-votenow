@@ -60,7 +60,7 @@ export function V3Aturan() {
     <section className="flex flex-1 flex-col gap-4">
       <SectionHeading
         tag="Landasan Hukum & Tata Kelola"
-        title="Aturan (Best Practice Regulasi Pemilihan Digital)"
+        title="Aturan & Panduan Regulasi Pemilihan Digital"
         note="Hierarki Regulasi & Kepatuhan"
         tone="secondary"
       />
@@ -88,7 +88,7 @@ export function V3Aturan() {
 
         <div className="lg:col-span-5 flex flex-col gap-3">
           <h3 className="font-headline text-base sm:text-lg font-bold text-light-primary">
-            4 Standar Kepatuhan Best Practice
+            4 Standar Kepatuhan Pemilihan Digital
           </h3>
           <div className="divide-y divide-light-outline-variant flex-1 flex flex-col justify-between">
             {STANDARDS.map((item) => (
