@@ -49,7 +49,7 @@ export function V2Statistik({ openLightbox }: { openLightbox: LightboxOpen }) {
     <section className="flex flex-1 flex-col gap-2.5">
       <SectionHeading
         tag="Rekam Jejak & Peta Implementasi VoteNow"
-        title="Statistik Implementasi Pilkades Digital VoteNow (2025–2028)"
+        title="Statistik Implementasi Pilkades Digital VoteNow (2025–2026)"
         note="Sumber: Data Implementasi PT BIT & Peta Jalan DPMD."
         tone="secondary"
       />
