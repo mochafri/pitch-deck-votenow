@@ -37,7 +37,7 @@ export function CoverSlide({ profile, onNavigateSection, onOpenPresenter }: Cove
 
           <div className="inline-flex items-center gap-2 self-start px-4 py-1 rounded-full bg-accent-amber-soft border border-light-primary">
             <span className="w-2.5 h-2.5 rounded-full bg-accent-amber border border-light-primary shrink-0" />
-            <span className="font-label text-xs font-semibold tracking-wide text-light-primary">
+            <span className="font-label text-xs font-semibold whitespace-nowrap leading-none tracking-wide text-light-primary whitespace-nowrap leading-none">
               PT BENTANG INSPIRA TEKNOLOGI
             </span>
           </div>
@@ -137,7 +137,7 @@ export function CoverSlide({ profile, onNavigateSection, onOpenPresenter }: Cove
         <button
           type="button"
           onClick={() => (onOpenPresenter ? onOpenPresenter() : onNavigateSection('overview'))}
-          className="no-print inline-flex items-center gap-2 font-label text-xs font-semibold px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary border border-light-on-primary/20 hover:bg-accent-amber hover:text-light-primary transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+          className="no-print inline-flex items-center gap-2 font-label text-xs font-semibold whitespace-nowrap leading-none px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary border border-light-on-primary/20 hover:bg-accent-amber hover:text-light-primary transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
           title="Mulai presentasi ke bagian berikutnya"
         >
           <Presentation className="w-3.5 h-3.5" aria-hidden="true" />
@@ -165,7 +165,7 @@ export function OverviewSlide({ profile }: { profile: PitchProfile }) {
       </div>
 
       <div className="lg:col-span-7 flex flex-col gap-4">
-        <span className="self-start px-4 py-1 rounded-full bg-accent-cobalt-soft text-light-primary border border-light-primary font-label text-xs font-semibold">
+        <span className="self-start px-4 py-1 rounded-full bg-accent-cobalt-soft text-light-primary border border-light-primary font-label text-xs font-semibold whitespace-nowrap leading-none">
           02 — PROFIL PERUSAHAAN
         </span>
         <h2 className="font-headline text-2xl sm:text-[34px] sm:leading-[40px] font-extrabold tracking-[-0.02em] text-light-primary text-balance">
@@ -217,7 +217,7 @@ export function CapabilitiesSlide() {
     <section id="kapabilitas" className="flex flex-col gap-6 w-full">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="inline-block px-4 py-1 rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-xs font-semibold">
+          <span className="inline-block px-4 py-1 rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-xs font-semibold whitespace-nowrap leading-none">
             03 — KEAHLIAN &amp; KAPABILITAS
           </span>
           <h2 className="font-headline text-2xl sm:text-[34px] sm:leading-[40px] font-extrabold tracking-[-0.02em] text-light-primary mt-2 text-balance">
@@ -264,7 +264,7 @@ export function ChallengesSlide() {
   return (
     <section id="tantangan" className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center w-full">
       <div className="lg:col-span-7 flex flex-col gap-4">
-        <span className="self-start px-4 py-1 rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-xs font-semibold">
+        <span className="self-start px-4 py-1 rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-xs font-semibold whitespace-nowrap leading-none">
           03 — LATAR BELAKANG &amp; TANTANGAN
         </span>
         <h2 className="font-headline text-2xl sm:text-[34px] sm:leading-[40px] font-extrabold tracking-[-0.02em] text-light-primary text-balance">

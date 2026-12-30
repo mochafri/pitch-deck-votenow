@@ -18,7 +18,7 @@ export function Tag({
   } as const;
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border font-label text-[11px] sm:text-xs font-semibold uppercase tracking-wide ${tones[tone]}`}
+      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border font-label text-[11px] sm:text-xs font-semibold uppercase tracking-wide whitespace-nowrap leading-none ${tones[tone]}`}
     >
       {children}
     </span>

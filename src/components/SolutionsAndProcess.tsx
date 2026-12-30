@@ -61,7 +61,7 @@ export function SolutionSlide() {
         </div>
 
         <div className="lg:col-span-7 flex flex-col gap-3">
-          <span className="self-start px-4 py-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-xs font-semibold">
+          <span className="self-start px-4 py-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-xs font-semibold whitespace-nowrap leading-none">
             04 — SOLUSI KAMI: PILKADES DIGITAL
           </span>
           <h2 className="font-headline text-2xl sm:text-[32px] sm:leading-[38px] font-extrabold tracking-[-0.02em] text-light-primary text-balance">
@@ -165,7 +165,7 @@ export function HardwareSlide({ hardwareSpecs }: { hardwareSpecs: HardwareSpecOv
   return (
     <section id="perangkat" className="flex flex-col gap-5 w-full">
       <div>
-        <span className="inline-block px-4 py-1 rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-xs font-semibold">
+        <span className="inline-block px-4 py-1 rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-xs font-semibold whitespace-nowrap leading-none">
           06 — SOLUSI PENYEWAAN PERANGKAT
         </span>
         <h2 className="font-headline text-2xl sm:text-[34px] sm:leading-[40px] font-extrabold tracking-[-0.02em] text-light-primary mt-2 text-balance">
@@ -195,7 +195,7 @@ export function HardwareSlide({ hardwareSpecs }: { hardwareSpecs: HardwareSpecOv
                 {item.number}. {item.title}
               </h3>
               <p className="text-xs leading-relaxed text-light-on-surface-variant">{item.summary}</p>
-              <span className="mt-1 font-label text-xs font-semibold text-light-secondary">
+              <span className="mt-1 font-label text-xs font-semibold whitespace-nowrap leading-none text-light-secondary">
                 Lihat Dokumentasi →
               </span>
             </button>
@@ -248,7 +248,7 @@ export function HardwareSlide({ hardwareSpecs }: { hardwareSpecs: HardwareSpecOv
             <button
               type="button"
               onClick={() => setSelectedItem(null)}
-              className="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-xs font-semibold hover:bg-light-secondary transition-colors cursor-pointer"
+              className="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-xs font-semibold whitespace-nowrap leading-none hover:bg-light-secondary transition-colors cursor-pointer"
             >
               Tutup
             </button>
@@ -272,7 +272,7 @@ export function SupportSlide({ profile }: { profile: PitchProfile }) {
       </div>
 
       <div className="lg:col-span-7 flex flex-col gap-4">
-        <span className="self-start px-4 py-1 rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-xs font-semibold">
+        <span className="self-start px-4 py-1 rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-xs font-semibold whitespace-nowrap leading-none">
           07 — DUKUNGAN TEKNIS &amp; KESIAPAN OPERASIONAL
         </span>
         <h2 className="font-headline text-2xl sm:text-[34px] sm:leading-[40px] font-extrabold tracking-[-0.02em] text-light-primary text-balance">

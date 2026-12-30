@@ -149,12 +149,11 @@ export const V2_SECTIONS = [
   { id: 'v2-1', number: '01', title: 'VoteNow — Sampul PT BIT' },
   { id: 'v2-2', number: '02', title: 'Regulasi Pilkades Digital & VoteNow' },
   { id: 'v2-3', number: '03', title: 'Infrastruktur PT BIT & Legalitas VoteNow' },
-  { id: 'v2-4', number: '04', title: 'Layout & Ekosistem TPS VoteNow' },
-  { id: 'v2-5', number: '05', title: 'Alur VoteNow & Simulasi 2X Sentuh' },
-  { id: 'v2-6', number: '06', title: '9 Kelebihan & 5 Aspek Keamanan' },
-  { id: 'v2-7', number: '07', title: 'Statistik VoteNow 2025–2028' },
-  { id: 'v2-8', number: '08', title: 'Milestones, Studi Kasus & Dokumentasi' },
-  { id: 'v2-9', number: '09', title: 'Terima Kasih & Kontak PIC PT BIT' },
+  { id: 'v2-4', number: '04', title: 'Alur Kerja Sistem Pilkades Digital VoteNow' },
+  { id: 'v2-6', number: '05', title: '9 Kelebihan & 5 Aspek Keamanan' },
+  { id: 'v2-7', number: '06', title: 'Statistik VoteNow 2025–2028' },
+  { id: 'v2-8', number: '07', title: 'Milestones, Studi Kasus & Dokumentasi' },
+  { id: 'v2-9', number: '08', title: 'Terima Kasih & Kontak PIC PT BIT' },
 ] as const;
 
 /** Bagian 3: deck Best Practice Pemilihan Digital (slide 01–09 di bagian ini) */
@@ -439,6 +438,13 @@ export const WHY_CHOOSE_ITEMS = [
     description: 'Berkoordinasi dengan pemda, penyelenggara, penyedia aplikasi, dan mitra terkait.',
   },
 ];
+
+/** Daftar bagian (part) yang dapat diekspor ke PDF, beserta slide-slidenya. */
+export const EXPORT_PARTS = [
+  { part: 1 as const, title: 'Bagian 1 — Deck Utama', sections: PITCH_SECTIONS },
+  { part: 2 as const, title: 'Bagian 2 — Deck VoteNow', sections: V2_SECTIONS },
+  { part: 3 as const, title: 'Bagian 3 — Panduan Pemilihan Digital', sections: V3_SECTIONS },
+] as const;
 
 export interface PartnershipPackage {
   id: string;

@@ -14,8 +14,9 @@ import phoneQr from './icons/phoneQr.webp';
 import teamImg from './images/image_1.png';
 import tpsImg from './images/image_2.png';
 import qcImg from './images/image_3.png';
-import layoutImg from './images/image_4.png';
+import layoutImg from './images/alur.jpeg';
 import caseStudyImg from './images/image_5.png';
+import petaImg from './images/peta-sebaran-votenow.jpeg';
 
 export const IMG = {
   team: teamImg,
@@ -23,6 +24,7 @@ export const IMG = {
   qc: qcImg,
   layout: layoutImg,
   caseStudy: caseStudyImg,
+  peta: petaImg,
 };
 
 export const ICON = {

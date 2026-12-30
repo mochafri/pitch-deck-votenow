@@ -1,9 +1,5 @@
-import heroImg from './images/image_1.png';
-import teamImg from './images/image_2.png';
-import logisticsImg from './images/image_3.png';
-
 export const IMG = {
-  hero: heroImg,
-  team: teamImg,
-  logistics: logisticsImg,
+  hero: '/src/assets/images/perangkat4.jpg',
+  team: '/src/assets/images/permilihan2.jpg',
+  logistics: '/src/assets/images/DSC05968.jpg',
 };

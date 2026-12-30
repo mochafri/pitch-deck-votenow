@@ -1,8 +1,9 @@
-import { ArrowRight, ImagePlus } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { IMG } from './deckAssets';
-import { Card, Tag, TemplateSlot } from './ui';
+import { Card, Tag } from './ui';
+import type { LightboxOpen } from './ui';
 
-export function V3Cover({ onNext }: { onNext: () => void }) {
+export function V3Cover({ onNext, openLightbox }: { onNext: () => void; openLightbox?: LightboxOpen }) {
   return (
     <section className="flex flex-1 flex-col justify-between gap-5">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center flex-1">
@@ -12,11 +13,6 @@ export function V3Cover({ onNext }: { onNext: () => void }) {
               <span className="w-2 h-2 rounded-full bg-accent-amber border border-light-primary" />
               Bagian 3 • Panduan
             </Tag>
-            <TemplateSlot
-              icon={ImagePlus}
-              title="Template Logo Mitra / Pemda"
-              className="!flex-row !rounded-full !px-3 !py-1 border-2"
-            />
           </div>
 
           <h1 className="font-display text-[30px] leading-[36px] sm:text-[42px] sm:leading-[48px] xl:text-[50px] xl:leading-[56px] tracking-[-0.03em] font-extrabold text-light-primary text-balance">
@@ -64,27 +60,49 @@ export function V3Cover({ onNext }: { onNext: () => void }) {
 
         <div className="lg:col-span-5 flex flex-col gap-3">
           <div className="relative rounded-[20px] border-2 border-light-primary card-offset overflow-hidden bg-light-surface-container-lowest">
-            <img
-              src={IMG.hero}
-              alt="Pelaksanaan pemilihan digital di TPS"
-              className="w-full h-[200px] lg:h-[240px] object-cover border-b-2 border-light-primary"
-            />
+            <button
+              type="button"
+              onClick={() => openLightbox?.(IMG.hero, 'Pelaksanaan pemilihan digital di TPS')}
+              className="w-full"
+            >
+              <img
+                src={IMG.hero}
+                alt="Pelaksanaan pemilihan digital di TPS"
+                className="w-full h-[200px] lg:h-[240px] object-cover border-b-2 border-light-primary"
+              />
+            </button>
             <div className="px-4 py-2.5 flex items-center justify-between gap-2">
               <span className="font-label text-[11px] sm:text-xs font-semibold text-light-primary">
                 Panduan TPS Digital • Indonesia
               </span>
-              <span className="px-2.5 py-1 rounded-full bg-accent-cobalt-soft text-light-secondary font-label text-[11px] font-semibold">
+              <span className="px-2.5 py-1 rounded-full bg-accent-cobalt-soft text-light-secondary font-label text-[11px] font-semibold whitespace-nowrap leading-none">
                 LUBER JURDIL
               </span>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <img
-              src={IMG.team}
-              alt="Tim teknis PT BIT"
-              className="w-full h-[96px] lg:h-[110px] object-cover rounded-[14px] border-2 border-light-primary card-offset-sm"
-            />
-            <TemplateSlot icon={ImagePlus} title="Template Foto Acara" subtitle="Siap diisi dokumentasi" />
+            <button
+              type="button"
+              onClick={() => openLightbox?.(IMG.team, 'Tim teknis PT BIT')}
+              className="w-full"
+            >
+              <img
+                src={IMG.team}
+                alt="Tim teknis PT BIT"
+                className="w-full h-[96px] lg:h-[110px] object-cover rounded-[14px] border-2 border-light-primary card-offset-sm"
+              />
+            </button>
+            <button
+              type="button"
+              onClick={() => openLightbox?.('/src/assets/images/DSC07551.JPG', 'Dokumentasi acara')}
+              className="w-full"
+            >
+              <img
+                src="/src/assets/images/DSC07551.JPG"
+                alt="Dokumentasi acara"
+                className="w-full h-[96px] lg:h-[110px] object-cover rounded-[14px] border-2 border-light-primary card-offset-sm"
+              />
+            </button>
           </div>
         </div>
       </div>

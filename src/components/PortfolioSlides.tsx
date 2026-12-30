@@ -14,7 +14,7 @@ export function PortfolioStatsSlide() {
     <section id="overview" className="flex flex-col gap-3 sm:gap-3.5 w-full">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <span className="inline-block px-3 py-0.5 rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-xs font-semibold">
+          <span className="inline-block px-3 py-0.5 rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-xs font-semibold whitespace-nowrap leading-none">
             02 — PORTOFOLIO PILKADES DIGITAL
           </span>
           <h2 className="font-headline text-3xl sm:text-[34px] sm:leading-[40px] font-extrabold tracking-[-0.02em] text-light-primary mt-1.5 text-balance">
@@ -35,7 +35,7 @@ export function PortfolioStatsSlide() {
             <span className="font-headline text-3xl sm:text-4xl font-extrabold text-light-secondary tabular-nums leading-none">
               {s.value.toLocaleString('id-ID')}
             </span>
-            <span className="font-label text-xs font-semibold text-light-on-surface-variant uppercase tracking-wide">
+            <span className="font-label text-xs font-semibold whitespace-nowrap leading-none text-light-on-surface-variant uppercase tracking-wide">
               {s.label}
             </span>
           </article>
@@ -50,7 +50,7 @@ export function PortfolioStatsSlide() {
           >
             <div className="flex items-center justify-between gap-2">
               <span
-                className={`px-2.5 py-0.5 rounded-full border border-light-primary font-label text-[11px] font-bold leading-tight ${
+                className={`px-2.5 py-0.5 rounded-full border border-light-primary font-label text-[11px] font-bold leading-tight whitespace-nowrap ${
                   p.method === 'Full Digital'
                     ? 'bg-light-secondary text-light-on-secondary'
                     : 'bg-accent-amber text-light-primary'
@@ -95,7 +95,7 @@ export function PortfolioCasesSlide() {
     <section id="kapabilitas" className="flex flex-col gap-6 w-full">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="inline-block px-4 py-1 rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-xs font-semibold">
+          <span className="inline-block px-4 py-1 rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-xs font-semibold whitespace-nowrap leading-none">
             03 — STUDI KASUS &amp; CAPAIAN
           </span>
           <h2 className="font-headline text-2xl sm:text-[34px] sm:leading-[40px] font-extrabold tracking-[-0.02em] text-light-primary mt-2 text-balance">
@@ -117,7 +117,7 @@ export function PortfolioCasesSlide() {
               <div className="flex items-center gap-2 flex-wrap">
                 <h3 className="font-title text-base font-bold text-light-primary">{p.region}</h3>
                 <span
-                  className={`px-2.5 py-0.5 rounded-full border border-light-primary font-label text-[11px] font-bold ${
+                  className={`px-2.5 py-0.5 rounded-full border border-light-primary font-label text-[11px] font-bold whitespace-nowrap leading-none ${
                     p.method === 'Full Digital'
                       ? 'bg-light-secondary text-light-on-secondary'
                       : 'bg-accent-amber text-light-primary'

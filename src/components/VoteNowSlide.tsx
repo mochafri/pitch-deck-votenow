@@ -61,7 +61,7 @@ export function VoteNowSlide() {
               href="https://votenow.id"
               target="_blank"
               rel="noopener noreferrer"
-              className="no-print inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-accent-amber text-light-primary font-label text-xs font-semibold hover:bg-accent-amber-soft transition-colors whitespace-nowrap shrink-0"
+              className="no-print inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-accent-amber text-light-primary font-label text-xs font-semibold whitespace-nowrap leading-none hover:bg-accent-amber-soft transition-colors whitespace-nowrap shrink-0"
             >
               <span>Kunjungi</span>
               <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -72,7 +72,7 @@ export function VoteNowSlide() {
         {/* Content & interactive feature pillars */}
         <div className="lg:col-span-7 flex flex-col gap-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-4 py-1 rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-xs font-semibold">
+            <span className="px-4 py-1 rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-xs font-semibold whitespace-nowrap leading-none">
               05 — APLIKASI VOTENOW
             </span>
             <span className="font-mono text-xs font-semibold text-light-secondary">
@@ -106,7 +106,7 @@ export function VoteNowSlide() {
                   }`}
                 >
                   {renderPillarIcon(pillar.icon, isActive)}
-                  <span className="font-label text-xs font-semibold leading-tight">
+                  <span className="font-label text-xs font-semibold whitespace-nowrap leading-none leading-tight">
                     {pillar.shortTitle}
                   </span>
                 </button>
@@ -120,7 +120,7 @@ export function VoteNowSlide() {
               <h3 className="font-headline text-base sm:text-lg font-bold text-light-primary">
                 {activePillar.title}
               </h3>
-              <span className="font-label text-xs font-semibold text-light-secondary">
+              <span className="font-label text-xs font-semibold whitespace-nowrap leading-none text-light-secondary">
                 {activePillar.context}
               </span>
             </div>

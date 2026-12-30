@@ -1,5 +1,6 @@
-import { ClipboardCheck, Gavel, Mail, MapPin, Phone, QrCode, Rocket, Vote } from 'lucide-react';
-import { Tag, TemplateSlot } from './ui';
+import { ClipboardCheck, Gavel, Mail, MapPin, Phone, Rocket, Vote } from 'lucide-react';
+import { Tag } from './ui';
+import type { LightboxOpen } from './ui';
 
 const POINTS = [
   {
@@ -32,7 +33,7 @@ const POINTS = [
   },
 ];
 
-export function V3Kesimpulan() {
+export function V3Kesimpulan({ openLightbox }: { openLightbox?: LightboxOpen }) {
   return (
     <section className="flex flex-1 flex-col justify-between gap-4">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center flex-1">
@@ -59,12 +60,17 @@ export function V3Kesimpulan() {
         </div>
 
         <div className="lg:col-span-5 bg-light-primary text-light-on-primary border-2 border-light-primary rounded-2xl p-5 card-offset flex flex-col gap-4">
-          <TemplateSlot
-            icon={QrCode}
-            title="Template QR Code Demo & Simulasi"
-            subtitle="Siap diisi QR Code jadwal uji petik VoteNow atau kontak PIC daerah."
-            className="!bg-light-surface-container-lowest !text-light-primary !border-accent-amber !min-h-[150px] !p-4"
-          />
+          <button
+            type="button"
+            onClick={() => openLightbox?.('/src/assets/images/qr-wa.png', 'QR Code WhatsApp PT BIT')}
+            className="w-full"
+          >
+            <img
+              src="/src/assets/images/qr-wa.png"
+              alt="QR Code WhatsApp PT BIT"
+              className="w-36 h-36 mx-auto object-contain rounded-xl bg-light-surface-container-lowest border-2 border-accent-amber p-4"
+            />
+          </button>
 
           <div className="space-y-2 text-xs">
             <p className="font-label text-[11px] font-semibold text-accent-amber">

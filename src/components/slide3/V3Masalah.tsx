@@ -59,7 +59,7 @@ export function V3Masalah({ openLightbox }: { openLightbox: LightboxOpen }) {
                 <risk.icon className="w-5 h-5" />
               </span>
               <div>
-                <h3 className="font-title text-sm sm:text-[15px] font-bold text-light-primary leading-snug">
+                <h3 className="font-title text-base sm:text-lg font-extrabold text-light-primary leading-snug">
                   {risk.title}
                 </h3>
                 <p className="text-xs leading-snug text-light-on-surface-variant mt-0.5">{risk.body}</p>
@@ -79,11 +79,11 @@ export function V3Masalah({ openLightbox }: { openLightbox: LightboxOpen }) {
             <img
               src={IMG.logistics}
               alt="Tantangan logistik surat suara konvensional"
-              className="w-full flex-1 min-h-[200px] object-cover"
+              className="w-full h-full object-cover"
             />
             <div className="bg-light-primary text-light-on-primary px-4 py-2.5 flex items-center justify-between gap-2 shrink-0">
               <span className="font-label text-[11px] sm:text-xs font-semibold">
-                Beban Logistik Kertas &amp; Distribusi TPS
+                Distribusi TPS
               </span>
               <ZoomIn className="w-4 h-4 text-accent-amber shrink-0" />
             </div>

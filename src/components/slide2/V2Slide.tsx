@@ -4,7 +4,6 @@ import { V2Cover } from './V2Cover';
 import { V2Regulasi } from './V2Regulasi';
 import { V2Kapabilitas } from './V2Kapabilitas';
 import { V2Layout } from './V2Layout';
-import { V2Alur } from './V2Alur';
 import { V2Keunggulan } from './V2Keunggulan';
 import { V2Statistik } from './V2Statistik';
 import { V2Milestones } from './V2Milestones';
@@ -29,30 +28,28 @@ export function V2Slide({ id, onNext }: { id: string; onNext?: () => void }) {
   const content = () => {
     switch (id) {
       case 'v2-1':
-        return <V2Cover onNext={onNext ?? (() => undefined)} />;
+        return <V2Cover onNext={onNext ?? (() => undefined)} openLightbox={openLightbox} />;
       case 'v2-2':
         return <V2Regulasi />;
       case 'v2-3':
         return <V2Kapabilitas openLightbox={openLightbox} />;
       case 'v2-4':
         return <V2Layout openLightbox={openLightbox} />;
-      case 'v2-5':
-        return <V2Alur />;
       case 'v2-6':
         return <V2Keunggulan />;
       case 'v2-7':
-        return <V2Statistik />;
+        return <V2Statistik openLightbox={openLightbox} />;
       case 'v2-8':
         return <V2Milestones openLightbox={openLightbox} />;
       case 'v2-9':
-        return <V2Penutup />;
+        return <V2Penutup openLightbox={openLightbox} />;
       default:
         return null;
     }
   };
 
   return (
-    <section className="v2-deck bg-light-surface-container-lowest border-2 border-light-primary rounded-[28px] card-offset overflow-hidden w-full flex flex-col">
+    <section id={id} className="v2-deck bg-light-surface-container-lowest border-2 border-light-primary rounded-[28px] card-offset overflow-hidden w-full flex flex-col">
       <div className="p-6 sm:p-8 lg:p-10 w-full flex-1 flex flex-col">{content()}</div>
 
       {lightbox && (

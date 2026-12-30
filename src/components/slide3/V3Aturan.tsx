@@ -1,5 +1,5 @@
 import { BookOpen, BadgeCheck, CheckCircle2, FileText, Gavel } from 'lucide-react';
-import { SectionHeading, TemplateSlot } from './ui';
+import { SectionHeading } from './ui';
 
 const RULES = [
   {
@@ -43,7 +43,7 @@ const STANDARDS = [
   },
   {
     title: 'Bimtek & Uji Petik:',
-    body: 'Pelatihan panitia PPD/KPPS dan simulasi publik bersama tokoh masyarakat.',
+    body: 'Pelatihan panitia PDP/KPPS dan simulasi publik bersama tokoh masyarakat.',
   },
   {
     title: 'Jejak Audit Fisik:',
@@ -101,12 +101,6 @@ export function V3Aturan() {
             ))}
           </div>
 
-          <TemplateSlot
-            icon={FileText}
-            title="Template Lampiran Perda / SK Daerah (Siap Diisi)"
-            subtitle="Tambahkan nomor regulasi daerah Anda"
-            className="!py-4 shrink-0"
-          />
         </div>
       </div>
     </section>

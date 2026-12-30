@@ -1,5 +1,7 @@
 import { BarChart3, Map, MapPin, Vote, Waypoints } from 'lucide-react';
 import { Card, SectionHeading, Tag } from './ui';
+import { IMG } from './deckAssets';
+import type { LightboxOpen } from './ui';
 
 const KPIS = [
   { icon: Map, value: '2 Provinsi', label: 'Jawa Barat & Bengkulu', dark: false },
@@ -42,7 +44,7 @@ const YEARS = [
   },
 ];
 
-export function V2Statistik() {
+export function V2Statistik({ openLightbox }: { openLightbox: LightboxOpen }) {
   return (
     <section className="flex flex-1 flex-col gap-2.5">
       <SectionHeading
@@ -131,13 +133,25 @@ export function V2Statistik() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
-            <div className="sm:col-span-7 template-slot rounded-lg border-2 border-dashed border-light-primary min-h-[110px] flex flex-col items-center justify-center gap-1.5 text-light-secondary">
-              <Map className="w-9 h-9" />
-              <span className="font-label text-xs font-semibold text-light-primary">
-                Peta Sebaran VoteNow
-              </span>
-              <span className="text-[11px] text-light-on-surface-variant">Siap diisi peta implementasi</span>
-            </div>
+            <button
+              type="button"
+              onClick={() => openLightbox(IMG.peta, 'Peta Sebaran Pilkades Digital VoteNow (2025–2026)')}
+              className="sm:col-span-7 text-left bg-light-surface-container-lowest border-2 border-light-primary rounded-lg p-1.5 card-offset-sm hover:bg-accent-amber-soft transition-colors flex flex-col gap-1.5"
+            >
+              <img
+                src={IMG.peta}
+                alt="Peta Sebaran Pilkades Digital VoteNow"
+                className="w-full h-full min-h-[110px] object-cover rounded-md border-2 border-light-primary bg-light-surface-container"
+              />
+              <div className="flex items-center justify-between gap-2 px-1">
+                <span className="font-label text-[11px] font-semibold text-light-primary">
+                  Peta Sebaran VoteNow
+                </span>
+                <span className="inline-flex items-center gap-1 font-label text-[11px] font-semibold text-light-secondary">
+                  <Map className="w-3.5 h-3.5" /> Perbesar
+                </span>
+              </div>
+            </button>
 
             <div className="sm:col-span-5 flex flex-col gap-2">
               <div className="bg-light-secondary text-light-on-secondary border border-light-primary rounded-lg px-3 py-2">
@@ -171,13 +185,13 @@ export function V2Statistik() {
               className="bg-light-surface-container-lowest border-2 border-light-primary rounded-xl overflow-hidden card-offset-sm flex flex-col"
             >
               <div
-                className={`border-b-2 border-light-primary py-1 px-3 text-center font-headline text-[13px] font-bold ${
+                className={`border-b-2 border-light-primary py-1 px-3 text-center font-headline text-sm font-bold ${
                   year.dark ? 'bg-light-primary text-light-on-primary' : 'bg-accent-amber text-light-primary'
                 }`}
               >
                 {year.title}
               </div>
-              <div className="p-2.5 flex-1 flex flex-col text-[11px] leading-snug text-light-on-surface gap-1">
+              <div className="p-2.5 flex-1 flex flex-col text-[9px] leading-snug text-light-on-surface gap-1">
                 {year.lines.map((line) => (
                   <p key={line}>{line}</p>
                 ))}

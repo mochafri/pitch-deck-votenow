@@ -13,13 +13,17 @@ function loadHtmlToImage(): Promise<HtmlToImageModule> {
 
 /** Pre-computes the embedded font CSS once so each slide capture doesn't refetch it. */
 export async function getSlideFontEmbedCSS(element: HTMLElement): Promise<string | undefined> {
-  try {
-    const mod = await loadHtmlToImage();
-    const css = await mod.getFontEmbedCSS(element);
-    return css || undefined;
-  } catch {
-    return undefined;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      const mod = await loadHtmlToImage();
+      const css = await mod.getFontEmbedCSS(element);
+      if (css) return css;
+    } catch {
+      // retry
+    }
+    await new Promise<void>((resolve) => setTimeout(resolve, 120));
   }
+  return undefined;
 }
 
 /**
@@ -32,11 +36,21 @@ export async function captureSlideToJpeg(
 ): Promise<{ dataUrl: string; width: number; height: number }> {
   const mod = await loadHtmlToImage();
 
-  // Capture the outer container (including padding/margins) so the PDF
-  // respects the website's slide layout rather than just the card inner.
-  const outer = element.parentElement ?? element;
+  // Capture the outer padded container (two levels up) so the PDF keeps the
+  // left/right/top/bottom margins and the cream grid background around the slide,
+  // exactly as it appears on screen.
+  const outer = element.parentElement?.parentElement ?? element.parentElement ?? element;
   const hadGridBg = outer.classList.contains('slide-grid-bg');
   if (!hadGridBg) outer.classList.add('slide-grid-bg');
+
+  // Force a consistent, wide capture width so the slide keeps its desktop layout
+  // (and text does not wrap) regardless of the current browser window size.
+  const prevWidth = outer.style.width;
+  const prevMaxWidth = outer.style.maxWidth;
+  const prevMinWidth = outer.style.minWidth;
+  outer.style.width = '1560px';
+  outer.style.maxWidth = '1560px';
+  outer.style.minWidth = '1560px';
 
   try {
     const dataUrl = await mod.toJpeg(outer, {
@@ -50,6 +64,9 @@ export async function captureSlideToJpeg(
     const rect = outer.getBoundingClientRect();
     return { dataUrl, width: rect.width, height: rect.height };
   } finally {
+    outer.style.width = prevWidth;
+    outer.style.maxWidth = prevMaxWidth;
+    outer.style.minWidth = prevMinWidth;
     if (!hadGridBg) outer.classList.remove('slide-grid-bg');
   }
 }

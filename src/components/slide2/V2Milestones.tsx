@@ -1,7 +1,6 @@
-import { PlayCircle, ScanEye, Users, Video } from 'lucide-react';
-import { IMG } from './deckAssets';
+import { ScanEye } from 'lucide-react';
 import type { LightboxOpen } from './ui';
-import { Card, SectionHeading, Tag, TemplateSlot } from './ui';
+import { Card, SectionHeading, Tag } from './ui';
 
 const MILESTONES = [
   { year: '1998–2009', title: 'Berdiri PT BIT', body: 'Inkubasi ITB (1998) hingga resmi berdiri PT BIT di Bandung (2009).', tone: 'bg-accent-amber' },
@@ -39,17 +38,17 @@ export function V2Milestones({ openLightbox }: { openLightbox: LightboxOpen }) {
         <Card className="lg:col-span-6 p-4 flex flex-col justify-between gap-3">
           <div className="flex items-center justify-between gap-2">
             <Tag tone="secondary">Studi Kasus Lapangan 2025</Tag>
-            <span className="font-label text-[11px] font-semibold text-light-primary">Indramayu &amp; Karawang</span>
+            <span className="font-label text-[11px] font-semibold whitespace-nowrap leading-none text-light-primary">Indramayu &amp; Karawang</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
             <button
               type="button"
-              onClick={() => openLightbox(IMG.caseStudy, 'Studi Kasus Pilkades Digital Indramayu & Karawang 2025 — VoteNow')}
+              onClick={() => openLightbox('/src/assets/images/DSC07555.jpg', 'Studi Kasus Pilkades Digital Indramayu & Karawang 2025 — VoteNow')}
               className="sm:col-span-5 rounded-lg overflow-hidden border-2 border-light-primary relative group"
             >
               <img
-                src={IMG.caseStudy}
+                src="/src/assets/images/DSC07555.jpg"
                 alt="Studi kasus Pilkades Digital Indramayu dan Karawang 2025"
                 className="w-full h-36 object-cover"
               />
@@ -88,17 +87,17 @@ export function V2Milestones({ openLightbox }: { openLightbox: LightboxOpen }) {
         <div className="lg:col-span-6 grid grid-cols-2 gap-3">
           <button
             type="button"
-            onClick={() => openLightbox(IMG.tps, 'Dokumentasi Pelaksanaan Pemungutan Suara VoteNow di TPS')}
+            onClick={() => openLightbox('/src/assets/images/DSC07995.jpg', 'Dokumentasi Pelaksanaan Pemungutan Suara VoteNow di TPS')}
             className="text-left bg-light-surface-container-lowest border-2 border-light-primary rounded-xl p-2.5 card-offset-sm hover:bg-accent-amber-soft transition-colors flex flex-col justify-between gap-2"
           >
             <img
-              src={IMG.tps}
+              src="/src/assets/images/DSC07995.jpg"
               alt="Pelaksanaan VoteNow di TPS"
-              className="w-full flex-1 min-h-[96px] object-cover rounded-lg border border-light-primary"
+              className="w-full h-[100px] object-cover rounded-lg border border-light-primary"
             />
             <div className="flex items-center justify-between gap-2">
               <div>
-                <span className="font-label text-[11px] font-semibold text-light-secondary block">
+                <span className="font-label text-[11px] font-semibold whitespace-nowrap leading-none text-light-secondary block">
                   DOKUMENTASI TPS
                 </span>
                 <p className="font-title text-[13px] font-bold text-light-primary leading-tight">
@@ -109,9 +108,74 @@ export function V2Milestones({ openLightbox }: { openLightbox: LightboxOpen }) {
             </div>
           </button>
 
-          <TemplateSlot icon={PlayCircle} title="Template Video 1" subtitle="Alur VoteNow di TPS" className="!rounded-xl" />
-          <TemplateSlot icon={Video} title="Template Video 2" subtitle="Pilkades Indramayu" className="!rounded-xl" />
-          <TemplateSlot icon={Users} title="Template Video 3" subtitle="Testimoni Panitia Desa" className="!rounded-xl" />
+          <button
+            type="button"
+            onClick={() => openLightbox('/src/assets/images/DSC07882.JPG', 'Dokumentasi VoteNow di TPS')}
+            className="text-left bg-light-surface-container-lowest border-2 border-light-primary rounded-xl p-2.5 card-offset-sm hover:bg-accent-amber-soft transition-colors flex flex-col justify-between gap-2"
+          >
+            <img
+              src="/src/assets/images/DSC07882.JPG"
+              alt="Dokumentasi VoteNow di TPS"
+              className="w-full h-[100px] object-cover rounded-lg border border-light-primary"
+            />
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <span className="font-label text-[11px] font-semibold whitespace-nowrap leading-none text-light-secondary block">
+                  DOKUMENTASI TPS
+                </span>
+                <p className="font-title text-[13px] font-bold text-light-primary leading-tight">
+                  Suasana Bilik VoteNow
+                </p>
+              </div>
+              <ScanEye className="w-4 h-4 text-light-secondary shrink-0" />
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => openLightbox('/src/assets/images/DSC07926.JPG', 'Dokumentasi Pilkades Digital')}
+            className="text-left bg-light-surface-container-lowest border-2 border-light-primary rounded-xl p-2.5 card-offset-sm hover:bg-accent-amber-soft transition-colors flex flex-col justify-between gap-2"
+          >
+            <img
+              src="/src/assets/images/DSC07926.JPG"
+              alt="Dokumentasi Pilkades Digital"
+              className="w-full h-[100px] object-cover rounded-lg border border-light-primary"
+            />
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <span className="font-label text-[11px] font-semibold whitespace-nowrap leading-none text-light-secondary block">
+                  DOKUMENTASI PILKADES
+                </span>
+                <p className="font-title text-[13px] font-bold text-light-primary leading-tight">
+                  Pelaksanaan Digital
+                </p>
+              </div>
+              <ScanEye className="w-4 h-4 text-light-secondary shrink-0" />
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => openLightbox('/src/assets/images/DSC08143.JPG', 'Testimoni Panitia Desa')}
+            className="text-left bg-light-surface-container-lowest border-2 border-light-primary rounded-xl p-2.5 card-offset-sm hover:bg-accent-amber-soft transition-colors flex flex-col justify-between gap-2"
+          >
+            <img
+              src="/src/assets/images/DSC08143.JPG"
+              alt="Testimoni Panitia Desa"
+              className="w-full h-[100px] object-cover rounded-lg border border-light-primary"
+            />
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <span className="font-label text-[11px] font-semibold whitespace-nowrap leading-none text-light-secondary block">
+                  TESTIMONI PANITIA
+                </span>
+                <p className="font-title text-[13px] font-bold text-light-primary leading-tight">
+                  Panitia Desa
+                </p>
+              </div>
+              <ScanEye className="w-4 h-4 text-light-secondary shrink-0" />
+            </div>
+          </button>
         </div>
       </div>
     </section>

@@ -1,7 +1,6 @@
-import { CheckCircle2, ScanEye, ShieldCheck } from 'lucide-react';
-import { IMG } from './deckAssets';
+import { CheckCircle2, ScanEye } from 'lucide-react';
 import type { LightboxOpen } from './ui';
-import { Card, SectionHeading, Tag, TemplateSlot } from './ui';
+import { Card, SectionHeading, Tag } from './ui';
 
 const POINTS = [
   'Berakar sejak 1998 di ITB Bandung; berpengalaman di sistem publik & pemilu (KPU Coklit Pilkada/Pileg/Pilpres).',
@@ -15,7 +14,7 @@ export function V2Kapabilitas({ openLightbox }: { openLightbox: LightboxOpen }) 
       <SectionHeading
         tag="Kapabilitas PT BIT & Keabsahan VoteNow"
         title="Infrastruktur PT BIT & Legalitas VoteNow"
-        note="Rekam jejak penyedia, uji kelaikan perangkat, dan perlindungan hak cipta aplikasi."
+        note="Rekam jejak penyedia, uji kelaikan perangkat, perlindungan hak cipta, dan sertifikasi keamanan informasi aplikasi."
         tone="cobalt"
       />
 
@@ -38,11 +37,15 @@ export function V2Kapabilitas({ openLightbox }: { openLightbox: LightboxOpen }) 
 
           <div className="bg-light-primary text-light-on-primary border-2 border-light-primary rounded-lg p-3">
             <p className="font-label text-[11px] font-semibold text-accent-amber">
-              Ringkasan Dokumen Legal (Data Dummy)
+              Ringkasan Dokumen Legal
             </p>
             <p className="text-xs mt-1 leading-relaxed">
-              No. Pencatatan HAKI VoteNow: <strong>[DUMMY: 000842190]</strong> • Uji Kelaikan Sistem:{' '}
-              <strong>[DUMMY: BIT-VN/2025/01]</strong>.
+              No. Pencatatan HAKI VoteNow: <strong>001002080</strong> (Surat Pencatatan Ciptaan,
+              23 Okt 2025) • Pencipta/Pemegang: Jose Kharosta, Yosep Rohayadi dkk.
+            </p>
+            <p className="text-xs mt-1 leading-relaxed">
+              Sertifikasi Keamanan Informasi: <strong>IT Audit ISO/IEC 27001:2022 &amp; 27701 + Pentest</strong>{' '}
+              (Proxsis IT Group, 28 Nov 2025).
             </p>
           </div>
 
@@ -57,44 +60,48 @@ export function V2Kapabilitas({ openLightbox }: { openLightbox: LightboxOpen }) 
           </div>
         </Card>
 
-        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
           <button
             type="button"
-            onClick={() => openLightbox(IMG.qc, 'Proses Quality Control & Uji Kelaikan Perangkat VoteNow — PT BIT')}
-            className="text-left bg-light-surface-container-lowest border-2 border-light-primary rounded-xl p-4 card-offset-sm hover:bg-accent-amber-soft transition-colors flex flex-col justify-between gap-3"
+            onClick={() => openLightbox('/src/assets/images/hki-votenow.png', 'Surat Pencatatan Ciptaan VoteNow — HAKI')}
+            className="text-left bg-light-surface-container-lowest border-2 border-light-primary rounded-xl p-3 card-offset-sm hover:bg-accent-amber-soft transition-colors flex flex-col justify-between gap-2"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="font-label text-[11px] font-semibold text-light-secondary">
-                UJI KELAIKAN &amp; QC PT BIT
+                SERTIFIKAT HAKI VOTENOW
               </span>
               <ScanEye className="w-5 h-5 text-light-primary shrink-0" />
             </div>
             <img
-              src={IMG.qc}
-              alt="Quality control dan konfigurasi perangkat VoteNow"
-              className="w-full flex-1 min-h-[220px] max-h-[320px] object-cover rounded-lg border-2 border-light-primary"
+              src="/src/assets/images/hki-votenow.png"
+              alt="Surat Pencatatan Ciptaan VoteNow"
+              className="w-full h-auto max-h-[260px] object-contain rounded-lg border-2 border-light-primary bg-light-surface-container"
             />
             <p className="text-xs text-light-on-surface-variant">
-              Pengujian fisik, kompatibilitas &amp; kesiapan bilik digital (klik perbesar)
+              Surat Pencatatan Ciptaan No. 001002080 (klik perbesar)
             </p>
           </button>
 
-          <div className="template-slot border-2 border-dashed border-light-primary rounded-xl p-5 flex flex-col items-center justify-center text-center gap-3">
-            <ShieldCheck className="w-10 h-10 text-light-secondary" />
-            <Tag>TEMPLATE DUMMY</Tag>
-            <h3 className="font-headline text-lg font-bold text-light-primary">
-              Sertifikat HAKI &amp; Legalitas VoteNow
-            </h3>
-            <p className="text-[13px] leading-relaxed text-light-on-surface-variant">
-              Tempat menaruh scan sertifikat HAKI VoteNow, akta PT BIT, atau surat uji kelaikan
-              resmi Anda.
-            </p>
-            <TemplateSlot
-              icon={ShieldCheck}
-              title="Area Scan Dokumen"
-              className="!w-full !py-4"
+          <button
+            type="button"
+            onClick={() => openLightbox('/src/assets/images/iso-votenow.png', 'Sertifikat IT Audit ISO/IEC 27001:2022 & 27701 + Pentest VoteNow')}
+            className="text-left bg-light-surface-container-lowest border-2 border-light-primary rounded-xl p-3 card-offset-sm hover:bg-accent-amber-soft transition-colors flex flex-col justify-between gap-2"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-label text-[11px] font-semibold text-light-secondary">
+                SERTIFIKAT ISO/IEC 27001:2022 &amp; 27701 + PENTEST
+              </span>
+              <ScanEye className="w-5 h-5 text-light-primary shrink-0" />
+            </div>
+            <img
+              src="/src/assets/images/iso-votenow.png"
+              alt="Sertifikat IT Audit ISO/IEC 27001:2022 & 27701 dan Pentest VoteNow"
+              className="w-full h-auto max-h-[260px] object-contain rounded-lg border-2 border-light-primary bg-light-surface-container"
             />
-          </div>
+            <p className="text-xs text-light-on-surface-variant">
+              Proxsis IT Group, 28 Nov 2025 (klik perbesar)
+            </p>
+          </button>
         </div>
       </div>
     </section>

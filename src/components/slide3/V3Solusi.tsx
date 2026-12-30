@@ -12,7 +12,7 @@ export function V3Solusi() {
     <section className="flex flex-1 flex-col gap-4">
       <SectionHeading
         tag="Mengapa Pemilihan Digital? (2/2)"
-        title="Solusi: Menjawab Masalah, PPD, LUBER JURDIL & Aksesibilitas"
+        title="Solusi: Menjawab Masalah, PDP, LUBER JURDIL & Aksesibilitas"
         note="Transformasi Konvensional → Digital"
         tone="secondary"
       />
@@ -46,7 +46,7 @@ export function V3Solusi() {
               <ClipboardCheck className="w-5 h-5 text-light-primary" />
             </div>
             <h3 className="font-headline text-base sm:text-lg font-bold text-light-primary">
-              2. Mendukung PPD / Panitia
+              2. Mendukung PDP / Panitia
             </h3>
             <p className="text-xs leading-snug text-light-primary mt-1.5">
               Pengelolaan DPT digital terintegrasi, absensi cepat, serta otomatisasi berita acara

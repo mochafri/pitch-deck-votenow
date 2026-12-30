@@ -42,7 +42,7 @@ export function ExperienceSlide({ profile }: { profile: PitchProfile }) {
       <div className="lg:col-span-6 bg-light-surface-container-lowest border-2 border-light-primary rounded-[20px] p-6 card-offset-sm flex flex-col justify-between gap-5">
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="px-3 py-1 rounded-full bg-accent-cobalt-soft text-light-primary border border-light-primary font-label text-xs font-semibold">
+            <span className="px-3 py-1 rounded-full bg-accent-cobalt-soft text-light-primary border border-light-primary font-label text-xs font-semibold whitespace-nowrap leading-none">
               10 — PENGALAMAN &amp; REKAM JEJAK PROYEK
             </span>
             <div className="no-print inline-flex items-center p-0.5 rounded-full border border-light-primary bg-light-surface">
@@ -108,7 +108,7 @@ export function ExperienceSlide({ profile }: { profile: PitchProfile }) {
 
       <div className="lg:col-span-6 bg-light-surface-container-lowest border-2 border-light-primary rounded-[20px] p-6 card-offset-sm flex flex-col justify-between gap-5">
         <div>
-          <span className="inline-block px-3 py-1 rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-xs font-semibold">
+          <span className="inline-block px-3 py-1 rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-xs font-semibold whitespace-nowrap leading-none">
             11 — KAPASITAS &amp; SKALABILITAS PROYEK
           </span>
           <h2 className="font-headline text-2xl font-bold tracking-[-0.015em] text-light-primary mt-3">
@@ -158,7 +158,7 @@ export function QualitySlide() {
   return (
     <section id="kualitas" className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center w-full">
       <div className="lg:col-span-7 flex flex-col gap-4">
-        <span className="self-start px-4 py-1 rounded-full bg-accent-cobalt-soft text-light-primary border border-light-primary font-label text-xs font-semibold">
+        <span className="self-start px-4 py-1 rounded-full bg-accent-cobalt-soft text-light-primary border border-light-primary font-label text-xs font-semibold whitespace-nowrap leading-none">
           08 — KUALITAS, KEAMANAN &amp; MANAJEMEN RISIKO
         </span>
         <h2 className="font-headline text-2xl sm:text-[34px] sm:leading-[40px] font-extrabold tracking-[-0.02em] text-light-primary text-balance">
@@ -207,7 +207,7 @@ export function WhyChooseSlide() {
   return (
     <section id="keunggulan" className="flex flex-col gap-5 w-full">
       <div>
-        <span className="inline-block px-4 py-1 rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-xs font-semibold">
+        <span className="inline-block px-4 py-1 rounded-full bg-accent-amber-soft text-light-primary border border-light-primary font-label text-xs font-semibold whitespace-nowrap leading-none">
           09 — MENGAPA MEMILIH PT BIT?
         </span>
         <h2 className="font-headline text-2xl sm:text-[34px] sm:leading-[40px] font-extrabold tracking-[-0.02em] text-light-primary mt-2 text-balance">
@@ -304,7 +304,7 @@ export function ClosingSlide({
         <div className="absolute inset-0 bg-black/30" />
       </div>
       <div className="slide-kontak-main relative z-10 p-6 sm:p-10 text-center max-w-3xl mx-auto flex flex-col items-center gap-4">
-        <span className="px-4 py-1 rounded-full bg-accent-amber-soft/90 border border-white/40 font-label text-xs font-semibold text-light-primary">
+        <span className="px-4 py-1 rounded-full bg-accent-amber-soft/90 border border-white/40 font-label text-xs font-semibold whitespace-nowrap leading-none text-light-primary">
           10 — PENUTUP &amp; KONTAK
         </span>
         <h2 className="font-display text-[26px] leading-[32px] sm:text-[38px] sm:leading-[44px] font-extrabold tracking-[-0.025em] text-white text-balance drop-shadow">
@@ -369,7 +369,7 @@ export function ClosingSlide({
             <button
               type="button"
               onClick={() => onToggleInquiry(false)}
-              className="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-xs font-semibold hover:bg-light-secondary transition-colors cursor-pointer"
+              className="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-xs font-semibold whitespace-nowrap leading-none hover:bg-light-secondary transition-colors cursor-pointer"
             >
               Tutup
             </button>
@@ -475,7 +475,7 @@ export function LampiranSlide({
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span className="font-label text-xs font-semibold text-light-secondary block">
+          <span className="font-label text-xs font-semibold whitespace-nowrap leading-none text-light-secondary block">
             LAMPIRAN &amp; CATATAN EDITORIAL
           </span>
           <h2 className="font-headline text-2xl font-bold text-light-primary mt-0.5">
@@ -517,7 +517,7 @@ export function LampiranSlide({
           <button
             type="button"
             onClick={onOpenEditor}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-2 border-light-primary bg-accent-amber-soft text-light-primary font-label text-xs font-semibold hover:bg-accent-amber transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-2 border-light-primary bg-accent-amber-soft text-light-primary font-label text-xs font-semibold whitespace-nowrap leading-none hover:bg-accent-amber transition-colors cursor-pointer whitespace-nowrap"
           >
             <Edit3 className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Lengkapi Data Presentasi</span>
@@ -525,7 +525,7 @@ export function LampiranSlide({
           <button
             type="button"
             onClick={() => onToggleViewMode(viewMode === 'slide' ? 'scroll' : 'slide')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-light-primary bg-light-surface-container-lowest text-light-primary font-label text-xs font-semibold hover:bg-accent-cobalt-soft transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-light-primary bg-light-surface-container-lowest text-light-primary font-label text-xs font-semibold whitespace-nowrap leading-none hover:bg-accent-cobalt-soft transition-colors cursor-pointer whitespace-nowrap"
           >
             <Presentation className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{viewMode === 'slide' ? 'Lihat Semua Halaman' : 'Mode Slide'}</span>
@@ -533,7 +533,7 @@ export function LampiranSlide({
           <button
             type="button"
             onClick={handleCopySummary}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-light-primary bg-light-surface-container-lowest text-light-primary font-label text-xs font-semibold hover:bg-accent-cobalt-soft transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-light-primary bg-light-surface-container-lowest text-light-primary font-label text-xs font-semibold whitespace-nowrap leading-none hover:bg-accent-cobalt-soft transition-colors cursor-pointer whitespace-nowrap"
           >
             {copiedSummary ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copiedSummary ? 'Ringkasan Disalin' : 'Salin Ringkasan'}</span>
@@ -541,7 +541,7 @@ export function LampiranSlide({
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-light-primary bg-light-primary text-light-on-primary font-label text-xs font-semibold hover:bg-light-secondary transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-light-primary bg-light-primary text-light-on-primary font-label text-xs font-semibold whitespace-nowrap leading-none hover:bg-light-secondary transition-colors cursor-pointer whitespace-nowrap"
           >
             <Printer className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Cetak PDF</span>

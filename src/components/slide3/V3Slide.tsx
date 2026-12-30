@@ -29,7 +29,7 @@ export function V3Slide({ id, onNext }: { id: string; onNext?: () => void }) {
   const content = () => {
     switch (id) {
       case 'v3-1':
-        return <V3Cover onNext={onNext ?? (() => undefined)} />;
+        return <V3Cover onNext={onNext ?? (() => undefined)} openLightbox={openLightbox} />;
       case 'v3-2':
         return <V3Pendahuluan />;
       case 'v3-3':
@@ -45,14 +45,14 @@ export function V3Slide({ id, onNext }: { id: string; onNext?: () => void }) {
       case 'v3-8':
         return <V3Pengembangan />;
       case 'v3-9':
-        return <V3Kesimpulan />;
+        return <V3Kesimpulan openLightbox={openLightbox} />;
       default:
         return null;
     }
   };
 
   return (
-    <section className="v2-deck v3-deck bg-light-surface-container-lowest border-2 border-light-primary rounded-[28px] card-offset overflow-hidden w-full flex flex-col">
+    <section id={id} className="v2-deck v3-deck bg-light-surface-container-lowest border-2 border-light-primary rounded-[28px] card-offset overflow-hidden w-full flex flex-col">
       <div className="p-6 sm:p-8 lg:p-10 w-full flex-1 flex flex-col">{content()}</div>
 
       {lightbox && (

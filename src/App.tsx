@@ -175,21 +175,34 @@ export default function App() {
   }, []);
 
   const runPdfExport = useCallback(
-    async (selectedIds: string[]) => {
-      const indices = selectedIds
-        .map((id) => PITCH_SECTIONS.findIndex((s) => s.id === id))
-        .filter((i) => i >= 0)
-        .sort((a, b) => a - b);
+    async (selectedKeys: string[]) => {
+      const sectionsByPart: Record<number, readonly { id: string; number: string; title: string }[]> = {
+        1: PITCH_SECTIONS,
+        2: V2_SECTIONS,
+        3: V3_SECTIONS,
+      };
 
-      if (indices.length === 0) return;
+      const items = selectedKeys
+        .map((key) => {
+          const [partStr, id] = key.split(':');
+          const part = Number(partStr) as 1 | 2 | 3;
+          const sections = sectionsByPart[part];
+          const idx = sections?.findIndex((s) => s.id === id) ?? -1;
+          return { part, id, idx };
+        })
+        .filter((it) => it.idx >= 0)
+        .sort((a, b) => (a.part !== b.part ? a.part - b.part : a.idx - b.idx));
+
+      if (items.length === 0) return;
 
       const prevViewMode = viewMode;
       const prevActiveIndex = activeIndex;
+      const prevPart = part;
 
       setExportDialogOpen(false);
       exportingRef.current = true;
       setExportingPdf(true);
-      setExportProgress({ current: 0, total: indices.length });
+      setExportProgress({ current: 0, total: items.length });
       setViewMode('slide');
 
       const pages: Array<{ dataUrl: string; width: number; height: number }> = [];
@@ -201,22 +214,29 @@ export default function App() {
 
         let fontEmbedCSS: string | undefined;
 
-        for (let k = 0; k < indices.length; k += 1) {
-          const section = PITCH_SECTIONS[indices[k]];
-          setExportProgress({ current: k + 1, total: indices.length });
+        for (let k = 0; k < items.length; k += 1) {
+          const { part: itemPart, id, idx } = items[k];
+          setExportProgress({ current: k + 1, total: items.length });
           setDirection('down');
-          setActiveIndex(indices[k]);
+          // Switch part if needed so the correct deck renders.
+          setPart(itemPart);
+          setActiveIndex(idx);
 
           // Wait for React to render the slide and for layout/images to settle.
           await new Promise<void>((resolve) => {
             requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
           });
-          await new Promise<void>((resolve) => setTimeout(resolve, 120));
+          await new Promise<void>((resolve) => setTimeout(resolve, 300));
 
-          const el = document.getElementById(section.id);
+          const el = document.getElementById(id);
           if (!el) continue;
 
           if (!fontEmbedCSS) {
+            fontEmbedCSS = await getSlideFontEmbedCSS(el);
+          }
+          // Retry font embedding if it came back empty, to avoid fallback font metrics.
+          if (!fontEmbedCSS) {
+            await new Promise<void>((resolve) => setTimeout(resolve, 200));
             fontEmbedCSS = await getSlideFontEmbedCSS(el);
           }
 
@@ -235,10 +255,11 @@ export default function App() {
         setExportingPdf(false);
         setExportProgress({ current: 0, total: 0 });
         setViewMode(prevViewMode);
+        setPart(prevPart);
         setActiveIndex(prevActiveIndex);
       }
     },
-    [activeIndex, viewMode]
+    [activeIndex, viewMode, part]
   );
 
   // GSAP Slide Mode entrance choreography + ambient starburst rotation
