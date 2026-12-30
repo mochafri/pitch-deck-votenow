@@ -147,10 +147,6 @@ export function V2Statistik({ openLightbox }: { openLightbox: LightboxOpen }) {
                 <p className="font-label text-[11px] font-bold">JABAR &amp; BENGKULU • HYBRID</p>
                 <p className="text-[11px] leading-snug">Indramayu (139 Desa), Bekasi &amp; Kab. Lebong (298 TPS)</p>
               </div>
-              <div className="bg-light-surface-container text-light-primary border border-dashed border-light-primary rounded-lg px-3 py-2">
-                <p className="font-label text-[11px] font-bold text-light-secondary">EKSPANSI 2027–2028</p>
-                <p className="text-[11px] leading-snug">12 Kab/Kota Jabar (2.109 Desa) + [DUMMY: 15+ Provinsi]</p>
-              </div>
             </div>
           </div>
         </Card>
