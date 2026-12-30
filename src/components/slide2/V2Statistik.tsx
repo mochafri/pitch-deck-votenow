@@ -30,18 +30,6 @@ const YEARS = [
     lines: ['Jawa Barat: Bekasi, Sumedang, Cianjur, Karawang, Subang, Ciamis', 'Bengkulu: Kab. Lebong (Hybrid)'],
     note: 'Hingga 736 Ribu DPT • Partisipasi 82,33%.',
   },
-  {
-    title: '2027 (1.817 Desa Jabar)',
-    dark: true,
-    lines: ['Bogor (292), Sukabumi (240), Tasikmalaya (211), Bandung (199), Kuningan (198), Cirebon (177), Majalengka (141), Garut (120), KBB (112), Pangandaran (68), Ciamis (43), Banjar (16).'],
-    note: '12 Kab/Kota sesuai peta jalan DPMD Jawa Barat.',
-  },
-  {
-    title: '2028 (Proyeksi Lanjutan)',
-    dark: false,
-    lines: ['Kab. Cianjur: 231 Desa terjadwal', 'Kab. Karawang: 45 Desa terjadwal'],
-    note: '[DUMMY: Ekspansi 15+ Provinsi Nasional & 1.200+ unit terminal siap pakai].',
-  },
 ];
 
 export function V2Statistik({ openLightbox }: { openLightbox: LightboxOpen }) {
@@ -114,9 +102,6 @@ export function V2Statistik({ openLightbox }: { openLightbox: LightboxOpen }) {
               <span key={bar.year}>{bar.year}</span>
             ))}
           </div>
-          <p className="text-[11px] text-light-on-surface-variant">
-            *2027–2028 mengacu peta jalan Pilkades Serentak DPMD Provinsi Jawa Barat.
-          </p>
         </Card>
 
         <Card className="lg:col-span-7 p-3 flex flex-col justify-between gap-2">
@@ -173,12 +158,12 @@ export function V2Statistik({ openLightbox }: { openLightbox: LightboxOpen }) {
 
       <div>
         <div className="flex items-center justify-between gap-2 mb-1.5">
-          <Tag tone="outline">Rincian Daerah Implementasi &amp; Proyeksi (2025–2028)</Tag>
+          <Tag tone="outline">Rincian Daerah Implementasi (2025–2026)</Tag>
           <span className="font-label text-[11px] text-light-on-surface-variant hidden sm:inline">
             Seluruh perangkat diuji &amp; dikirim dari Gudang Pusat PT BIT Bandung
           </span>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {YEARS.map((year) => (
             <div
               key={year.title}
