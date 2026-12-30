@@ -81,7 +81,7 @@ export function V2Statistik({ openLightbox }: { openLightbox: LightboxOpen }) {
                 GRAFIK IMPLEMENTASI DESA VOTENOW
               </span>
               <h3 className="font-title text-sm font-bold text-light-primary">
-                Tren Adopsi &amp; Proyeksi (2025–2028)
+                Tren Adopsi (2025–2026)
               </h3>
             </div>
             <BarChart3 className="w-5 h-5 text-light-secondary shrink-0" />
@@ -98,8 +98,8 @@ export function V2Statistik({ openLightbox }: { openLightbox: LightboxOpen }) {
             </span>
           </div>
 
-          <div className="grid grid-cols-4 gap-2 items-end h-24 pt-1 border-b-2 border-light-primary px-1">
-            {BARS.map((bar) => (
+          <div className="grid grid-cols-2 gap-2 items-end h-24 pt-1 border-b-2 border-light-primary px-1">
+            {BARS.slice(0, 2).map((bar) => (
               <div key={bar.year} className="flex flex-col items-center gap-1 h-full justify-end">
                 <span className="font-mono text-[11px] font-bold text-light-primary">{bar.total}</span>
                 <div className="w-full flex items-end justify-center gap-1 h-16">
@@ -109,8 +109,8 @@ export function V2Statistik({ openLightbox }: { openLightbox: LightboxOpen }) {
               </div>
             ))}
           </div>
-          <div className="grid grid-cols-4 gap-2 text-center font-label text-[11px] text-light-primary">
-            {BARS.map((bar) => (
+          <div className="grid grid-cols-2 gap-2 text-center font-label text-[11px] text-light-primary">
+            {BARS.slice(0, 2).map((bar) => (
               <span key={bar.year}>{bar.year}</span>
             ))}
           </div>

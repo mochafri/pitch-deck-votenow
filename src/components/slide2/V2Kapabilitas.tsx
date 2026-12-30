@@ -18,8 +18,8 @@ export function V2Kapabilitas({ openLightbox }: { openLightbox: LightboxOpen }) 
         tone="cobalt"
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
-        <Card className="lg:col-span-5 p-5 flex flex-col justify-between gap-3">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1 items-start">
+        <Card className="lg:col-span-5 p-5 flex flex-col justify-between gap-3 self-start">
           <div>
             <Tag tone="secondary">PT Bentang Inspira Teknologi (Sejak 2009)</Tag>
             <h3 className="font-headline text-lg font-bold text-light-primary mt-2">
@@ -100,6 +100,48 @@ export function V2Kapabilitas({ openLightbox }: { openLightbox: LightboxOpen }) 
             />
             <p className="text-xs text-light-on-surface-variant">
               Proxsis IT Group, 28 Nov 2025 (klik perbesar)
+            </p>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => openLightbox('/src/assets/images/iso-9001.png', 'Sertifikat ISO 9001')}
+            className="text-left bg-light-surface-container-lowest border-2 border-light-primary rounded-xl p-3 card-offset-sm hover:bg-accent-amber-soft transition-colors flex flex-col justify-between gap-2"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-label text-[11px] font-semibold text-light-secondary">
+                SERTIFIKAT ISO 9001
+              </span>
+              <ScanEye className="w-5 h-5 text-light-primary shrink-0" />
+            </div>
+            <img
+              src="/src/assets/images/iso-9001.png"
+              alt="Sertifikat ISO 9001"
+              className="w-full h-auto max-h-[260px] object-contain rounded-lg border-2 border-light-primary bg-light-surface-container"
+            />
+            <p className="text-xs text-light-on-surface-variant">
+              ISO 9001 (klik perbesar)
+            </p>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => openLightbox('/src/assets/images/iso-27001.png', 'Sertifikat ISO 27001')}
+            className="text-left bg-light-surface-container-lowest border-2 border-light-primary rounded-xl p-3 card-offset-sm hover:bg-accent-amber-soft transition-colors flex flex-col justify-between gap-2"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-label text-[11px] font-semibold text-light-secondary">
+                SERTIFIKAT ISO 27001
+              </span>
+              <ScanEye className="w-5 h-5 text-light-primary shrink-0" />
+            </div>
+            <img
+              src="/src/assets/images/iso-27001.png"
+              alt="Sertifikat ISO 27001"
+              className="w-full h-auto max-h-[260px] object-contain rounded-lg border-2 border-light-primary bg-light-surface-container"
+            />
+            <p className="text-xs text-light-on-surface-variant">
+              ISO 27001 (klik perbesar)
             </p>
           </button>
         </div>

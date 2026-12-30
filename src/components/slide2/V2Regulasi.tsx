@@ -2,6 +2,10 @@ import { Card, SectionHeading, Tag } from './ui';
 
 const RULES = [
   {
+    title: 'Peraturan Pemerintah Nomor 16 Tahun 2026',
+    body: 'Mengatur pemilihan kepala desa, termasuk bahwa pemilihan kepala desa dapat menggunakan metode digital.',
+  },
+  {
     title: 'Putusan Mahkamah Konstitusi RI No. 147/PUU-VII/2009',
     body: '“Penggunaan pemungutan suara digital harus tetap sejalan dengan asas langsung, umum, bebas, rahasia, jujur, dan adil (luber dan jurdil).”',
   },
@@ -33,7 +37,7 @@ export function V2Regulasi() {
       <SectionHeading
         tag="Landasan Hukum"
         title="Regulasi Pilkades Digital & VoteNow"
-        note="6 dasar hukum & regulasi resmi penyelenggaraan Pilkades Digital di Indonesia."
+        note="7 dasar hukum & regulasi resmi penyelenggaraan Pilkades Digital di Indonesia."
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
