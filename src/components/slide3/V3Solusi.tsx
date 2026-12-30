@@ -30,9 +30,9 @@ export function V3Solusi() {
               <span className="w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-primary flex items-center justify-center shrink-0">
                 <item.icon className="w-4 h-4 text-light-secondary" />
               </span>
-              <div className="text-xs leading-snug">
-                <p className="text-light-on-surface-variant line-through">{item.before}</p>
-                <p className="font-title font-bold text-light-primary">→ {item.after}</p>
+              <div className="text-xs leading-snug whitespace-nowrap">
+                <p className="text-light-on-surface-variant line-through whitespace-nowrap leading-none">{item.before}</p>
+                <p className="font-title font-bold text-light-primary whitespace-nowrap leading-none">→ {item.after}</p>
               </div>
             </div>
           ))}
